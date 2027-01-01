@@ -1,0 +1,82 @@
+/* ==========================================================================
+   Design Tokens — Cyber-Vault & Pip-Phosphor Themes
+   ========================================================================== */
+
+:root,
+[data-theme="cyber-vault"] {
+  --bg-base: #080c0e;
+  --bg-surface: #0f161a;
+  --bg-surface-alt: #141f24;
+  --bg-terminal: #060a0c;
+  --bg-grid: rgba(34, 211, 238, 0.055);
+
+  --text-primary: #e7f0ee;
+  --text-secondary: #a2b7ba;
+  --text-muted: #6f868a;
+
+  --accent-primary: #f0b429;
+  --accent-primary-dim: rgba(240, 180, 41, 0.16);
+  --accent-primary-glow: rgba(240, 180, 41, 0.35);
+
+  --accent-secondary: #22d3ee;
+  --accent-secondary-dim: rgba(34, 211, 238, 0.14);
+  --accent-secondary-glow: rgba(34, 211, 238, 0.3);
+
+  --accent-signal: #39ff88;
+  --accent-signal-dim: rgba(57, 255, 136, 0.14);
+
+  --accent-alert: #ff4d5a;
+  --accent-alert-dim: rgba(255, 77, 90, 0.16);
+
+  --border-subtle: rgba(162, 183, 186, 0.18);
+  --border-strong: rgba(240, 180, 41, 0.45);
+  --border-cyan: rgba(34, 211, 238, 0.42);
+
+  --scanline-color: rgba(34, 211, 238, 0.035);
+  --vignette-color: rgba(0, 0, 0, 0.48);
+
+  --font-display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+
+  --chamfer-sm: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  --chamfer-md: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+
+  --container-max: 1160px;
+  --nav-height: 70px;
+  --transition-fast: 160ms ease;
+  --transition-med: 260ms ease;
+}
+
+[data-theme="pip-phosphor"] {
+  --bg-base: #06100a;
+  --bg-surface: #0a1910;
+  --bg-surface-alt: #0f2418;
+  --bg-terminal: #040b07;
+  --bg-grid: rgba(77, 255, 136, 0.065);
+
+  --text-primary: #d8ffe4;
+  --text-secondary: #8dd6a6;
+  --text-muted: #58966e;
+
+  --accent-primary: #4dff88;
+  --accent-primary-dim: rgba(77, 255, 136, 0.16);
+  --accent-primary-glow: rgba(77, 255, 136, 0.36);
+
+  --accent-secondary: #c9ff5e;
+  --accent-secondary-dim: rgba(201, 255, 94, 0.15);
+  --accent-secondary-glow: rgba(201, 255, 94, 0.28);
+
+  --accent-signal: #4dff88;
+  --accent-signal-dim: rgba(77, 255, 136, 0.18);
+
+  --accent-alert: #ffbe3b;
+  --accent-alert-dim: rgba(255, 190, 59, 0.18);
+
+  --border-subtle: rgba(77, 255, 136, 0.22);
+  --border-strong: rgba(77, 255, 136, 0.56);
+  --border-cyan: rgba(201, 255, 94, 0.48);
+
+  --scanline-color: rgba(77, 255, 136, 0.045);
+  --vignette-color: rgba(0, 12, 4, 0.56);
+}

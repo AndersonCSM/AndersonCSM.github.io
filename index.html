@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="cyber-vault" data-crt="on">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anderson Carlos // Engenharia de Computação</title>
+  <meta name="description" content="Portfólio técnico de Anderson Carlos com projetos em RISC-V, ESP32, visão computacional, TinyML, modelagem computacional, Go, Rust e infraestrutura Linux.">
+  <meta name="author" content="Anderson Carlos">
+  <meta name="theme-color" content="#080c0e">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Anderson Carlos // Engenharia de Computação">
+  <meta property="og:description" content="Portfólio técnico em hardware digital, sistemas embarcados, visão computacional, modelagem científica e infraestrutura Linux.">
+  <meta property="og:url" content="https://andersoncsm.github.io/">
+  <link rel="canonical" href="https://andersoncsm.github.io/">
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/tokens.css">
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content" data-i18n="skipToContent">Ir para o conteúdo principal</a>
+  <div class="crt-overlay" aria-hidden="true"></div>
+
+  <header class="hud-header">
+    <div class="container hud-header__inner">
+      <a class="brand" href="#top" aria-label="Anderson Carlos — Início">
+        <span class="brand__mark" aria-hidden="true">AC</span>
+        <span>ANDERSON.CSM</span>
+        <span class="brand__tag">// v1.0</span>
+      </a>
+
+      <button
+        id="menu-toggle"
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >Menu</button>
+
+      <nav id="primary-nav" class="hud-nav" aria-label="Navegação principal">
+        <ul class="hud-nav__list">
+          <li><a class="hud-nav__link" href="#about" data-i18n="nav.about">Sobre</a></li>
+          <li><a class="hud-nav__link" href="#projects" data-i18n="nav.projects">Projetos</a></li>
+          <li><a class="hud-nav__link" href="#stack" data-i18n="nav.stack">Stack</a></li>
+          <li><a class="hud-nav__link" href="#roadmap" data-i18n="nav.roadmap">Roadmap</a></li>
+          <li><a class="hud-nav__link" href="#contact" data-i18n="nav.contact">Contato</a></li>
+        </ul>
+
+        <div class="hud-controls">
+          <button id="lang-toggle" class="hud-chip-btn" type="button">PT | en</button>
+          <button id="theme-toggle" class="hud-chip-btn" type="button" aria-pressed="false">Cyber-Vault</button>
+          <button id="crt-toggle" class="hud-chip-btn" type="button" aria-pressed="true">CRT ON</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="status-pill">
+            <span class="status-pill__dot" aria-hidden="true"></span>
+            <span data-i18n="hero.status">ONLINE // ENGENHARIA DE COMPUTAÇÃO</span>
+          </div>
+
+          <h1 id="hero-heading" class="hero__title">
+            Anderson
+            <span class="hero__title-accent">Carlos</span>
+          </h1>
+
+          <p class="hero__role" data-i18n="hero.role">
+            Hardware Digital, Sistemas Embarcados, Visão Computacional e Software de Sistemas
+          </p>
+
+          <p class="hero__summary" data-i18n="hero.summary">
+            Base técnica voltada ao desenvolvimento de processadores RISC-V, pipelines de visão computacional e TinyML no ESP32, simulação científica por autômatos celulares e infraestrutura Linux auto-hospedada.
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#projects" data-i18n="hero.ctaProjects">Explorar Projetos</a>
+            <a class="btn btn--secondary" href="https://github.com/AndersonCSM" target="_blank" rel="noopener noreferrer" data-i18n="hero.ctaGithub">Perfil no GitHub</a>
+            <a class="btn btn--ghost" href="#contact" data-i18n="hero.ctaContact">Abrir Canal</a>
+          </div>
+
+          <div class="hero__meta-strip">
+            <div class="meta-stat">
+              <span class="meta-stat__label" data-i18n="hero.metaFocusLabel">Foco Principal</span>
+              <span class="meta-stat__value" data-i18n="hero.metaFocusValue">Hardware e Embarcados</span>
+            </div>
+            <div class="meta-stat">
+              <span class="meta-stat__label" data-i18n="hero.metaCycleLabel">Ciclo Atual</span>
+              <span class="meta-stat__value" data-i18n="hero.metaCycleValue">2026.2 — 2027.1</span>
+            </div>
+            <div class="meta-stat">
+              <span class="meta-stat__label" data-i18n="hero.metaStatusLabel">Base Web</span>
+              <span class="meta-stat__value" data-i18n="hero.metaStatusValue">v1.0 GitHub Pages</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="console-panel" aria-label="Terminal interativo de telemetria">
+          <div class="console-panel__header">
+            <span data-i18n="console.title">TERMINAL CYBER-VAULT // TELEMETRIA</span>
+            <span class="console-panel__badge" data-i18n="console.badge">LINK ESTÁVEL</span>
+          </div>
+
+          <div class="console-panel__specs">
+            <div class="spec-cell">
+              <span class="spec-cell__k" data-i18n="console.specNode">Nó</span>
+              <span class="spec-cell__v">AndersonCSM.github.io</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-cell__k" data-i18n="console.specArch">Frentes</span>
+              <span class="spec-cell__v" data-i18n="console.specArchValue">RISC-V / ESP32 / Go / Rust</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-cell__k" data-i18n="console.specMode">Modo</span>
+              <span class="spec-cell__v" data-i18n="console.specModeValue">Estático sem Build</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-cell__k" data-i18n="console.specRepo">Origem</span>
+              <span class="spec-cell__v">github.com/AndersonCSM</span>
+            </div>
+          </div>
+
+          <div id="console-output" class="console-output" role="log" aria-live="polite"></div>
+          <div id="console-commands" class="console-commands"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about" class="section section--alt" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="about.kicker">Módulo 01 // Perfil Técnico</span>
+          <h2 id="about-heading" class="section-title" data-i18n="about.title">Arquitetura de Ponta a Ponta</h2>
+          <p class="section-lead" data-i18n="about.lead">
+            Da lógica digital em silício simulado ao software de sistemas e inferência em microcontroladores, cada trilha deste portfólio documenta entregas reais, reprodutíveis e verificáveis.
+          </p>
+        </div>
+
+        <div id="pillars-grid" class="pillars-grid"></div>
+      </div>
+    </section>
+
+    <section id="projects" class="section" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="projects.kicker">Módulo 02 // Registro de Missões</span>
+          <h2 id="projects-heading" class="section-title" data-i18n="projects.title">Projetos e Trilhas Técnicas</h2>
+          <p class="section-lead" data-i18n="projects.lead">
+            Esta versão inicial estabelece a estrutura de publicação no GitHub Pages. Os projetos das Fases 1 a 3 serão promovidos com repositórios e demonstrações conforme forem concluídos.
+          </p>
+        </div>
+
+        <div id="project-filters" class="filter-bar" role="group" aria-label="Filtrar projetos por categoria"></div>
+        <div id="projects-grid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <section id="stack" class="section section--alt" aria-labelledby="stack-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="stack.kicker">Módulo 03 // Diagnóstico de Capacidades</span>
+          <h2 id="stack-heading" class="section-title" data-i18n="stack.title">Stack Técnica e Ferramentas</h2>
+          <p class="section-lead" data-i18n="stack.lead">
+            Tecnologias organizadas por domínio de atuação e estágio atual de consolidação no ciclo de estudos e projetos.
+          </p>
+        </div>
+
+        <div id="stack-grid" class="stack-grid"></div>
+      </div>
+    </section>
+
+    <section id="roadmap" class="section" aria-labelledby="roadmap-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="roadmap.kicker">Módulo 04 // Log de Campanha 2026–2027</span>
+          <h2 id="roadmap-heading" class="section-title" data-i18n="roadmap.title">Evolução Prevista do Portfólio</h2>
+          <p class="section-lead" data-i18n="roadmap.lead">
+            Planejamento estruturado em três fases para construir bases sólidas, executar projetos de alta complexidade e consolidar as entregas nesta página.
+          </p>
+        </div>
+
+        <div id="roadmap-grid" class="roadmap-grid"></div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section--alt" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="hud-panel contact-box">
+          <div class="contact-box__copy">
+            <span class="section-kicker" data-i18n="contact.kicker">Módulo 05 // Canal de Transmissão</span>
+            <h2 id="contact-heading" class="section-title" data-i18n="contact.title">Contato e Repositórios</h2>
+            <p class="section-lead" data-i18n="contact.lead">
+              Para acompanhar o código-fonte dos projetos, discutir arquitetura de sistemas embarcados ou propor colaborações técnicas, utilize os canais diretos abaixo.
+            </p>
+          </div>
+
+          <div id="contact-channels" class="contact-box__channels"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="hud-footer">
+    <div class="container hud-footer__inner">
+      <span data-i18n="footer.stamp">ANDERSON.CSM // PORTFÓLIO ESTÁTICO EM GITHUB PAGES</span>
+      <a href="#top" data-i18n="footer.backToTop">Voltar ao topo</a>
+    </div>
+  </footer>
+
+  <dialog id="project-dialog" class="hud-dialog" aria-labelledby="dialog-project-title">
+    <div class="hud-dialog__header">
+      <span id="dialog-project-id" class="project-card__id"></span>
+      <button id="dialog-close" class="hud-chip-btn" type="button">Fechar</button>
+    </div>
+    <div class="hud-dialog__body">
+      <h3 id="dialog-project-title" class="section-title"></h3>
+      <p id="dialog-project-summary" class="section-lead"></p>
+      <span id="dialog-highlights-title" class="section-kicker">Escopo Técnico</span>
+      <ul id="dialog-project-highlights" class="hud-dialog__highlights"></ul>
+      <ul id="dialog-project-tags" class="tag-list"></ul>
+    </div>
+    <div class="hud-dialog__footer">
+      <div id="dialog-repo-slot"></div>
+    </div>
+  </dialog>
+
+  <script type="module" src="./assets/js/app.js"></script>
+</body>
+</html>
