@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Design Tokens — Cyber-Vault, Pip-Green & Night-City Themes
+   Design Tokens — Cyber-Vault & Pip-Green Themes
    ========================================================================== */
 
 :root,
@@ -51,7 +51,14 @@
   --chamfer-md: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
 
   --container-max: 1180px;
-  --nav-height: 68px;
+  --nav-height: 64px;
+  --dock-height: 76px;
+  --dock-bg: rgba(7, 11, 13, 0.96);
+  --dock-border: rgba(240, 180, 41, 0.42);
+  --toast-bg: rgba(10, 18, 22, 0.97);
+  --toast-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+  --svg-stroke: currentColor;
+  --svg-glow: drop-shadow(0 0 6px var(--accent-primary-glow));
   --transition-fast: 150ms ease;
   --transition-med: 240ms ease;
 }
@@ -95,45 +102,10 @@
   --avatar-filter: grayscale(1) contrast(1.16) sepia(1) hue-rotate(82deg) saturate(1.9);
   --scanline-color: rgba(77, 255, 136, 0.05);
   --vignette-color: rgba(0, 14, 4, 0.58);
-}
 
-[data-theme="night-city"] {
-  --bg-base: #090812;
-  --bg-surface: #121022;
-  --bg-surface-alt: #1a1731;
-  --bg-terminal: #07060f;
-  --bg-grid: rgba(255, 42, 109, 0.06);
-  --bg-header: rgba(9, 8, 18, 0.93);
-
-  --text-primary: #f2f4ff;
-  --text-secondary: #b4b7d6;
-  --text-muted: #7b7fa6;
-
-  --accent-primary: #fcee0a;
-  --accent-primary-dim: rgba(252, 238, 10, 0.16);
-  --accent-primary-glow: rgba(252, 238, 10, 0.36);
-
-  --accent-secondary: #00f0ff;
-  --accent-secondary-dim: rgba(0, 240, 255, 0.15);
-  --accent-secondary-glow: rgba(0, 240, 255, 0.34);
-
-  --accent-signal: #00f0ff;
-  --accent-signal-dim: rgba(0, 240, 255, 0.15);
-
-  --accent-alert: #ff2a6d;
-  --accent-alert-dim: rgba(255, 42, 109, 0.18);
-
-  --border-subtle: rgba(180, 183, 214, 0.2);
-  --border-strong: rgba(252, 238, 10, 0.54);
-  --border-secondary: rgba(0, 240, 255, 0.48);
-
-  --canvas-bg: #07060f;
-  --canvas-grid: rgba(255, 42, 109, 0.14);
-  --canvas-wave-a: #fcee0a;
-  --canvas-wave-b: #00f0ff;
-  --canvas-accent: #ff2a6d;
-
-  --avatar-filter: contrast(1.12) saturate(1.1) hue-rotate(-8deg);
-  --scanline-color: rgba(0, 240, 255, 0.04);
-  --vignette-color: rgba(6, 2, 14, 0.58);
+  --dock-bg: rgba(4, 14, 7, 0.97);
+  --dock-border: rgba(77, 255, 136, 0.52);
+  --toast-bg: rgba(6, 20, 10, 0.97);
+  --toast-shadow: 0 12px 32px rgba(0, 10, 3, 0.72);
+  --svg-glow: drop-shadow(0 0 7px var(--accent-primary-glow));
 }

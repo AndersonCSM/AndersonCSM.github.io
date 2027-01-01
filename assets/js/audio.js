@@ -1,10 +1,11 @@
 /* ==========================================================================
-   Optional Web Audio Synthesizer — AndersonCSM.github.io
-   Sempre desligado por padrão; inicializa AudioContext apenas após ativação.
+   Pip-Boy Web Audio Synthesizer — AndersonCSM.github.io v3.0
+   Habilitado por padrao com desbloqueio automatico na primeira interacao.
    ========================================================================== */
 
 let audioCtx = null;
-let sfxEnabled = false;
+let sfxEnabled = true;
+let unlockBound = false;
 
 function ensureContext() {
   if (!audioCtx) {
@@ -16,6 +17,22 @@ function ensureContext() {
     audioCtx.resume().catch(() => {});
   }
   return audioCtx;
+}
+
+export function unlockAudioOnFirstGesture() {
+  if (unlockBound) return;
+  unlockBound = true;
+
+  const unlock = () => {
+    if (sfxEnabled) {
+      ensureContext();
+    }
+    window.removeEventListener("pointerdown", unlock);
+    window.removeEventListener("keydown", unlock);
+  };
+
+  window.addEventListener("pointerdown", unlock, { passive: true });
+  window.addEventListener("keydown", unlock, { passive: true });
 }
 
 export function setSfxEnabled(enabled) {
@@ -42,8 +59,8 @@ export function playSfx(kind = "click") {
     if (kind === "tab") {
       osc.type = "triangle";
       osc.frequency.setValueAtTime(520, now);
-      osc.frequency.exponentialRampToValueAtTime(760, now + 0.045);
-      gain.gain.setValueAtTime(0.035, now);
+      osc.frequency.exponentialRampToValueAtTime(790, now + 0.042);
+      gain.gain.setValueAtTime(0.036, now);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
       osc.connect(gain);
       gain.connect(ctx.destination);
@@ -55,7 +72,20 @@ export function playSfx(kind = "click") {
     if (kind === "modal") {
       osc.type = "sine";
       osc.frequency.setValueAtTime(420, now);
-      osc.frequency.exponentialRampToValueAtTime(640, now + 0.07);
+      osc.frequency.exponentialRampToValueAtTime(660, now + 0.068);
+      gain.gain.setValueAtTime(0.032, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.085);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.09);
+      return;
+    }
+
+    if (kind === "copy") {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(640, now);
+      osc.frequency.setValueAtTime(880, now + 0.035);
       gain.gain.setValueAtTime(0.032, now);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.085);
       osc.connect(gain);
@@ -66,10 +96,10 @@ export function playSfx(kind = "click") {
     }
 
     osc.type = "square";
-    osc.frequency.setValueAtTime(680, now);
-    osc.frequency.exponentialRampToValueAtTime(440, now + 0.03);
+    osc.frequency.setValueAtTime(700, now);
+    osc.frequency.exponentialRampToValueAtTime(430, now + 0.028);
     gain.gain.setValueAtTime(0.022, now);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.038);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.036);
     osc.connect(gain);
     gain.connect(ctx.destination);
     osc.start(now);

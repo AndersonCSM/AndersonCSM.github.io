@@ -9,10 +9,12 @@
 ## Padrões Técnicos do Projeto
 
 - Manter arquitetura estática zero-build em HTML5, CSS3 e JavaScript ES Modules puros, preservando `.nojekyll`, `404.html` com caminhos iniciados por `/assets/`, `robots.txt` e `sitemap.xml`;
-- Centralizar perfil, traduções `pt` e `en`, projetos em destaque, catálogo público de repositórios, stack e roadmap em `assets/js/data.js`;
-- Nunca vincular repositórios privados do GitHub em links públicos da página;
-- Manter efeitos sonoros Web Audio estritamente desligados por padrão e respeitar `prefers-reduced-motion` em animações, boot e Canvas;
-- Preservar o modo de impressão limpo em `@media print` para exportação em PDF por recrutadores.
+- Centralizar perfil, traduções `en` e `pt`, projetos em destaque, catálogo público de repositórios, stack detalhada, trajetória real de carreira, cursos e dados do currículo em `assets/js/data.js`;
+- Manter a biblioteca de SVGs fosforescentes e ícones de interface em `assets/js/sprites.js`;
+- Nunca vincular repositórios privados do GitHub em links públicos da página e nunca publicar telefone pessoal;
+- Nunca adicionar ao Git arquivos locais privados ou de revisão como `review.md`, arquivos `.pdf` pessoais e capturas de referência em `assets/img/ref_pip.png`;
+- Manter efeitos sonoros Web Audio habilitados por padrão com desbloqueio automático do `AudioContext` na primeira interação do visitante e botão explícito `SFX ON / OFF`, respeitando `prefers-reduced-motion` em animações, boot, SVGs e Canvas;
+- Preservar o modo de impressão limpo em `@media print` exibindo exclusivamente a folha de currículo formatada sem efeitos CRT.
 
 ## Validação Antes de Push
 

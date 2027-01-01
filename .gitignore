@@ -1,0 +1,9 @@
+# Arquivos locais privados e referencias nao publicas
+review.md
+*.pdf
+assets/img/ref_pip.png
+
+# Arquivos temporarios e de sistema
+.DS_Store
+*.tmp
+*.bak

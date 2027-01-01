@@ -1,28 +1,27 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="cyber-vault" data-crt="on">
+<html lang="en" data-theme="cyber-vault" data-crt="on">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Anderson Carlos // Cyberdeck de Engenharia de Computação</title>
-  <meta name="description" content="Portfólio interativo de Anderson Carlos, graduando em Engenharia de Computação na UFERSA e Bacharel em Ciência e Tecnologia, com projetos em IA aplicada, backend e cloud, dados, sistemas embarcados e hardware digital RISC-V.">
+  <title>Anderson Carlos // Computer Engineering Cyberdeck</title>
+  <meta name="description" content="Interactive portfolio of Anderson Carlos, Computer Engineering undergraduate at UFERSA and B.S. in Science and Technology, featuring Applied AI, Backend & Cloud, Data Analytics, Embedded Systems, and RISC-V Digital Hardware.">
   <meta name="author" content="Anderson Carlos">
   <meta name="theme-color" content="#070b0d">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Anderson Carlos // Cyberdeck de Engenharia de Computação">
-  <meta property="og:description" content="Engenharia de Software, Backend e Cloud, IA Aplicada, Dados, Sistemas Embarcados e Hardware Digital RISC-V.">
+  <meta property="og:title" content="Anderson Carlos // Computer Engineering Cyberdeck">
+  <meta property="og:description" content="Software Engineering, Backend & Cloud, Applied AI, Data Analytics, Embedded Systems, and RISC-V Digital Hardware.">
   <meta property="og:url" content="https://andersoncsm.github.io/">
   <link rel="canonical" href="https://andersoncsm.github.io/">
   <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>
     (function () {
       try {
-        var t = localStorage.getItem("acsm_theme");
-        if (t === "cyber-vault" || t === "pip-green" || t === "night-city") {
-          document.documentElement.dataset.theme = t;
-        }
+        var picked = Math.random() < 0.5 ? "cyber-vault" : "pip-green";
+        document.documentElement.dataset.theme = picked;
+        localStorage.setItem("acsm_theme", picked);
         var c = localStorage.getItem("acsm_crt");
         if (c === "on" || c === "off") {
           document.documentElement.dataset.crt = c;
@@ -34,22 +33,23 @@
   <link rel="stylesheet" href="./assets/css/styles.css">
 </head>
 <body id="top">
-  <a class="skip-link" href="#main-content" data-i18n="skipToContent">Ir para o conteúdo principal</a>
+  <a class="skip-link" href="#main-content" data-i18n="skipToContent">Skip to main content</a>
   <div class="crt-overlay" aria-hidden="true"></div>
+  <div id="hud-toast" class="hud-toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <div id="boot-screen" class="boot-screen is-hidden" role="dialog" aria-modal="true" aria-label="Sequência de inicialização">
+  <div id="boot-screen" class="boot-screen is-hidden" role="dialog" aria-modal="true" aria-label="Boot sequence">
     <div class="boot-panel">
       <div class="boot-panel__head">
-        <span data-i18n="boot.header">PIP-OS // CYBERDECK HANDSHAKE v2.0</span>
-        <span data-i18n="boot.status">INICIALIZANDO</span>
+        <span data-i18n="boot.header">PIP-OS // CYBERDECK HANDSHAKE v3.0</span>
+        <span data-i18n="boot.status">BOOTING</span>
       </div>
       <div id="boot-log" class="boot-log" aria-live="polite"></div>
       <div class="boot-progress" aria-hidden="true">
         <div id="boot-progress-bar" class="boot-progress__bar"></div>
       </div>
       <div class="boot-panel__foot">
-        <span data-i18n="boot.hint">Clique ou pressione Esc para pular</span>
-        <button id="boot-skip" class="hud-chip-btn" type="button" data-i18n="boot.skip">Pular Boot</button>
+        <span data-i18n="boot.hint">Click or press Esc to skip</span>
+        <button id="boot-skip" class="hud-chip-btn" type="button" data-i18n="boot.skip">Skip Boot</button>
       </div>
     </div>
   </div>
@@ -59,41 +59,14 @@
       <a class="brand" href="#stat" data-tab-jump="stat" aria-label="Anderson Carlos — STAT">
         <span class="brand__mark" aria-hidden="true">AC</span>
         <span>ANDERSON.CSM</span>
-        <span class="brand__tag">// PIP-OS v2.0</span>
+        <span class="brand__tag">// PIP-OS v3.0</span>
       </a>
 
       <div class="hud-controls">
-        <button id="lang-toggle" class="hud-chip-btn" type="button">PT | en</button>
+        <button id="lang-toggle" class="hud-chip-btn" type="button">pt | EN</button>
         <button id="theme-toggle" class="hud-chip-btn" type="button">Cyber-Vault</button>
         <button id="crt-toggle" class="hud-chip-btn" type="button" aria-pressed="true">CRT ON</button>
-        <button id="sfx-toggle" class="hud-chip-btn" type="button" aria-pressed="false">SFX OFF</button>
-      </div>
-    </div>
-
-    <div class="pip-tabbar-wrap">
-      <div class="container">
-        <nav id="pip-tablist" class="pip-tabbar" role="tablist" aria-label="Módulos do Cyberdeck">
-          <button id="tab-stat" class="pip-tab" type="button" role="tab" aria-selected="true" aria-controls="panel-stat" data-tab="stat">
-            <span class="pip-tab__idx">01</span>
-            <span data-i18n="tabs.stat">STAT</span>
-          </button>
-          <button id="tab-proj" class="pip-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-proj" data-tab="proj">
-            <span class="pip-tab__idx">02</span>
-            <span data-i18n="tabs.proj">PROJ</span>
-          </button>
-          <button id="tab-stack" class="pip-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-stack" data-tab="stack">
-            <span class="pip-tab__idx">03</span>
-            <span data-i18n="tabs.stack">STACK</span>
-          </button>
-          <button id="tab-map" class="pip-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-map" data-tab="map">
-            <span class="pip-tab__idx">04</span>
-            <span data-i18n="tabs.map">MAP</span>
-          </button>
-          <button id="tab-comms" class="pip-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-comms" data-tab="comms">
-            <span class="pip-tab__idx">05</span>
-            <span data-i18n="tabs.comms">COMMS</span>
-          </button>
-        </nav>
+        <button id="sfx-toggle" class="hud-chip-btn" type="button" aria-pressed="true">SFX ON</button>
       </div>
     </div>
   </header>
@@ -102,26 +75,26 @@
     <div class="container">
       <!-- PANEL 01: STAT -->
       <section id="panel-stat" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-stat" data-panel="stat">
-        <div class="stat-layout">
-          <article class="hud-panel identity-card">
+        <article class="hud-panel identity-card">
+          <div class="identity-grid">
             <div class="identity-top">
               <div id="avatar-frame" class="avatar-frame">
+                <div id="avatar-emblem" class="avatar-frame__emblem" aria-hidden="true"></div>
                 <img
                   id="profile-avatar"
-                  class="avatar-frame__img"
-                  src="https://github.com/AndersonCSM.png"
-                  alt="Avatar de Anderson Carlos"
-                  width="96"
-                  height="96"
+                  class="avatar-frame__img is-hidden"
+                  src=""
+                  alt="Anderson Carlos avatar"
+                  width="112"
+                  height="112"
                   loading="eager"
                 >
-                <div class="avatar-frame__fallback" aria-hidden="true">AC</div>
               </div>
 
               <div class="identity-headline">
                 <div class="status-pill">
                   <span class="status-pill__dot" aria-hidden="true"></span>
-                  <span data-i18n="stat.status">ONLINE // ESTÁGIO REMOTO ABERTO</span>
+                  <span data-i18n="stat.status">ONLINE // OPEN TO REMOTE INTERNSHIPS</span>
                 </div>
                 <h1 class="hero__title">
                   Anderson <span class="hero__title-accent">Carlos</span>
@@ -133,76 +106,89 @@
             <p class="hero__summary" data-i18n="stat.summary"></p>
 
             <div class="internship-banner">
-              <span class="internship-banner__label" data-i18n="stat.internshipLabel">Trilhas de Estágio Remoto</span>
+              <span class="internship-banner__label" data-i18n="stat.internshipLabel">Remote Internship Tracks</span>
               <span id="profile-internship"></span>
             </div>
 
-            <div class="hero__actions">
-              <button class="btn btn--primary" type="button" data-tab-jump="proj" data-i18n="stat.ctaProjects">Abrir Projetos</button>
-              <a class="btn btn--secondary" href="https://github.com/AndersonCSM" target="_blank" rel="noopener noreferrer" data-i18n="stat.ctaGithub">Perfil no GitHub</a>
-              <a class="btn btn--ghost" href="https://linkedin.com/in/andersoncarlos-" target="_blank" rel="noopener noreferrer" data-i18n="stat.ctaLinkedin">LinkedIn</a>
+            <div class="hero__bottom-row">
+              <div class="hero__actions">
+                <button class="btn btn--primary" type="button" data-tab-jump="proj" data-i18n="stat.ctaProjects">Open Gigs</button>
+                <a class="btn btn--secondary" href="https://github.com/AndersonCSM" target="_blank" rel="noopener noreferrer" data-i18n="stat.ctaGithub">GitHub Profile</a>
+                <a class="btn btn--ghost" href="https://linkedin.com/in/andersoncarlos-" target="_blank" rel="noopener noreferrer" data-i18n="stat.ctaLinkedin">LinkedIn</a>
+              </div>
+
+              <div class="hero__meta-strip">
+                <div class="meta-stat">
+                  <span class="meta-stat__label" data-i18n="stat.metaReposLabel">Public Repositories</span>
+                  <span class="meta-stat__value" data-i18n="stat.metaReposValue">21 Live on GitHub</span>
+                </div>
+                <div class="meta-stat">
+                  <span class="meta-stat__label" data-i18n="stat.metaGradLabel">Education</span>
+                  <span class="meta-stat__value" data-i18n="stat.metaGradValue">UFERSA // B.S. S&amp;T</span>
+                </div>
+                <div class="meta-stat">
+                  <span class="meta-stat__label" data-i18n="stat.metaLocationLabel">Location</span>
+                  <span class="meta-stat__value" data-i18n="stat.metaLocationValue">Pau dos Ferros, RN</span>
+                </div>
+              </div>
             </div>
-
-            <div class="hero__meta-strip">
-              <div class="meta-stat">
-                <span class="meta-stat__label" data-i18n="stat.metaReposLabel">Repositórios Públicos</span>
-                <span class="meta-stat__value" data-i18n="stat.metaReposValue">21 Ativos no GitHub</span>
-              </div>
-              <div class="meta-stat">
-                <span class="meta-stat__label" data-i18n="stat.metaGradLabel">Formação</span>
-                <span class="meta-stat__value" data-i18n="stat.metaGradValue">UFERSA // B.S. C&amp;T</span>
-              </div>
-              <div class="meta-stat">
-                <span class="meta-stat__label" data-i18n="stat.metaModeLabel">Arquitetura Web</span>
-                <span class="meta-stat__value" data-i18n="stat.metaModeValue">Zero-Build Estático</span>
-              </div>
-            </div>
-          </article>
-
-          <div class="stat-side">
-            <aside class="telemetry-panel" aria-label="Osciloscópio de telemetria">
-              <div class="telemetry-panel__head">
-                <span data-i18n="stat.telemetryTitle">OSCILOSCÓPIO // CLOCK RV32I + SINAL ESP32</span>
-                <span data-i18n="stat.telemetryRate">SINCRONIZADO</span>
-              </div>
-              <canvas id="telemetry-canvas" class="telemetry-canvas" width="480" height="126"></canvas>
-            </aside>
-
-            <aside class="console-panel" aria-label="Terminal compacto de comandos rápidos">
-              <div class="console-panel__header">
-                <span data-i18n="console.title">TERMINAL COMPACTO // COMANDOS RÁPIDOS</span>
-                <span class="console-panel__badge" data-i18n="console.badge">LINK ESTÁVEL</span>
-              </div>
-              <div id="console-output" class="console-output" role="log" aria-live="polite"></div>
-              <div id="console-commands" class="console-commands"></div>
-            </aside>
           </div>
-        </div>
+        </article>
 
+        <!-- Featured Gigs Horizontal Carousel -->
+        <section id="stat-carousel-wrap" class="sub-block gig-carousel-section" aria-labelledby="carousel-heading">
+          <div class="carousel-head">
+            <div>
+              <h2 id="carousel-heading" class="sub-block__title" data-i18n="stat.carouselTitle">Featured Gigs Reel</h2>
+              <p class="carousel-hint" data-i18n="stat.carouselHint">Hover to pause or click any card to inspect details.</p>
+            </div>
+            <div class="carousel-controls">
+              <button id="carousel-prev" class="hud-icon-btn" type="button" aria-label="Previous gig"></button>
+              <button id="carousel-next" class="hud-icon-btn" type="button" aria-label="Next gig"></button>
+            </div>
+          </div>
+          <div class="gig-carousel-viewport">
+            <div id="stat-carousel-track" class="gig-carousel-track"></div>
+          </div>
+          <div id="carousel-dots" class="carousel-dots" role="group" aria-label="Carousel slides"></div>
+        </section>
+
+        <!-- Full-Width Compact Terminal -->
+        <aside class="sub-block console-panel console-panel--wide" aria-label="Compact quick command terminal">
+          <div class="console-panel__header">
+            <span data-i18n="console.title">COMPACT TERMINAL // QUICK COMMANDS</span>
+            <span class="console-panel__badge" data-i18n="console.badge">LINK STABLE</span>
+          </div>
+          <div id="console-output" class="console-output" role="log" aria-live="polite"></div>
+          <div id="console-commands" class="console-commands"></div>
+        </aside>
+
+        <!-- Engineering Attributes -->
         <div class="sub-block">
-          <h2 class="sub-block__title" data-i18n="stat.pillarsTitle">Atributos Técnicos</h2>
+          <h2 class="sub-block__title" data-i18n="stat.pillarsTitle">Engineering Attributes</h2>
           <div id="pillars-grid" class="pillars-grid"></div>
         </div>
 
+        <!-- Perks -->
         <div class="sub-block">
-          <h2 class="sub-block__title" data-i18n="stat.perksTitle">PERKS // Mindset e Além do Código</h2>
+          <h2 class="sub-block__title" data-i18n="stat.perksTitle">PERKS // Mindset and Beyond Code</h2>
           <div id="perks-grid" class="perks-grid"></div>
         </div>
       </section>
 
-      <!-- PANEL 02: PROJ -->
+      <!-- PANEL 02: GIGS -->
       <section id="panel-proj" class="tab-panel" role="tabpanel" aria-labelledby="tab-proj" data-panel="proj">
         <div class="panel-header">
-          <span class="section-kicker" data-i18n="proj.kicker">Módulo 02 // Registro de Missões</span>
-          <h2 class="section-title" data-i18n="proj.title">Projetos em Destaque e Catálogo Público</h2>
+          <span class="section-kicker" data-i18n="proj.kicker">Module 02 // Active Contracts</span>
+          <h2 class="section-title" data-i18n="proj.title">Featured Gigs and Public Registry</h2>
           <p class="section-lead" data-i18n="proj.lead"></p>
         </div>
 
         <div class="proj-toolbar">
-          <div id="project-filters" class="filter-bar" role="group" aria-label="Filtrar projetos por trilha"></div>
+          <div id="project-filters" class="filter-bar" role="group" aria-label="Filter gigs by track"></div>
           <div class="search-box">
-            <label class="sr-only" for="project-search" data-i18n="proj.searchLabel">Buscar projetos e repositórios</label>
-            <input id="project-search" class="search-box__input" type="search" autocomplete="off" placeholder="Buscar por stack, tema ou repositório...">
+            <label class="sr-only" for="project-search" data-i18n="proj.searchLabel">Search gigs and repositories</label>
+            <input id="project-search" class="search-box__input" type="search" autocomplete="off" placeholder="Search by stack, topic, or repository...">
           </div>
         </div>
 
@@ -210,44 +196,76 @@
 
         <div class="sub-block repo-catalog-wrap">
           <div class="repo-catalog-head">
-            <h3 class="sub-block__title" data-i18n="proj.catalogTitle">Índice Completo dos Demais Repositórios Públicos</h3>
+            <h3 class="sub-block__title" data-i18n="proj.catalogTitle">Complete Index of Additional Public Repositories</h3>
             <span id="repo-count" class="repo-count"></span>
           </div>
-          <div id="repo-index-grid" class="repo-index-grid"></div>
+          <div id="repo-index-grid" class="repo-index-list"></div>
+          <nav id="repo-pagination" class="pagination-bar" aria-label="Repository pagination"></nav>
         </div>
       </section>
 
       <!-- PANEL 03: STACK -->
       <section id="panel-stack" class="tab-panel" role="tabpanel" aria-labelledby="tab-stack" data-panel="stack">
         <div class="panel-header">
-          <span class="section-kicker" data-i18n="stack.kicker">Módulo 03 // Diagnóstico de Capacidades</span>
-          <h2 class="section-title" data-i18n="stack.title">Stack Técnica e Ferramentas</h2>
+          <span class="section-kicker" data-i18n="stack.kicker">Module 03 // Capability Diagnostics</span>
+          <h2 class="section-title" data-i18n="stack.title">Technical Stack and Signal Monitor</h2>
           <p class="section-lead" data-i18n="stack.lead"></p>
         </div>
 
         <div id="stack-grid" class="stack-grid"></div>
+
+        <aside class="sub-block telemetry-panel" aria-label="Engineering signal monitor">
+          <div class="telemetry-panel__head">
+            <div class="telemetry-panel__title-wrap">
+              <span data-i18n="stack.monitorTitle">Engineering Signal Monitor</span>
+              <span class="telemetry-panel__rate" data-i18n="stack.monitorRate">LIVE TRACE</span>
+            </div>
+            <div class="telemetry-modes" role="group" aria-label="Signal monitor modes">
+              <button class="filter-btn is-active" type="button" data-signal-mode="rv32i">RV32I CLK</button>
+              <button class="filter-btn" type="button" data-signal-mode="pid">ESP32 PID</button>
+              <button class="filter-btn" type="button" data-signal-mode="ml">NN LOSS</button>
+            </div>
+          </div>
+          <canvas id="telemetry-canvas" class="telemetry-canvas" width="900" height="210"></canvas>
+          <p id="telemetry-caption" class="telemetry-caption"></p>
+        </aside>
       </section>
 
       <!-- PANEL 04: MAP -->
       <section id="panel-map" class="tab-panel" role="tabpanel" aria-labelledby="tab-map" data-panel="map">
         <div class="panel-header">
-          <span class="section-kicker" data-i18n="map.kicker">Módulo 04 // Log de Campanha 2026–2027</span>
-          <h2 class="section-title" data-i18n="map.title">Roadmap Técnico em Três Fases</h2>
+          <span class="section-kicker" data-i18n="map.kicker">Module 04 // Career &amp; Academic Dossier</span>
+          <h2 class="section-title" data-i18n="map.title">Experience, Institutions, and Courses</h2>
           <p class="section-lead" data-i18n="map.lead"></p>
         </div>
 
-        <div id="roadmap-grid" class="roadmap-grid"></div>
+        <article id="career-summary-box" class="hud-panel career-summary"></article>
+
+        <div class="sub-block">
+          <h3 class="sub-block__title" data-i18n="map.experienceTitle">Experience and Institutions</h3>
+          <div id="experience-list" class="timeline-list"></div>
+        </div>
+
+        <div class="sub-block">
+          <h3 class="sub-block__title" data-i18n="map.educationTitle">Academic Education</h3>
+          <div id="education-grid" class="education-grid"></div>
+        </div>
+
+        <div class="sub-block">
+          <h3 class="sub-block__title" data-i18n="map.coursesTitle">Complementary Courses</h3>
+          <div id="courses-list" class="courses-list"></div>
+        </div>
       </section>
 
       <!-- PANEL 05: COMMS -->
       <section id="panel-comms" class="tab-panel" role="tabpanel" aria-labelledby="tab-comms" data-panel="comms">
         <div class="hud-panel contact-box">
           <div class="contact-box__copy">
-            <span class="section-kicker" data-i18n="comms.kicker">Módulo 05 // Canal de Transmissão</span>
-            <h2 class="section-title" data-i18n="comms.title">Contato, Links Diretos e Resumo Imprimível</h2>
+            <span class="section-kicker" data-i18n="comms.kicker">Module 05 // Transmission Channel</span>
+            <h2 class="section-title" data-i18n="comms.title">Contact, Copyable Cards, and Standard PDF Resume</h2>
             <p class="section-lead" data-i18n="comms.lead"></p>
             <div>
-              <button id="print-resume" class="btn btn--primary" type="button" data-i18n="comms.printResume">Gerar Resumo Imprimível / PDF</button>
+              <button id="print-resume" class="btn btn--primary" type="button" data-i18n="comms.printResume">Print / Save Resume PDF</button>
             </div>
             <p class="repo-count" data-i18n="comms.printHint"></p>
           </div>
@@ -260,20 +278,52 @@
 
   <footer class="hud-footer">
     <div class="container hud-footer__inner">
-      <span data-i18n="footer.stamp">ANDERSON.CSM // PIP-OS v2.0 EM GITHUB PAGES</span>
-      <span class="hud-shortcuts" data-i18n="footer.shortcuts">ATALHOS: 1-5 ABAS // SETAS NAVEGAM // ESC FECHA</span>
+      <span data-i18n="footer.stamp">ANDERSON.CSM // PIP-OS v3.0 ON GITHUB PAGES</span>
+      <span class="hud-shortcuts" data-i18n="footer.shortcuts">KEYS: 1-5 TABS // ARROWS NAVIGATE // ESC OR BACK CLOSES MODAL</span>
     </div>
   </footer>
 
+  <!-- Fixed Bottom Pip-Boy Navigation Dock -->
+  <nav id="pip-tablist" class="pip-bottom-dock" role="tablist" aria-label="Cyberdeck Modules">
+    <div class="pip-bottom-dock__inner">
+      <button id="tab-stat" class="pip-tab" type="button" role="tab" aria-selected="true" aria-controls="panel-stat" data-tab="stat">
+        <span class="pip-tab__lamp" aria-hidden="true"></span>
+        <span class="pip-tab__idx">01</span>
+        <span data-i18n="tabs.stat">STAT</span>
+      </button>
+      <button id="tab-proj" class="pip-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-proj" data-tab="proj">
+        <span class="pip-tab__lamp" aria-hidden="true"></span>
+        <span class="pip-tab__idx">02</span>
+        <span data-i18n="tabs.proj">GIGS</span>
+      </button>
+      <button id="tab-stack" class="pip-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-stack" data-tab="stack">
+        <span class="pip-tab__lamp" aria-hidden="true"></span>
+        <span class="pip-tab__idx">03</span>
+        <span data-i18n="tabs.stack">STACK</span>
+      </button>
+      <button id="tab-map" class="pip-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-map" data-tab="map">
+        <span class="pip-tab__lamp" aria-hidden="true"></span>
+        <span class="pip-tab__idx">04</span>
+        <span data-i18n="tabs.map">MAP</span>
+      </button>
+      <button id="tab-comms" class="pip-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-comms" data-tab="comms">
+        <span class="pip-tab__lamp" aria-hidden="true"></span>
+        <span class="pip-tab__idx">05</span>
+        <span data-i18n="tabs.comms">COMMS</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Project Inspection Modal -->
   <dialog id="project-dialog" class="hud-dialog" aria-labelledby="dialog-project-title">
     <div class="hud-dialog__header">
       <span id="dialog-project-id" class="project-card__id"></span>
-      <button id="dialog-close" class="hud-chip-btn" type="button">Fechar</button>
+      <button id="dialog-close" class="hud-icon-btn" type="button" aria-label="Close dialog"></button>
     </div>
     <div class="hud-dialog__body">
       <h3 id="dialog-project-title" class="section-title"></h3>
       <p id="dialog-project-summary" class="section-lead"></p>
-      <span id="dialog-highlights-title" class="section-kicker">Destaques Técnicos</span>
+      <span id="dialog-highlights-title" class="section-kicker">Technical Highlights</span>
       <ul id="dialog-project-highlights" class="hud-dialog__highlights"></ul>
       <ul id="dialog-project-tags" class="tag-list"></ul>
     </div>
@@ -281,6 +331,35 @@
       <div id="dialog-repo-slot"></div>
     </div>
   </dialog>
+
+  <!-- Stack Item Detail Modal -->
+  <dialog id="stack-dialog" class="hud-dialog" aria-labelledby="stack-dialog-title">
+    <div class="hud-dialog__header">
+      <div class="stack-dialog__meta">
+        <span id="stack-dialog-code" class="project-card__id"></span>
+        <span id="stack-dialog-level" class="project-status"></span>
+      </div>
+      <button id="stack-dialog-close" class="hud-icon-btn" type="button" aria-label="Close dialog"></button>
+    </div>
+    <div class="hud-dialog__body">
+      <h3 id="stack-dialog-title" class="section-title"></h3>
+      <div class="stack-dialog__block">
+        <span id="stack-dialog-where-title" class="section-kicker">Where It Was Applied</span>
+        <p id="stack-dialog-where" class="section-lead"></p>
+      </div>
+      <div class="stack-dialog__block">
+        <span id="stack-dialog-purpose-title" class="section-kicker">Engineering Purpose</span>
+        <p id="stack-dialog-purpose" class="section-lead"></p>
+      </div>
+      <div class="stack-dialog__block">
+        <span id="stack-dialog-repos-title" class="section-kicker">Related Public Repositories</span>
+        <div id="stack-dialog-repos" class="stack-dialog__repos"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Clean Resume Sheet Rendered Exclusively in Print / Save-as-PDF -->
+  <section id="print-resume-sheet" class="print-only" aria-hidden="true"></section>
 
   <script type="module" src="./assets/js/app.js"></script>
 </body>

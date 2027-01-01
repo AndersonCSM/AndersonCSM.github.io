@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Portfolio Data & Bilingual Dictionary — AndersonCSM.github.io v2.0
-   Fonte única de dados alinhada aos 21 repositórios públicos de AndersonCSM.
+   Portfolio Data & Bilingual Dictionary — AndersonCSM.github.io v3.0
+   Fonte unica de dados alinhada aos 21 repositorios publicos e ao curriculo.
    ========================================================================== */
 
 export const PROFILE = {
@@ -11,7 +11,11 @@ export const PROFILE = {
   portfolioRepoUrl: "https://github.com/AndersonCSM/AndersonCSM.github.io",
   linkedinUrl: "https://linkedin.com/in/andersoncarlos-",
   email: "andersoncarlos799@gmail.com",
-  avatarUrl: "https://github.com/AndersonCSM.png",
+  avatarUrl: "",
+  location: {
+    pt: "Pau dos Ferros, RN — Brasil",
+    en: "Pau dos Ferros, RN — Brazil"
+  },
   degree: {
     pt: "Engenharia de Computação na UFERSA — Previsão Dez 2027 // Bacharel em Ciência e Tecnologia",
     en: "Computer Engineering Undergraduate at UFERSA — Dec 2027 // B.S. in Science and Technology"
@@ -25,178 +29,31 @@ export const PROFILE = {
 
 export const THEMES = [
   { id: "cyber-vault", label: "Cyber-Vault" },
-  { id: "pip-green", label: "Pip-Green" },
-  { id: "night-city", label: "Night-City" }
+  { id: "pip-green", label: "Pip-Green" }
 ];
 
 export const TABS = ["stat", "proj", "stack", "map", "comms"];
 
 export const UI = {
-  pt: {
-    metaTitle: "Anderson Carlos // Cyberdeck de Engenharia de Computação",
-    metaDescription: "Portfólio interativo de Anderson Carlos, graduando em Engenharia de Computação na UFERSA e Bacharel em Ciência e Tecnologia, com projetos em IA aplicada, backend e cloud, dados, sistemas embarcados e hardware digital RISC-V.",
-    skipToContent: "Ir para o conteúdo principal",
-    boot: {
-      header: "PIP-OS // CYBERDECK HANDSHAKE v2.0",
-      status: "INICIALIZANDO",
-      hint: "Clique ou pressione Esc para pular",
-      skip: "Pular Boot",
-      lines: [
-        { type: "ok", text: "[OK] Verificando núcleo AndersonCSM.github.io v2.0" },
-        { type: "accent", text: "[SYS] Carregando 21 repositórios públicos e 4 trilhas de engenharia" },
-        { type: "ok", text: "[OK] Sincronizando telemetria RV32I, ESP32, IA e Cloud" },
-        { type: "ok", text: "[READY] Interface pronta para operação." }
-      ]
-    },
-    tabs: {
-      stat: "STAT",
-      proj: "PROJ",
-      stack: "STACK",
-      map: "MAP",
-      comms: "COMMS"
-    },
-    controls: {
-      langLabel: "Idioma",
-      crtOn: "CRT ON",
-      crtOff: "CRT OFF",
-      sfxOn: "SFX ON",
-      sfxOff: "SFX OFF"
-    },
-    stat: {
-      status: "ONLINE // ESTÁGIO REMOTO ABERTO",
-      summary: "Desenvolvo sistemas de ponta a ponta conectando software e backend em nuvem, ciência de dados e IA aplicada, além de sistemas embarcados e hardware digital, com foco em arquitetura modular, pipelines reproduzíveis e validação experimental.",
-      internshipLabel: "Trilhas de Estágio Remoto",
-      ctaProjects: "Abrir Projetos",
-      ctaGithub: "Perfil no GitHub",
-      ctaLinkedin: "LinkedIn",
-      metaReposLabel: "Repositórios Públicos",
-      metaReposValue: "21 Ativos no GitHub",
-      metaGradLabel: "Formação",
-      metaGradValue: "UFERSA // B.S. C&T",
-      metaModeLabel: "Arquitetura Web",
-      metaModeValue: "Zero-Build Estático",
-      telemetryTitle: "OSCILOSCÓPIO // CLOCK RV32I + SINAL ESP32",
-      telemetryRate: "SINCRONIZADO",
-      pillarsTitle: "Atributos Técnicos",
-      perksTitle: "PERKS // Mindset e Além do Código"
-    },
-    console: {
-      title: "TERMINAL COMPACTO // COMANDOS RÁPIDOS",
-      badge: "LINK ESTÁVEL",
-      bootLines: [
-        { type: "ok", text: "[OK] Sessão AndersonCSM pronta no visor Cyber-Vault." },
-        { type: "info", text: "[INFO] 6 projetos em destaque e 15 repositórios indexados." },
-        { type: "cmd", text: "Selecione um comando abaixo para consulta imediata." }
-      ],
-      commands: [
-        { id: "whoami", label: "whoami" },
-        { id: "featured", label: "destaques" },
-        { id: "tracks", label: "trilhas" },
-        { id: "contact", label: "contato" },
-        { id: "clear", label: "limpar" }
-      ],
-      responses: {
-        whoami: [
-          "$ whoami --verbose",
-          "NOME: Anderson Carlos — Engenharia de Computação na UFERSA e Bacharel em C&T.",
-          "FOCO: Backend e Cloud, IA Aplicada e Dados, Sistemas Embarcados e Hardware RISC-V.",
-          "STATUS: Aberto para estágios remotos em 4 trilhas técnicas."
-        ],
-        featured: [
-          "$ ls -la /proj/featured",
-          "[01] neural-networks — PyTorch, Keras, SHAP, Turbofan RUL, CNN e LSTM",
-          "[02] distributed-systems — AWS, APIs REST, microsserviços e PostgreSQL",
-          "[03] data-science — Pandas, SQL, Power BI e modelagem preditiva",
-          "[04] control-systems — ESP32, C/C++, PID e pêndulo invertido",
-          "[05] riscv-processor — Verilog, RV32I, FPGA e testbenches",
-          "[06] file-compression — Compressor sem perdas em C com Huffman e MinHeap"
-        ],
-        tracks: [
-          "$ cat /etc/tracks",
-          "AI/DATA: PyTorch, TensorFlow, scikit-learn, Pandas, SQL, Power BI",
-          "CLOUD/SW: AWS, TypeScript, Python, Java, C, C++, Docker, Linux",
-          "HW/EDGE: Verilog, SystemVerilog, RISC-V, MIPS, ESP32, Robótica"
-        ],
-        contact: [
-          "$ ping AndersonCSM",
-          "GITHUB: https://github.com/AndersonCSM",
-          "LINKEDIN: https://linkedin.com/in/andersoncarlos-",
-          "EMAIL: andersoncarlos799@gmail.com"
-        ]
-      }
-    },
-    proj: {
-      kicker: "Módulo 02 // Registro de Missões",
-      title: "Projetos em Destaque e Catálogo Público",
-      lead: "Comece pelos seis projetos principais organizados por trilha de contratação ou filtre e pesquise em todo o catálogo público de repositórios no GitHub.",
-      searchPlaceholder: "Buscar por stack, tema ou repositório...",
-      searchLabel: "Buscar projetos e repositórios",
-      inspect: "Inspecionar",
-      source: "Repositório",
-      statusLive: "Público",
-      catalogTitle: "Índice Completo dos Demais Repositórios Públicos",
-      emptyFeatured: "Nenhum projeto em destaque corresponde ao filtro atual.",
-      emptyCatalog: "Nenhum repositório adicional corresponde à busca atual.",
-      filters: [
-        { id: "all", label: "Todos" },
-        { id: "ai-data", label: "IA e Dados" },
-        { id: "software-cloud", label: "Software e Cloud" },
-        { id: "embedded-control", label: "Embarcados e Controle" },
-        { id: "hardware", label: "Hardware Digital" }
-      ]
-    },
-    stack: {
-      kicker: "Módulo 03 // Diagnóstico de Capacidades",
-      title: "Stack Técnica e Ferramentas",
-      lead: "Competências técnicas consolidadas entre projetos acadêmicos, pipelines experimentais e trilhas ativas de engenharia."
-    },
-    map: {
-      kicker: "Módulo 04 // Log de Campanha 2026–2027",
-      title: "Roadmap Técnico em Três Fases",
-      lead: "Planejamento de evolução contínua para aprofundar processadores RISC-V, visão computacional e TinyML no ESP32, autômatos celulares, Go, Rust e fabricação 3D."
-    },
-    comms: {
-      kicker: "Módulo 05 // Canal de Transmissão",
-      title: "Contato, Links Diretos e Resumo Imprimível",
-      lead: "Disponível para estágios remotos em Engenharia de Software, Backend e Cloud, Dados e IA Aplicada ou Sistemas Embarcados e Hardware. Use os canais diretos abaixo ou gere uma versão limpa para impressão em PDF.",
-      githubLabel: "GitHub",
-      linkedinLabel: "LinkedIn",
-      emailLabel: "E-mail Direto",
-      openLink: "Abrir",
-      copyEmail: "Copiar e-mail",
-      copiedEmail: "Copiado",
-      printResume: "Gerar Resumo Imprimível / PDF",
-      printHint: "O modo de impressão remove efeitos CRT e gera uma folha limpa em fundo branco."
-    },
-    modal: {
-      close: "Fechar",
-      highlightsTitle: "Destaques Técnicos",
-      openRepo: "Abrir Repositório no GitHub"
-    },
-    footer: {
-      stamp: "ANDERSON.CSM // PIP-OS v2.0 EM GITHUB PAGES",
-      shortcuts: "ATALHOS: 1-5 ABAS // SETAS NAVEGAM // ESC FECHA"
-    }
-  },
   en: {
     metaTitle: "Anderson Carlos // Computer Engineering Cyberdeck",
     metaDescription: "Interactive portfolio of Anderson Carlos, Computer Engineering undergraduate at UFERSA and B.S. in Science and Technology, featuring Applied AI, Backend & Cloud, Data Analytics, Embedded Systems, and RISC-V Digital Hardware.",
     skipToContent: "Skip to main content",
     boot: {
-      header: "PIP-OS // CYBERDECK HANDSHAKE v2.0",
+      header: "PIP-OS // CYBERDECK HANDSHAKE v3.0",
       status: "BOOTING",
       hint: "Click or press Esc to skip",
       skip: "Skip Boot",
       lines: [
-        { type: "ok", text: "[OK] Verifying AndersonCSM.github.io v2.0 core" },
-        { type: "accent", text: "[SYS] Loading 21 public repositories and 4 engineering tracks" },
-        { type: "ok", text: "[OK] Syncing RV32I, ESP32, AI, and Cloud telemetry" },
+        { type: "ok", text: "[OK] Verifying AndersonCSM.github.io v3.0 core" },
+        { type: "accent", text: "[SYS] Loading 21 public repositories, career log, and 4 tracks" },
+        { type: "ok", text: "[OK] Initializing signal monitor RV32I, PID, and Neural Net" },
         { type: "ok", text: "[READY] Interface online." }
       ]
     },
     tabs: {
       stat: "STAT",
-      proj: "PROJ",
+      proj: "GIGS",
       stack: "STACK",
       map: "MAP",
       comms: "COMMS"
@@ -212,17 +69,19 @@ export const UI = {
       status: "ONLINE // OPEN TO REMOTE INTERNSHIPS",
       summary: "I engineer end-to-end systems bridging software and cloud backend, data science and applied AI, and embedded and digital hardware — focused on modular architecture, reproducible pipelines, and real-world validation.",
       internshipLabel: "Remote Internship Tracks",
-      ctaProjects: "Open Projects",
+      ctaProjects: "Open Gigs",
       ctaGithub: "GitHub Profile",
       ctaLinkedin: "LinkedIn",
       metaReposLabel: "Public Repositories",
       metaReposValue: "21 Live on GitHub",
       metaGradLabel: "Education",
       metaGradValue: "UFERSA // B.S. S&T",
-      metaModeLabel: "Web Architecture",
-      metaModeValue: "Zero-Build Static",
-      telemetryTitle: "OSCILLOSCOPE // RV32I CLOCK + ESP32 SIGNAL",
-      telemetryRate: "LOCKED",
+      metaLocationLabel: "Location",
+      metaLocationValue: "Pau dos Ferros, RN",
+      carouselTitle: "Featured Gigs Reel",
+      carouselHint: "Hover to pause or click any card to inspect details.",
+      carouselPrev: "Previous gig",
+      carouselNext: "Next gig",
       pillarsTitle: "Engineering Attributes",
       perksTitle: "PERKS // Mindset and Beyond Code"
     },
@@ -230,14 +89,14 @@ export const UI = {
       title: "COMPACT TERMINAL // QUICK COMMANDS",
       badge: "LINK STABLE",
       bootLines: [
-        { type: "ok", text: "[OK] AndersonCSM session online inside Cyber-Vault HUD." },
-        { type: "info", text: "[INFO] 6 featured projects and 15 additional public repos indexed." },
-        { type: "cmd", text: "Select a command below for instant telemetry." }
+        { type: "ok", text: "[OK] AndersonCSM session online inside Pip-Boy HUD v3.0." },
+        { type: "info", text: "[INFO] 6 featured gigs, 15 indexed repos, and full career log ready." },
+        { type: "cmd", text: "Select a command below for instant readout." }
       ],
       commands: [
         { id: "whoami", label: "whoami" },
-        { id: "featured", label: "featured" },
-        { id: "tracks", label: "tracks" },
+        { id: "gigs", label: "gigs" },
+        { id: "career", label: "career" },
         { id: "contact", label: "contact" },
         { id: "clear", label: "clear" }
       ],
@@ -245,23 +104,25 @@ export const UI = {
         whoami: [
           "$ whoami --verbose",
           "NAME: Anderson Carlos — Computer Engineering at UFERSA & B.S. in Science and Technology.",
-          "FOCUS: Backend & Cloud, Applied AI & Data, Embedded Systems, and RISC-V Digital Hardware.",
-          "STATUS: Open to remote internships across 4 engineering tracks."
+          "LOCATION: Pau dos Ferros, RN — Brazil.",
+          "FOCUS: Backend & Cloud, Applied AI & Data, Embedded Systems, and RISC-V Hardware."
         ],
-        featured: [
-          "$ ls -la /proj/featured",
+        gigs: [
+          "$ ls -la /gigs/featured",
           "[01] neural-networks — PyTorch, Keras, SHAP, Turbofan RUL, CNN, and LSTM",
           "[02] distributed-systems — AWS, REST APIs, microservices, and PostgreSQL",
           "[03] data-science — Pandas, SQL, Power BI, and predictive modeling",
           "[04] control-systems — ESP32, C/C++, PID, and inverted pendulum control",
-          "[05] riscv-processor — Verilog, RV32I, FPGA, and simulation testbenches",
+          "[05] riscv-processor — Verilog, RV32I, FPGA, and testbench verification",
           "[06] file-compression — Lossless C compressor using Huffman trees and MinHeap"
         ],
-        tracks: [
-          "$ cat /etc/tracks",
-          "AI/DATA: PyTorch, TensorFlow, scikit-learn, Pandas, SQL, Power BI",
-          "CLOUD/SW: AWS, TypeScript, Python, Java, C, C++, Docker, Linux",
-          "HW/EDGE: Verilog, SystemVerilog, RISC-V, MIPS, ESP32, Robotics"
+        career: [
+          "$ cat /map/experience.log",
+          "2026: Teaching Assistant in Embedded Systems — UFERSA",
+          "2025: Teaching Fellow & Basic Math Mentor — UFERSA",
+          "2024–2025: Business & Data Intern — Klok Tech",
+          "2023–2024: Researcher & Co-Founder — UFERSA Research Lab",
+          "2022–2023: Extension Fellow — Robot em Acao Project, UFERSA"
         ],
         contact: [
           "$ ping AndersonCSM",
@@ -272,17 +133,20 @@ export const UI = {
       }
     },
     proj: {
-      kicker: "Module 02 // Mission Registry",
-      title: "Featured Projects and Public Catalog",
-      lead: "Start with the six featured projects organized by hiring track, or filter and search across the complete index of public GitHub repositories.",
+      kicker: "Module 02 // Active Contracts",
+      title: "Featured Gigs and Public Registry",
+      lead: "Click any featured gig card to inspect architecture highlights and jump to source, or filter and paginate through all additional public GitHub repositories.",
       searchPlaceholder: "Search by stack, topic, or repository...",
-      searchLabel: "Search projects and repositories",
-      inspect: "Inspect",
+      searchLabel: "Search gigs and repositories",
       source: "Repository",
+      cardHint: "Click card to inspect",
       statusLive: "Public",
       catalogTitle: "Complete Index of Additional Public Repositories",
-      emptyFeatured: "No featured projects match the active filter.",
+      emptyFeatured: "No featured gigs match the active filter.",
       emptyCatalog: "No additional repositories match the current query.",
+      pagePrev: "Prev",
+      pageNext: "Next",
+      pageStatus: "Page {current} of {total}",
       filters: [
         { id: "all", label: "All" },
         { id: "ai-data", label: "AI & Data" },
@@ -293,35 +157,236 @@ export const UI = {
     },
     stack: {
       kicker: "Module 03 // Capability Diagnostics",
-      title: "Technical Stack and Tooling",
-      lead: "Core competencies across software architecture, applied machine learning, data pipelines, embedded control, and digital hardware verification."
+      title: "Technical Stack and Signal Monitor",
+      lead: "Click any technology row to view where it was applied across internships, labs, and repositories, and inspect real engineering traces in the signal monitor below.",
+      inspectHint: "Inspect usage",
+      monitorTitle: "Engineering Signal Monitor",
+      monitorRate: "LIVE TRACE",
+      monitorModes: {
+        rv32i: {
+          label: "RV32I CLK",
+          caption: "Clock, ALU_EN, and REG_WR timing alignment illustrating single-cycle datapath execution on the 32-bit RISC-V processor."
+        },
+        pid: {
+          label: "ESP32 PID",
+          caption: "Damped second-order step response converging to setpoint 1.0, mirroring closed-loop tuning for the ESP32 inverted pendulum."
+        },
+        ml: {
+          label: "NN LOSS",
+          caption: "Training versus validation loss convergence across 50 epochs, monitoring generalization and overfitting gap in deep learning runs."
+        }
+      },
+      modalWhereTitle: "Where It Was Applied",
+      modalPurposeTitle: "Engineering Purpose",
+      modalReposTitle: "Related Public Repositories"
     },
     map: {
-      kicker: "Module 04 // Campaign Log 2026–2027",
-      title: "Three-Phase Technical Roadmap",
-      lead: "Active schedule expanding RISC-V multi-cycle design, ESP32 computer vision and TinyML, wildfire cellular automata, Go, Rust, and 3D fabrication."
+      kicker: "Module 04 // Career & Academic Dossier",
+      title: "Experience, Institutions, and Courses",
+      lead: "Verified academic and professional timeline across UFERSA teaching, research, extension, Klok Tech data internship, formal degrees, and complementary certifications.",
+      summaryTitle: "Professional Summary",
+      experienceTitle: "Experience and Institutions",
+      educationTitle: "Academic Education",
+      coursesTitle: "Complementary Courses"
     },
     comms: {
       kicker: "Module 05 // Transmission Channel",
-      title: "Contact, Direct Links, and Printable Summary",
-      lead: "Open to remote internships in Software Engineering, Backend & Cloud, Data Analytics & Applied AI, or Embedded Systems & Hardware. Reach out directly or print a clean PDF summary.",
+      title: "Contact, Copyable Cards, and Standard PDF Resume",
+      lead: "Open to remote internships in Software Engineering, Backend & Cloud, Data Analytics & Applied AI, or Embedded Systems & Hardware. Click any card below to copy instantly or print a clean PDF resume in standard format.",
       githubLabel: "GitHub",
       linkedinLabel: "LinkedIn",
       emailLabel: "Direct Email",
-      openLink: "Open",
-      copyEmail: "Copy email",
-      copiedEmail: "Copied",
-      printResume: "Print / Save Clean PDF Summary",
-      printHint: "Print mode strips CRT effects and formats a clean white-background sheet."
+      copyHint: "Click card to copy",
+      openExternal: "Open link",
+      copiedToast: "{label} copied to clipboard.",
+      printResume: "Print / Save Resume PDF",
+      printHint: "Print mode removes all HUD elements and renders a clean white resume layout without personal phone number."
     },
     modal: {
-      close: "Close",
+      closeLabel: "Close dialog",
       highlightsTitle: "Technical Highlights",
       openRepo: "Open Repository on GitHub"
     },
     footer: {
-      stamp: "ANDERSON.CSM // PIP-OS v2.0 ON GITHUB PAGES",
-      shortcuts: "KEYS: 1-5 TABS // ARROWS NAVIGATE // ESC CLOSES"
+      stamp: "ANDERSON.CSM // PIP-OS v3.0 ON GITHUB PAGES",
+      shortcuts: "KEYS: 1-5 TABS // ARROWS NAVIGATE // ESC OR BACK CLOSES MODAL"
+    }
+  },
+  pt: {
+    metaTitle: "Anderson Carlos // Cyberdeck de Engenharia de Computação",
+    metaDescription: "Portfólio interativo de Anderson Carlos, graduando em Engenharia de Computação na UFERSA e Bacharel em Ciência e Tecnologia, com projetos em IA aplicada, backend e cloud, dados, sistemas embarcados e hardware digital RISC-V.",
+    skipToContent: "Ir para o conteúdo principal",
+    boot: {
+      header: "PIP-OS // CYBERDECK HANDSHAKE v3.0",
+      status: "INICIALIZANDO",
+      hint: "Clique ou pressione Esc para pular",
+      skip: "Pular Boot",
+      lines: [
+        { type: "ok", text: "[OK] Verificando núcleo AndersonCSM.github.io v3.0" },
+        { type: "accent", text: "[SYS] Carregando 21 repositórios públicos, carreira e 4 trilhas" },
+        { type: "ok", text: "[OK] Inicializando monitor de sinais RV32I, PID e Rede Neural" },
+        { type: "ok", text: "[READY] Interface pronta para operação." }
+      ]
+    },
+    tabs: {
+      stat: "STAT",
+      proj: "CONTRATOS",
+      stack: "STACK",
+      map: "MAP",
+      comms: "COMMS"
+    },
+    controls: {
+      langLabel: "Idioma",
+      crtOn: "CRT ON",
+      crtOff: "CRT OFF",
+      sfxOn: "SFX ON",
+      sfxOff: "SFX OFF"
+    },
+    stat: {
+      status: "ONLINE // ESTÁGIO REMOTO ABERTO",
+      summary: "Desenvolvo sistemas de ponta a ponta conectando software e backend em nuvem, ciência de dados e IA aplicada, além de sistemas embarcados e hardware digital, com foco em arquitetura modular, pipelines reproduzíveis e validação experimental.",
+      internshipLabel: "Trilhas de Estágio Remoto",
+      ctaProjects: "Abrir Contratos",
+      ctaGithub: "Perfil no GitHub",
+      ctaLinkedin: "LinkedIn",
+      metaReposLabel: "Repositórios Públicos",
+      metaReposValue: "21 Ativos no GitHub",
+      metaGradLabel: "Formação",
+      metaGradValue: "UFERSA // B.S. C&T",
+      metaLocationLabel: "Localização",
+      metaLocationValue: "Pau dos Ferros, RN",
+      carouselTitle: "Carretel de Contratos em Destaque",
+      carouselHint: "Passe o mouse para pausar ou clique em qualquer card para inspecionar.",
+      carouselPrev: "Contrato anterior",
+      carouselNext: "Próximo contrato",
+      pillarsTitle: "Atributos Técnicos",
+      perksTitle: "PERKS // Mindset e Além do Código"
+    },
+    console: {
+      title: "TERMINAL COMPACTO // COMANDOS RÁPIDOS",
+      badge: "LINK ESTÁVEL",
+      bootLines: [
+        { type: "ok", text: "[OK] Sessão AndersonCSM pronta no visor Pip-Boy v3.0." },
+        { type: "info", text: "[INFO] 6 contratos em destaque, 15 repositórios e log de carreira prontos." },
+        { type: "cmd", text: "Selecione um comando abaixo para consulta imediata." }
+      ],
+      commands: [
+        { id: "whoami", label: "whoami" },
+        { id: "gigs", label: "contratos" },
+        { id: "career", label: "carreira" },
+        { id: "contact", label: "contato" },
+        { id: "clear", label: "limpar" }
+      ],
+      responses: {
+        whoami: [
+          "$ whoami --verbose",
+          "NOME: Anderson Carlos — Engenharia de Computação na UFERSA e Bacharel em C&T.",
+          "LOCAL: Pau dos Ferros, RN — Brasil.",
+          "FOCO: Backend e Cloud, IA Aplicada e Dados, Sistemas Embarcados e Hardware RISC-V."
+        ],
+        gigs: [
+          "$ ls -la /contratos/destaque",
+          "[01] neural-networks — PyTorch, Keras, SHAP, Turbofan RUL, CNN e LSTM",
+          "[02] distributed-systems — AWS, APIs REST, microsserviços e PostgreSQL",
+          "[03] data-science — Pandas, SQL, Power BI e modelagem preditiva",
+          "[04] control-systems — ESP32, C/C++, PID e pêndulo invertido",
+          "[05] riscv-processor — Verilog, RV32I, FPGA e testbenches",
+          "[06] file-compression — Compressor sem perdas em C com Huffman e MinHeap"
+        ],
+        career: [
+          "$ cat /map/experiencia.log",
+          "2026: Monitor de Sistemas Embarcados — UFERSA",
+          "2025: Bolsista de Ensino e Mentor em Matemática Básica — UFERSA",
+          "2024–2025: Estagiário em Negócios e Dados — Klok Tech",
+          "2023–2024: Pesquisador e Co-Fundador — Laboratório de Pesquisa UFERSA",
+          "2022–2023: Bolsista de Extensão — Projeto Robot em Ação, UFERSA"
+        ],
+        contact: [
+          "$ ping AndersonCSM",
+          "GITHUB: https://github.com/AndersonCSM",
+          "LINKEDIN: https://linkedin.com/in/andersoncarlos-",
+          "EMAIL: andersoncarlos799@gmail.com"
+        ]
+      }
+    },
+    proj: {
+      kicker: "Módulo 02 // Contratos Ativos",
+      title: "Contratos em Destaque e Catálogo Público",
+      lead: "Clique diretamente em qualquer card para inspecionar os detalhes técnicos e acessar o código, ou filtre e navegue por páginas no índice completo dos demais repositórios públicos.",
+      searchPlaceholder: "Buscar por stack, tema ou repositório...",
+      searchLabel: "Buscar contratos e repositórios",
+      source: "Repositório",
+      cardHint: "Clique no card para inspecionar",
+      statusLive: "Público",
+      catalogTitle: "Índice Completo dos Demais Repositórios Públicos",
+      emptyFeatured: "Nenhum contrato em destaque corresponde ao filtro atual.",
+      emptyCatalog: "Nenhum repositório adicional corresponde à busca atual.",
+      pagePrev: "Anterior",
+      pageNext: "Próxima",
+      pageStatus: "Página {current} de {total}",
+      filters: [
+        { id: "all", label: "Todos" },
+        { id: "ai-data", label: "IA e Dados" },
+        { id: "software-cloud", label: "Software e Cloud" },
+        { id: "embedded-control", label: "Embarcados e Controle" },
+        { id: "hardware", label: "Hardware Digital" }
+      ]
+    },
+    stack: {
+      kicker: "Módulo 03 // Diagnóstico de Capacidades",
+      title: "Stack Técnica e Monitor de Sinais",
+      lead: "Clique em qualquer tecnologia para abrir onde foi aplicada em estágios, laboratórios e repositórios, e explore os sinais reais de engenharia no monitor abaixo.",
+      inspectHint: "Ver uso",
+      monitorTitle: "Monitor de Sinais de Engenharia",
+      monitorRate: "SINAL ATIVO",
+      monitorModes: {
+        rv32i: {
+          label: "RV32I CLK",
+          caption: "Alinhamento temporal de clock, ALU_EN e REG_WR ilustrando execução monociclo no processador RISC-V de 32 bits."
+        },
+        pid: {
+          label: "ESP32 PID",
+          caption: "Resposta ao degrau subamortecida convergindo ao setpoint 1.0, refletindo sintonia de malha fechada no pêndulo invertido com ESP32."
+        },
+        ml: {
+          label: "NN LOSS",
+          caption: "Curvas de perda de treino e validação ao longo de 50 épocas para acompanhamento de convergência e generalização."
+        }
+      },
+      modalWhereTitle: "Onde Foi Aplicada",
+      modalPurposeTitle: "Finalidade de Engenharia",
+      modalReposTitle: "Repositórios Públicos Relacionados"
+    },
+    map: {
+      kicker: "Módulo 04 // Dossiê Profissional e Acadêmico",
+      title: "Experiência, Instituições e Cursos",
+      lead: "Trajetória verificada entre monitorias, pesquisa, extensão na UFERSA, estágio em negócios e dados na Klok Tech, graduações e cursos complementares concluídos.",
+      summaryTitle: "Resumo Profissional",
+      experienceTitle: "Experiência e Instituições",
+      educationTitle: "Formação Acadêmica",
+      coursesTitle: "Cursos Complementares"
+    },
+    comms: {
+      kicker: "Módulo 05 // Canal de Transmissão",
+      title: "Contato, Cards Copiáveis e Currículo em PDF",
+      lead: "Disponível para estágios remotos em Engenharia de Software, Backend e Cloud, Dados e IA Aplicada ou Sistemas Embarcados e Hardware. Clique em qualquer card para copiar imediatamente ou gere o PDF no padrão do currículo.",
+      githubLabel: "GitHub",
+      linkedinLabel: "LinkedIn",
+      emailLabel: "E-mail Direto",
+      copyHint: "Clique no card para copiar",
+      openExternal: "Abrir link",
+      copiedToast: "{label} copiado para a área de transferência.",
+      printResume: "Gerar Currículo em PDF",
+      printHint: "O modo de impressão remove toda a interface HUD e gera uma folha limpa no padrão corporativo sem número de telefone."
+    },
+    modal: {
+      closeLabel: "Fechar janela",
+      highlightsTitle: "Destaques Técnicos",
+      openRepo: "Abrir Repositório no GitHub"
+    },
+    footer: {
+      stamp: "ANDERSON.CSM // PIP-OS v3.0 EM GITHUB PAGES",
+      shortcuts: "ATALHOS: 1-5 ABAS // SETAS NAVEGAM // ESC OU VOLTAR FECHA MODAL"
     }
   }
 };
@@ -329,6 +394,7 @@ export const UI = {
 export const PILLARS = [
   {
     code: "ATTR-01 // AI & DATA",
+    iconKey: "ai-data",
     title: { pt: "IA Aplicada e Dados", en: "Applied AI and Data" },
     description: {
       pt: "Redes neurais em PyTorch e Keras, explicabilidade com SHAP, pipelines de dados em Pandas, SQL e painéis em Power BI.",
@@ -337,6 +403,7 @@ export const PILLARS = [
   },
   {
     code: "ATTR-02 // CLOUD",
+    iconKey: "cloud",
     title: { pt: "Backend e Nuvem", en: "Backend and Cloud" },
     description: {
       pt: "Arquiteturas distribuídas na AWS, APIs REST, microsserviços, persistência relacional em PostgreSQL e clientes web.",
@@ -345,6 +412,7 @@ export const PILLARS = [
   },
   {
     code: "ATTR-03 // EDGE",
+    iconKey: "edge",
     title: { pt: "Embarcados e Controle", en: "Embedded and Control" },
     description: {
       pt: "Firmware em C e C++ no ESP32, controle PID em tempo real, robótica autônoma e telemetria integrada via web.",
@@ -353,6 +421,7 @@ export const PILLARS = [
   },
   {
     code: "ATTR-04 // SILICON",
+    iconKey: "silicon",
     title: { pt: "Hardware Digital", en: "Digital Hardware" },
     description: {
       pt: "Processadores RISC-V RV32I e MIPS 32 bits em Verilog e SystemVerilog, módulos FPGA e verificação por testbenches.",
@@ -364,6 +433,7 @@ export const PILLARS = [
 export const PERKS = [
   {
     tag: "PERK-01 // ENGENHARIA",
+    iconKey: "modular",
     title: { pt: "Arquitetura Modular e Reprodutível", en: "Modular and Reproducible Architecture" },
     description: {
       pt: "Documentação versionada, experimentos replicáveis e validação completa da simulação até a implantação real.",
@@ -372,6 +442,7 @@ export const PERKS = [
   },
   {
     tag: "PERK-02 // SCI-FI",
+    iconKey: "scifi",
     title: { pt: "Leitor de Ficção Científica", en: "Sci-Fi Reader" },
     description: {
       pt: "Inspirado por clássicos como O Guia do Mochileiro das Galáxias — curiosidade sistêmica e bom humor diante de problemas complexos.",
@@ -380,6 +451,7 @@ export const PERKS = [
   },
   {
     tag: "PERK-03 // ESTRATÉGIA",
+    iconKey: "strategy",
     title: { pt: "Gestão de Recursos e Estratégia", en: "Strategy and Resource Management" },
     description: {
       pt: "Fã de Age of Empires II, Cities: Skylines e Against the Storm — otimização de gargalos, trade-offs e planejamento sob restrições.",
@@ -390,7 +462,7 @@ export const PERKS = [
 
 export const FEATURED_PROJECTS = [
   {
-    id: "MSN-01",
+    id: "GIG-01",
     category: "ai-data",
     track: { pt: "IA Aplicada / ML", en: "Applied AI / ML" },
     repoUrl: "https://github.com/AndersonCSM/neural-networks",
@@ -414,7 +486,7 @@ export const FEATURED_PROJECTS = [
     tags: ["Python", "PyTorch", "Keras", "SHAP", "CNN", "LSTM"]
   },
   {
-    id: "MSN-02",
+    id: "GIG-02",
     category: "software-cloud",
     track: { pt: "Backend e Cloud", en: "Backend & Cloud" },
     repoUrl: "https://github.com/AndersonCSM/distributed-systems",
@@ -438,7 +510,7 @@ export const FEATURED_PROJECTS = [
     tags: ["TypeScript", "AWS", "REST APIs", "PostgreSQL", "Microservices"]
   },
   {
-    id: "MSN-03",
+    id: "GIG-03",
     category: "ai-data",
     track: { pt: "Análise de Dados / BI", en: "Data Analytics / BI" },
     repoUrl: "https://github.com/AndersonCSM/data-science",
@@ -462,7 +534,7 @@ export const FEATURED_PROJECTS = [
     tags: ["Python", "Pandas", "SQL", "Power BI", "Statistics"]
   },
   {
-    id: "MSN-04",
+    id: "GIG-04",
     category: "embedded-control",
     track: { pt: "Embarcados e Controle", en: "Embedded & Control" },
     repoUrl: "https://github.com/AndersonCSM/control-systems",
@@ -486,7 +558,7 @@ export const FEATURED_PROJECTS = [
     tags: ["C/C++", "ESP32", "PID", "Control Theory", "Telemetry"]
   },
   {
-    id: "MSN-05",
+    id: "GIG-05",
     category: "hardware",
     track: { pt: "Hardware Digital", en: "Digital Hardware" },
     repoUrl: "https://github.com/AndersonCSM/riscv-processor",
@@ -510,7 +582,7 @@ export const FEATURED_PROJECTS = [
     tags: ["Verilog", "RISC-V", "RV32I", "FPGA", "Testbenches"]
   },
   {
-    id: "MSN-06",
+    id: "GIG-06",
     category: "software-cloud",
     track: { pt: "Sistemas e Algoritmos", en: "Systems & Algorithms" },
     repoUrl: "https://github.com/AndersonCSM/file-compression",
@@ -693,97 +765,516 @@ export const STACK_GROUPS = [
     code: "SYS-LANG",
     title: { pt: "Linguagens e HDL", en: "Languages and HDL" },
     items: [
-      { name: "Python / C / C++", level: { pt: "Core", en: "Core" } },
-      { name: "Java / TypeScript / SQL", level: { pt: "Core", en: "Core" } },
-      { name: "Verilog / SystemVerilog", level: { pt: "Ativo", en: "Active" } },
-      { name: "Go e Rust", level: { pt: "Roadmap 2027", en: "2027 Roadmap" } }
+      {
+        id: "lang-python-c-cpp",
+        name: "Python / C / C++",
+        level: { pt: "Core", en: "Core" },
+        details: {
+          whereUsed: {
+            pt: "Laboratório de Pesquisa da UFERSA, monitoria de Sistemas Embarcados, compressor Huffman em C, projetos de controle PID no ESP32 e pipelines de ciência de dados e IA.",
+            en: "UFERSA Research Lab, Embedded Systems teaching assistantship, C Huffman compressor, ESP32 PID control firmware, and data science and AI pipelines."
+          },
+          purpose: {
+            pt: "Resolver desde algoritmos de baixo nível com gestão explícita de memória e firmware de tempo real até computação científica, automação e treinamento de redes neurais.",
+            en: "Cover low-level memory-managed algorithms and real-time firmware through scientific computing, automation, and neural network training."
+          },
+          repos: [
+            { name: "file-compression", url: "https://github.com/AndersonCSM/file-compression" },
+            { name: "python-development", url: "https://github.com/AndersonCSM/python-development" },
+            { name: "c-development", url: "https://github.com/AndersonCSM/c-development" }
+          ]
+        }
+      },
+      {
+        id: "lang-java-ts-sql",
+        name: "Java / TypeScript / SQL",
+        level: { pt: "Core", en: "Core" },
+        details: {
+          whereUsed: {
+            pt: "Estágio em Negócios e Dados na Klok Tech com SQL em PostgreSQL, sistemas distribuídos na AWS em TypeScript e disciplinas de engenharia de software com Java.",
+            en: "Business & Data Internship at Klok Tech using SQL on PostgreSQL, AWS distributed systems in TypeScript, and Java software engineering coursework."
+          },
+          purpose: {
+            pt: "Construir APIs REST, serviços backend orientados a objetos, integrações em nuvem e consultas analíticas para indicadores estratégicos de negócio.",
+            en: "Build REST APIs, object-oriented backend services, cloud integrations, and analytical queries supporting business decisions."
+          },
+          repos: [
+            { name: "distributed-systems", url: "https://github.com/AndersonCSM/distributed-systems" },
+            { name: "java-development", url: "https://github.com/AndersonCSM/java-development" },
+            { name: "data-science", url: "https://github.com/AndersonCSM/data-science" }
+          ]
+        }
+      },
+      {
+        id: "lang-verilog-sv",
+        name: "Verilog / SystemVerilog",
+        level: { pt: "Ativo", en: "Active" },
+        details: {
+          whereUsed: {
+            pt: "Disciplinas e projetos de arquitetura de computadores na UFERSA incluindo processadores RISC-V RV32I, MIPS 32 bits, máquinas de estados e circuitos digitais.",
+            en: "Computer architecture projects at UFERSA including 32-bit RISC-V RV32I, MIPS processors, finite state machines, and digital circuits."
+          },
+          purpose: {
+            pt: "Modelar datapaths digitais modulares em nível RTL, sintetizar módulos voltados a FPGA e validar comportamento via testbenches e análise de waveforms.",
+            en: "Model modular RTL digital datapaths, target FPGA synthesis, and verify hardware correctness with testbenches and waveform inspection."
+          },
+          repos: [
+            { name: "riscv-processor", url: "https://github.com/AndersonCSM/riscv-processor" },
+            { name: "mips-processor", url: "https://github.com/AndersonCSM/mips-processor" },
+            { name: "digital-circuits", url: "https://github.com/AndersonCSM/digital-circuits" }
+          ]
+        }
+      },
+      {
+        id: "lang-go-rust",
+        name: "Go / Rust / Shell",
+        level: { pt: "Em evolução", en: "Growing" },
+        details: {
+          whereUsed: {
+            pt: "Automação de ambiente Linux em scripts Shell e estudos práticos contínuos em sistemas concorrentes e ferramentas CLI de alto desempenho.",
+            en: "Linux workflow automation via Shell scripts and ongoing practical studies in concurrent systems and high-performance CLI tooling."
+          },
+          purpose: {
+            pt: "Automatizar tarefas repetitivas de engenharia em sistemas Unix e ampliar repertório em serviços concorrentes seguros e eficientes.",
+            en: "Automate repetitive Unix engineering tasks and expand systems programming capability for safe concurrent services."
+          },
+          repos: [
+            { name: "useful-linux", url: "https://github.com/AndersonCSM/useful-linux" },
+            { name: "dio-trainings", url: "https://github.com/AndersonCSM/dio-trainings" }
+          ]
+        }
+      }
     ]
   },
   {
     code: "SYS-AI",
     title: { pt: "Dados, Analytics e IA", en: "Data, Analytics, and AI" },
     items: [
-      { name: "PyTorch / TensorFlow / Keras", level: { pt: "Core", en: "Core" } },
-      { name: "scikit-learn / SHAP", level: { pt: "Ativo", en: "Active" } },
-      { name: "Pandas / NumPy / Estatística", level: { pt: "Core", en: "Core" } },
-      { name: "PostgreSQL / Power BI", level: { pt: "Ativo", en: "Active" } }
+      {
+        id: "ai-pytorch-keras",
+        name: "PyTorch / TensorFlow / Keras",
+        level: { pt: "Core", en: "Core" },
+        details: {
+          whereUsed: {
+            pt: "Projetos de manutenção preditiva de turbinas no dataset NASA N-CMAPSS, classificação de doenças em plantas com CNN e séries temporais financeiras com LSTM.",
+            en: "Turbofan predictive maintenance on NASA N-CMAPSS, CNN plant pathology classification, and LSTM financial time-series projects."
+          },
+          purpose: {
+            pt: "Treinar, validar e comparar modelos de aprendizado profundo para regressão temporal, visão computacional e diagnóstico preditivo.",
+            en: "Train, validate, and compare deep learning architectures for temporal regression, computer vision, and predictive diagnostics."
+          },
+          repos: [
+            { name: "neural-networks", url: "https://github.com/AndersonCSM/neural-networks" },
+            { name: "intelligent-systems", url: "https://github.com/AndersonCSM/intelligent-systems" }
+          ]
+        }
+      },
+      {
+        id: "ai-sklearn-shap",
+        name: "scikit-learn / SHAP",
+        level: { pt: "Ativo", en: "Active" },
+        details: {
+          whereUsed: {
+            pt: "Pipelines de redes neurais e sistemas inteligentes voltados a interpretação de atributos em estimativa de vida útil remanescente e modelagem clássica.",
+            en: "Neural network and intelligent systems pipelines focused on feature attribution for remaining useful life estimation and classical ML."
+          },
+          purpose: {
+            pt: "Aumentar transparência e auditabilidade de modelos preditivos, avaliando impacto real de sensores e métricas de validação cruzada.",
+            en: "Improve predictive model interpretability and auditability by quantifying sensor contributions and cross-validation metrics."
+          },
+          repos: [
+            { name: "neural-networks", url: "https://github.com/AndersonCSM/neural-networks" },
+            { name: "data-science", url: "https://github.com/AndersonCSM/data-science" }
+          ]
+        }
+      },
+      {
+        id: "ai-pandas-numpy",
+        name: "Pandas / NumPy / Estatística",
+        level: { pt: "Core", en: "Core" },
+        details: {
+          whereUsed: {
+            pt: "Laboratório de Pesquisa da UFERSA com métodos numéricos e monitoramento de emissões de CO2, além de projetos de análise exploratória e validação.",
+            en: "UFERSA Research Lab applying numerical methods and CO2 emissions monitoring dashboards alongside exploratory analysis repositories."
+          },
+          purpose: {
+            pt: "Estruturar saneamento, transformação e auditoria estatística de dados brutos antes da visualização analítica ou modelagem preditiva.",
+            en: "Perform data cleaning, transformation, and statistical validation on raw datasets prior to BI visualization or predictive modeling."
+          },
+          repos: [
+            { name: "numerical-methods", url: "https://github.com/AndersonCSM/numerical-methods" },
+            { name: "data-science", url: "https://github.com/AndersonCSM/data-science" }
+          ]
+        }
+      },
+      {
+        id: "ai-postgres-powerbi",
+        name: "PostgreSQL / Power BI",
+        level: { pt: "Ativo", en: "Active" },
+        details: {
+          whereUsed: {
+            pt: "Estágio na Klok Tech para extração, transformação e análise de dados em banco PostgreSQL e dashboards de apoio à decisão, além de projetos de BI.",
+            en: "Klok Tech internship performing SQL extraction, transformation, and analysis on PostgreSQL alongside BI reporting and decision dashboards."
+          },
+          purpose: {
+            pt: "Transformar registros operacionais em indicadores confiáveis e painéis visuais executivos orientados a métricas estratégicas.",
+            en: "Turn operational records into reliable KPIs and executive visual dashboards supporting data-driven business decisions."
+          },
+          repos: [
+            { name: "data-science", url: "https://github.com/AndersonCSM/data-science" },
+            { name: "distributed-systems", url: "https://github.com/AndersonCSM/distributed-systems" }
+          ]
+        }
+      }
     ]
   },
   {
     code: "SYS-CLOUD",
     title: { pt: "Cloud, DevOps e Linux", en: "Cloud, DevOps, and Linux" },
     items: [
-      { name: "AWS / REST APIs / Microsserviços", level: { pt: "Ativo", en: "Active" } },
-      { name: "Linux / Shell / Systemd", level: { pt: "Core", en: "Core" } },
-      { name: "Docker / Git / GitHub Pages", level: { pt: "Core", en: "Core" } },
-      { name: "Homelab e Serviços Auto-hospedados", level: { pt: "Em andamento", en: "In Progress" } }
+      {
+        id: "cloud-aws-rest",
+        name: "AWS / REST APIs / Microsserviços",
+        level: { pt: "Ativo", en: "Active" },
+        details: {
+          whereUsed: {
+            pt: "Repositório de sistemas distribuídos integrando serviços em nuvem AWS, filas de mensageria, APIs REST autenticadas e clientes full-stack.",
+            en: "Distributed systems repository integrating AWS cloud services, message queues, authenticated REST APIs, and full-stack clients."
+          },
+          purpose: {
+            pt: "Projetar serviços web desacoplados, escaláveis e confiáveis com persistência relacional e contratos bem definidos entre cliente e servidor.",
+            en: "Design decoupled, reliable, and scalable web services with relational persistence and well-defined client-server contracts."
+          },
+          repos: [
+            { name: "distributed-systems", url: "https://github.com/AndersonCSM/distributed-systems" },
+            { name: "web-development", url: "https://github.com/AndersonCSM/web-development" }
+          ]
+        }
+      },
+      {
+        id: "cloud-linux-systemd",
+        name: "Linux / Shell / Systemd",
+        level: { pt: "Core", en: "Core" },
+        details: {
+          whereUsed: {
+            pt: "Ambiente diário de desenvolvimento, scripts de automação e laboratórios práticos de administração e produtividade Linux.",
+            en: "Daily development workstation, automation scripting, and hands-on Linux administration labs."
+          },
+          purpose: {
+            pt: "Padronizar ambientes reproduzíveis, diagnosticar serviços de sistema e automatizar fluxos de trabalho de engenharia via terminal.",
+            en: "Standardize reproducible environments, diagnose system services, and automate engineering workflows from the terminal."
+          },
+          repos: [
+            { name: "useful-linux", url: "https://github.com/AndersonCSM/useful-linux" },
+            { name: "dio-trainings", url: "https://github.com/AndersonCSM/dio-trainings" }
+          ]
+        }
+      },
+      {
+        id: "cloud-docker-git",
+        name: "Docker / Git / GitHub Pages",
+        level: { pt: "Core", en: "Core" },
+        details: {
+          whereUsed: {
+            pt: "Versionamento de todos os 21 repositórios públicos, conteinerização em laboratórios DIO e publicação contínua deste portfólio zero-build.",
+            en: "Version control across all 21 public repositories, containerization labs, and static deployment of this zero-build portfolio."
+          },
+          purpose: {
+            pt: "Garantir rastreabilidade de código, isolamento de dependências e entrega estática confiável com baixo custo de manutenção.",
+            en: "Ensure code traceability, dependency isolation, and reliable static publishing with low operational overhead."
+          },
+          repos: [
+            { name: "AndersonCSM.github.io", url: "https://github.com/AndersonCSM/AndersonCSM.github.io" },
+            { name: "dio-trainings", url: "https://github.com/AndersonCSM/dio-trainings" }
+          ]
+        }
+      },
+      {
+        id: "cloud-web-ui",
+        name: "HTML5 / CSS3 / JS / SwiftUI",
+        level: { pt: "Ativo", en: "Active" },
+        details: {
+          whereUsed: {
+            pt: "Portfólio interativo AndersonCSM.github.io em ES Modules puros, clientes web de telemetria e estudos de interface declarativa em SwiftUI.",
+            en: "AndersonCSM.github.io interactive portfolio in pure ES Modules, telemetry web clients, and declarative UI studies in SwiftUI."
+          },
+          purpose: {
+            pt: "Entregar interfaces rápidas, acessíveis e responsivas sem dependência desnecessária de frameworks pesados ou etapas de build complexas.",
+            en: "Deliver fast, accessible, responsive interfaces without unnecessary heavy frameworks or complex build pipelines."
+          },
+          repos: [
+            { name: "web-development", url: "https://github.com/AndersonCSM/web-development" },
+            { name: "swift-ui", url: "https://github.com/AndersonCSM/swift-ui" }
+          ]
+        }
+      }
     ]
   },
   {
     code: "SYS-HW",
     title: { pt: "Embarcados, Controle e Hardware", en: "Embedded, Control, and Hardware" },
     items: [
-      { name: "ESP32 / Controle PID / Telemetria", level: { pt: "Core", en: "Core" } },
-      { name: "RISC-V RV32I / MIPS / FPGA", level: { pt: "Ativo", en: "Active" } },
-      { name: "Visão Computacional e TinyML na Borda", level: { pt: "Em andamento", en: "In Progress" } },
-      { name: "Modelagem 3D / Impressão 3D e MDF", level: { pt: "Roadmap 2027", en: "2027 Roadmap" } }
+      {
+        id: "hw-esp32-pid",
+        name: "ESP32 / Controle PID / Telemetria",
+        level: { pt: "Core", en: "Core" },
+        details: {
+          whereUsed: {
+            pt: "Projeto de estabilização de pêndulo invertido com firmware em C/C++ no ESP32 e monitoria de Sistemas Embarcados na UFERSA.",
+            en: "Inverted pendulum stabilization project using C/C++ firmware on ESP32 and Embedded Systems teaching assistantship at UFERSA."
+          },
+          purpose: {
+            pt: "Integrar leitura de sensores, atuação em malha fechada em tempo real e visualização remota de resposta dinâmica.",
+            en: "Integrate sensor acquisition, real-time closed-loop actuation, and remote web telemetry visualization."
+          },
+          repos: [
+            { name: "control-systems", url: "https://github.com/AndersonCSM/control-systems" },
+            { name: "embedded-systems", url: "https://github.com/AndersonCSM/embedded-systems" }
+          ]
+        }
+      },
+      {
+        id: "hw-riscv-mips-fpga",
+        name: "RISC-V RV32I / MIPS / FPGA",
+        level: { pt: "Ativo", en: "Active" },
+        details: {
+          whereUsed: {
+            pt: "Desenvolvimento de processadores de 32 bits RV32I e MIPS em Verilog, com ULA, banco de registradores, unidade de controle e testbenches.",
+            en: "Development of 32-bit RV32I and MIPS processors in Verilog featuring ALU, register file, control unit, and automated testbenches."
+          },
+          purpose: {
+            pt: "Dominar arquitetura de computadores do nível de portas lógicas até execução de instruções, preparando base para pipeline e síntese em FPGA.",
+            en: "Master computer architecture from logic gates to instruction execution, building foundations for pipelined FPGA designs."
+          },
+          repos: [
+            { name: "riscv-processor", url: "https://github.com/AndersonCSM/riscv-processor" },
+            { name: "mips-processor", url: "https://github.com/AndersonCSM/mips-processor" },
+            { name: "hdl-projects", url: "https://github.com/AndersonCSM/hdl-projects" }
+          ]
+        }
+      },
+      {
+        id: "hw-robotics",
+        name: "Robótica / Eletrônica / Extensão",
+        level: { pt: "Ativo", en: "Active" },
+        details: {
+          whereUsed: {
+            pt: "Projeto de extensão Robot em Ação na UFERSA ensinando robótica educacional e repositório de cinemática e navegação autônoma.",
+            en: "UFERSA Robot em Acao extension project teaching educational robotics and coursework covering kinematics and autonomous navigation."
+          },
+          purpose: {
+            pt: "Combinar fundamentos de eletrônica, atuação mecânica e programação lógica em protótipos físicos e ensino prático.",
+            en: "Combine electronics fundamentals, mechanical actuation, and programming logic across physical prototypes and hands-on teaching."
+          },
+          repos: [
+            { name: "introduction-robotics", url: "https://github.com/AndersonCSM/introduction-robotics" },
+            { name: "embedded-systems", url: "https://github.com/AndersonCSM/embedded-systems" }
+          ]
+        }
+      },
+      {
+        id: "hw-parallel-ml",
+        name: "Computação Paralela / TinyML",
+        level: { pt: "Em evolução", en: "Growing" },
+        details: {
+          whereUsed: {
+            pt: "Formação complementar em Programação Paralela e Vetorial no LNCC e integração crescente de modelos leves na borda com ESP32.",
+            en: "Complementary training in Parallel and Vector Programming at LNCC alongside edge-deployed lightweight model experiments on ESP32."
+          },
+          purpose: {
+            pt: "Otimizar desempenho computacional em cargas numéricas e viabilizar inferência embarcada sob restrições de memória e energia.",
+            en: "Accelerate numerical workloads and enable embedded inference under tight memory and power budgets."
+          },
+          repos: [
+            { name: "numerical-methods", url: "https://github.com/AndersonCSM/numerical-methods" },
+            { name: "neural-networks", url: "https://github.com/AndersonCSM/neural-networks" }
+          ]
+        }
+      }
     ]
   }
 ];
 
-export const ROADMAP = [
+export const CAREER_SUMMARY = {
+  pt: "Estudante de Engenharia de Computação na UFERSA e Bacharel em Ciência e Tecnologia, com experiência prática em dados e SQL na Klok Tech, pesquisa científica com Python e dashboards de monitoramento de emissões, monitoria de Sistemas Embarcados e extensão em robótica. Atuação orientada a resolver problemas de ponta a ponta entre software, dados, nuvem, sistemas embarcados e hardware digital.",
+  en: "Computer Engineering undergraduate at UFERSA holding a B.S. in Science and Technology, with hands-on experience in SQL and business data at Klok Tech, scientific research in Python and CO2 monitoring dashboards, Embedded Systems teaching assistance, and robotics outreach. Focused on building end-to-end engineering solutions across software, data, cloud, embedded systems, and digital hardware."
+};
+
+export const EXPERIENCE = [
   {
-    window: { pt: "Fase 1 // Dez 2026 — Jan 2027", en: "Phase 1 // Dec 2026 — Jan 2027" },
-    title: { pt: "Bases Técnicas e Portfólio Cyberdeck", en: "Technical Foundations and Cyberdeck v2" },
-    items: {
+    period: { pt: "2026", en: "2026" },
+    institution: { pt: "UFERSA — Universidade Federal Rural do Semi-Árido", en: "UFERSA — Federal Rural University of the Semi-Arid" },
+    role: { pt: "Monitor da Disciplina de Sistemas Embarcados", en: "Teaching Assistant — Embedded Systems" },
+    type: { pt: "Monitoria Acadêmica", en: "Academic Teaching" },
+    summary: {
+      pt: "Atuação durante 2 semestres na orientação prática de laboratório em arquitetura de microcontroladores, programação em C/C++ e integração hardware-software.",
+      en: "Supported hands-on laboratory classes over 2 semesters covering microcontroller architecture, C/C++ programming, and hardware-software integration."
+    },
+    highlights: {
       pt: [
-        "Portfólio interativo AndersonCSM.github.io com catálogo real de 21 repositórios",
-        "Conclusão do processador RISC-V RV32I monociclo com testbenches e waveforms",
-        "Interface funcional base de visão computacional no ESP32",
-        "Conclusão da formação Analista de Dados do Google no Coursera"
+        "Suporte técnico direto aos alunos na depuração de firmware, sensores e periféricos embarcados",
+        "Reforço prático em boas práticas de integração entre hardware digital e código em baixo nível"
       ],
       en: [
-        "Interactive AndersonCSM.github.io portfolio synced to 21 public repositories",
-        "Single-cycle RISC-V RV32I processor with verified testbenches and waveforms",
-        "Foundational ESP32 computer vision interface",
-        "Completion of Google Data Analytics specialization"
+        "Provided direct debugging guidance for firmware, sensors, and embedded peripherals",
+        "Reinforced practical hardware-software integration standards across laboratory assignments"
       ]
     }
   },
   {
-    window: { pt: "Fase 2 // Jan — Fev 2027", en: "Phase 2 // Jan — Feb 2027" },
-    title: { pt: "Projetos de Alta Complexidade", en: "High-Complexity Core Projects" },
-    items: {
+    period: { pt: "2025", en: "2025" },
+    institution: { pt: "UFERSA — Projeto de Nivelamento", en: "UFERSA — Academic Leveling Project" },
+    role: { pt: "Bolsista de Ensino e Mentor em Matemática Básica", en: "Teaching Fellow & Basic Mathematics Mentor" },
+    type: { pt: "Ensino e Mentoria", en: "Teaching & Mentoring" },
+    summary: {
+      pt: "Mentoria contínua durante 2 semestres fortalecendo base matemática e raciocínio quantitativo para ingressantes nos cursos de ciência e tecnologia.",
+      en: "Mentored incoming undergraduate students over 2 semesters to strengthen foundational mathematics and quantitative reasoning."
+    },
+    highlights: {
       pt: [
-        "Regressão e ondas de calor no autômato celular de incêndios florestais",
-        "Estudo de pipeline, superpipeline e projeto do RISC-V multiciclo",
-        "Seis protótipos aplicados de visão computacional no ESP32",
-        "Go intermediário e capacitação em modelagem 3D para fabricação digital"
+        "Condução de sessões de resolução de exercícios e acompanhamento individual de desempenho",
+        "Comunicação técnica clara adaptando conceitos abstratos para aplicação em engenharia"
       ],
       en: [
-        "Regression and heat wave integration in wildfire cellular automata",
-        "Pipeline, superpipeline, and multi-cycle RISC-V processor design",
-        "Six applied computer vision prototypes running on ESP32",
-        "Intermediate Go and 3D modeling for printing and laser cutting"
+        "Led structured problem-solving workshops and individualized academic progress tracking",
+        "Translated abstract quantitative concepts into clear engineering applications"
       ]
     }
   },
   {
-    window: { pt: "Fase 3 // Fev 2027", en: "Phase 3 // Feb 2027" },
-    title: { pt: "Consolidação, TinyML e Publicação", en: "Consolidation, TinyML, and Release" },
-    items: {
+    period: { pt: "2024 – 2025", en: "2024 – 2025" },
+    institution: { pt: "Klok Tech", en: "Klok Tech" },
+    role: { pt: "Estagiário em Negócios e Dados", en: "Business & Data Intern" },
+    type: { pt: "Experiência Profissional", en: "Industry Internship" },
+    summary: {
+      pt: "Extração, transformação e análise de dados em SQL sobre PostgreSQL para suporte a decisões estratégicas e indicadores de BI, aliado ao levantamento de requisitos B2B.",
+      en: "Performed SQL extraction, transformation, and analysis on PostgreSQL to support strategic decisions and BI metrics, paired with B2B requirements gathering."
+    },
+    highlights: {
       pt: [
-        "Estudo prático de Rust e aprofundamento em Go avançado",
-        "Projeto pessoal de TinyML reaproveitando a base embarcada do ESP32",
-        "Publicação das novas entregas, benchmarks e demos na aba PROJ",
-        "Consolidação do homelab e documentação técnica no Segundo Cérebro"
+        "Construção e manutenção de consultas SQL em PostgreSQL para geração de métricas gerenciais",
+        "Atendimento consultivo a clientes B2B traduzindo demandas operacionais em requisitos de negócio"
       ],
       en: [
-        "Hands-on Rust fundamentals and advanced Go systems modules",
-        "Personal TinyML project built atop the ESP32 vision pipeline",
-        "Publication of new repositories, benchmarks, and demos in PROJ",
-        "Homelab wrap-up and technical documentation in the Second Brain"
+        "Authored and maintained PostgreSQL SQL queries powering management and BI indicators",
+        "Conducted consultative B2B client support translating operational needs into clear requirements"
+      ]
+    }
+  },
+  {
+    period: { pt: "2023 – 2024", en: "2023 – 2024" },
+    institution: { pt: "UFERSA — Laboratório de Pesquisa", en: "UFERSA — Research Laboratory" },
+    role: { pt: "Pesquisador e Co-Fundador", en: "Researcher & Co-Founder" },
+    type: { pt: "Pesquisa Científica", en: "Scientific Research" },
+    summary: {
+      pt: "Desenvolvimento de métodos numéricos em Python e painéis analíticos para monitoramento de emissões de CO2, além de ministrar curso introdutório de Python 3.",
+      en: "Developed numerical methods in Python and analytical dashboards for CO2 emissions monitoring while teaching an introductory Python 3 course."
+    },
+    highlights: {
+      pt: [
+        "Estruturação de pipelines computacionais e visualização de dados ambientais para análise científica",
+        "Planejamento e ministração de capacitação introdutória em Python 3 para estudantes"
+      ],
+      en: [
+        "Built computational pipelines and environmental visualization dashboards for research analysis",
+        "Designed and taught an introductory Python 3 workshop for university students"
+      ]
+    }
+  },
+  {
+    period: { pt: "2022 – 2023", en: "2022 – 2023" },
+    institution: { pt: "UFERSA — Projeto Robot em Ação", en: "UFERSA — Robot em Acao Project" },
+    role: { pt: "Bolsista de Extensão", en: "Extension Fellow" },
+    type: { pt: "Extensão Universitária", en: "Outreach & Education" },
+    summary: {
+      pt: "Planejamento e execução de aulas práticas de lógica de programação, eletrônica básica e robótica educacional para estudantes da educação básica.",
+      en: "Planned and delivered hands-on classes in programming logic, basic electronics, and educational robotics for K-12 students."
+    },
+    highlights: {
+      pt: [
+        "Elaboração de roteiros práticos conectando teoria de programação a protótipos físicos",
+        "Incentivo ao pensamento lógico e trabalho em equipe em oficinas comunitárias"
+      ],
+      en: [
+        "Created practical lesson guides linking programming fundamentals to physical hardware kits",
+        "Fostered logical reasoning and collaborative problem solving in community workshops"
       ]
     }
   }
 ];
+
+export const EDUCATION = [
+  {
+    period: { pt: "2024 – 12/2027", en: "2024 – 12/2027 Expected" },
+    degree: { pt: "Bacharelado em Engenharia de Computação", en: "B.Sc. in Computer Engineering" },
+    institution: { pt: "UFERSA — Universidade Federal Rural do Semi-Árido", en: "UFERSA — Federal Rural University of the Semi-Arid" },
+    status: { pt: "Em andamento", en: "In Progress" }
+  },
+  {
+    period: { pt: "2020 – 2024", en: "2020 – 2024" },
+    degree: { pt: "Bacharelado em Ciência e Tecnologia", en: "B.Sc. in Science and Technology" },
+    institution: { pt: "UFERSA — Universidade Federal Rural do Semi-Árido", en: "UFERSA — Federal Rural University of the Semi-Arid" },
+    status: { pt: "Concluído", en: "Completed" }
+  }
+];
+
+export const COURSES = [
+  {
+    date: "05/2024",
+    title: { pt: "Fundamentos de Engenharia de Dados", en: "Data Engineering Fundamentals" },
+    org: "Data Science Academy"
+  },
+  {
+    date: "01/2024",
+    title: { pt: "Introdução à Programação Paralela e Vetorial", en: "Introduction to Parallel and Vector Programming" },
+    org: "LNCC"
+  },
+  {
+    date: "11/2023",
+    title: { pt: "Introdução à Ciência de Dados 3.0", en: "Introduction to Data Science 3.0" },
+    org: "Data Science Academy"
+  },
+  {
+    date: "10/2023",
+    title: { pt: "Power BI para Business Intelligence e Data Science", en: "Power BI for Business Intelligence and Data Science" },
+    org: "Data Science Academy"
+  },
+  {
+    date: "05/2023",
+    title: { pt: "Introdução a Machine Learning com Python 3", en: "Introduction to Machine Learning with Python 3" },
+    org: "UFERSA"
+  }
+];
+
+export const RESUME_PRINT = {
+  en: {
+    subtitle: "Computer Engineering Undergraduate | Backend & Cloud, Data & Applied AI, Embedded Systems",
+    summaryHeading: "Summary",
+    experienceHeading: "Experience",
+    projectsHeading: "Selected Technical Projects",
+    skillsHeading: "Technical Skills",
+    educationHeading: "Education",
+    coursesHeading: "Complementary Courses",
+    skillLines: [
+      { label: "Languages & HDL", value: "Python, C, C++, Java, TypeScript, SQL, Verilog, SystemVerilog, Shell" },
+      { label: "Data & Applied AI", value: "PyTorch, TensorFlow, Keras, scikit-learn, SHAP, Pandas, NumPy, PostgreSQL, Power BI" },
+      { label: "Cloud & Engineering", value: "AWS, REST APIs, Microservices, Linux, Docker, Git, GitHub Pages, HTML5/CSS3/JS" },
+      { label: "Embedded & Hardware", value: "ESP32, PID Control, RISC-V RV32I, MIPS, FPGA Testbenches, Robotics" }
+    ]
+  },
+  pt: {
+    subtitle: "Graduando em Engenharia de Computação | Backend e Cloud, Dados e IA Aplicada, Sistemas Embarcados",
+    summaryHeading: "Resumo Profissional",
+    experienceHeading: "Experiência",
+    projectsHeading: "Projetos Técnicos em Destaque",
+    skillsHeading: "Competências Técnicas",
+    educationHeading: "Formação Acadêmica",
+    coursesHeading: "Formação Complementar",
+    skillLines: [
+      { label: "Linguagens e HDL", value: "Python, C, C++, Java, TypeScript, SQL, Verilog, SystemVerilog, Shell" },
+      { label: "Dados e IA Aplicada", value: "PyTorch, TensorFlow, Keras, scikit-learn, SHAP, Pandas, NumPy, PostgreSQL, Power BI" },
+      { label: "Cloud e Engenharia", value: "AWS, APIs REST, Microsserviços, Linux, Docker, Git, GitHub Pages, HTML5/CSS3/JS" },
+      { label: "Embarcados e Hardware", value: "ESP32, Controle PID, RISC-V RV32I, MIPS, Testbenches FPGA, Robótica" }
+    ]
+  }
+};
