@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Design Tokens — Cyber-Vault & Pip-Green Themes
+   Design Tokens — Cyber-Vault Theme
    ========================================================================== */
 
 :root,
@@ -61,51 +61,4 @@
   --svg-glow: drop-shadow(0 0 6px var(--accent-primary-glow));
   --transition-fast: 150ms ease;
   --transition-med: 240ms ease;
-}
-
-[data-theme="pip-green"] {
-  --bg-base: #051008;
-  --bg-surface: #091a0f;
-  --bg-surface-alt: #0e2617;
-  --bg-terminal: #030b05;
-  --bg-grid: rgba(77, 255, 136, 0.068);
-  --bg-header: rgba(5, 16, 8, 0.94);
-
-  --text-primary: #d9ffe5;
-  --text-secondary: #8ed9a8;
-  --text-muted: #56966d;
-
-  --accent-primary: #4dff88;
-  --accent-primary-dim: rgba(77, 255, 136, 0.16);
-  --accent-primary-glow: rgba(77, 255, 136, 0.38);
-
-  --accent-secondary: #c9ff5e;
-  --accent-secondary-dim: rgba(201, 255, 94, 0.15);
-  --accent-secondary-glow: rgba(201, 255, 94, 0.28);
-
-  --accent-signal: #4dff88;
-  --accent-signal-dim: rgba(77, 255, 136, 0.18);
-
-  --accent-alert: #ffbe3b;
-  --accent-alert-dim: rgba(255, 190, 59, 0.18);
-
-  --border-subtle: rgba(77, 255, 136, 0.22);
-  --border-strong: rgba(77, 255, 136, 0.56);
-  --border-secondary: rgba(201, 255, 94, 0.48);
-
-  --canvas-bg: #030b06;
-  --canvas-grid: rgba(77, 255, 136, 0.14);
-  --canvas-wave-a: #4dff88;
-  --canvas-wave-b: #c9ff5e;
-  --canvas-accent: #4dff88;
-
-  --avatar-filter: grayscale(1) contrast(1.16) sepia(1) hue-rotate(82deg) saturate(1.9);
-  --scanline-color: rgba(77, 255, 136, 0.05);
-  --vignette-color: rgba(0, 14, 4, 0.58);
-
-  --dock-bg: rgba(4, 14, 7, 0.97);
-  --dock-border: rgba(77, 255, 136, 0.52);
-  --toast-bg: rgba(6, 20, 10, 0.97);
-  --toast-shadow: 0 12px 32px rgba(0, 10, 3, 0.72);
-  --svg-glow: drop-shadow(0 0 7px var(--accent-primary-glow));
 }

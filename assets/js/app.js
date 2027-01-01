@@ -1,10 +1,9 @@
 /* ==========================================================================
-   Pip-Boy & Cyberdeck Controller — AndersonCSM.github.io v3.0
+   Pip-Boy & Cyberdeck Controller — AndersonCSM.github.io v0.7
    ========================================================================== */
 
 import {
   PROFILE,
-  THEMES,
   TABS,
   UI,
   PILLARS,
@@ -16,47 +15,54 @@ import {
   EXPERIENCE,
   EDUCATION,
   COURSES,
-  RESUME_PRINT
-} from "./data.js";
-import { setSfxEnabled, playSfx, unlockAudioOnFirstGesture } from "./audio.js";
-import { createTelemetryScope } from "./telemetry.js";
+  RESUME_PRINT,
+  getContactEmail
+} from "./data.js?v=0.7";
+import { setSfxEnabled, playSfx, unlockAudioOnFirstGesture } from "./audio.js?v=0.7";
+import { createTelemetryManager } from "./telemetry.js?v=0.7";
+import { createEl, createHudCard, createReelController, renderPaginationBar } from "./components.js?v=0.7";
 import {
   parseSvgNode,
   getProfileEmblemSvg,
   getAttributeSvg,
   getPerkSvg,
+  getGigSvg,
   getIconSvg
-} from "./sprites.js";
+} from "./sprites.js?v=0.7";
 
 const STORAGE_KEYS = {
   lang: "acsm_lang",
-  theme: "acsm_theme",
   crt: "acsm_crt",
-  booted: "acsm_booted_v3"
+  booted: "acsm_booted_v0_7"
 };
 
+const FEATURED_PER_PAGE = 6;
 const REPOS_PER_PAGE = 5;
+const STACKS_PER_PAGE = 5;
+const COURSES_PER_PAGE = 5;
 
 const state = {
   lang: resolveInitialLang(),
-  theme: resolveInitialTheme(),
   crt: resolveInitialCrt(),
   sfx: true,
   activeTab: resolveInitialTab(),
+  reelMode: "experience",
   activeFilter: "all",
   searchQuery: "",
+  featuredPage: 1,
   repoPage: 1,
-  signalMode: "rv32i",
-  carouselIndex: 0,
-  activeProjectId: null,
+  stackFilter: "all",
+  stackSearch: "",
+  stackPage: 1,
+  coursePage: 1,
+  activeModal: null,
   activeStackItemId: null
 };
 
-let telemetryScope = null;
+let telemetryManager = null;
+let reelController = null;
 let bootTimers = [];
 let toastTimer = null;
-let carouselTimer = null;
-let carouselPaused = false;
 
 let modalHistoryPushed = false;
 let closingFromPopstate = false;
@@ -71,12 +77,6 @@ function resolveInitialLang() {
   if (saved === "pt" || saved === "en") return saved;
 
   return "en";
-}
-
-function resolveInitialTheme() {
-  const current = document.documentElement.dataset.theme;
-  if (THEMES.some((t) => t.id === current)) return current;
-  return Math.random() < 0.5 ? "cyber-vault" : "pip-green";
 }
 
 function resolveInitialCrt() {
@@ -95,11 +95,33 @@ function getNestedValue(obj, path) {
   return path.split(".").reduce((acc, part) => (acc && acc[part] !== undefined ? acc[part] : null), obj);
 }
 
-function createEl(tag, className, text) {
-  const el = document.createElement(tag);
-  if (className) el.className = className;
-  if (text !== undefined) el.textContent = text;
-  return el;
+function localize(value, lang = state.lang) {
+  if (value && typeof value === "object") {
+    return value[lang] || value.en || value.pt || "";
+  }
+  return value == null ? "" : String(value);
+}
+
+function createPipMeter(rating, max = 10) {
+  const safeMax = Math.max(1, Number(max) || 10);
+  const safeVal = Math.min(safeMax, Math.max(0, Number(rating) || 0));
+  const meter = createEl("div", "pip-meter");
+  meter.setAttribute("role", "img");
+  meter.setAttribute("aria-label", `${safeVal} / ${safeMax}`);
+
+  const track = createEl("div", "pip-meter__track");
+  for (let i = 1; i <= safeMax; i += 1) {
+    track.appendChild(createEl("span", i <= safeVal ? "pip-meter__seg is-filled" : "pip-meter__seg"));
+  }
+
+  meter.append(track, createEl("span", "pip-meter__val", `${String(safeVal).padStart(2, "0")}/${String(safeMax).padStart(2, "0")}`));
+  return meter;
+}
+
+function triggerPrintResume() {
+  playSfx("click");
+  renderPrintResume();
+  window.print();
 }
 
 function setIcon(button, iconName) {
@@ -110,12 +132,6 @@ function setIcon(button, iconName) {
 
 function isMobileLayout() {
   return window.matchMedia("(max-width: 820px)").matches;
-}
-
-function getCarouselVisibleCount() {
-  if (window.matchMedia("(max-width: 820px)").matches) return 1;
-  if (window.matchMedia("(max-width: 1024px)").matches) return 2;
-  return 3;
 }
 
 function showToast(message) {
@@ -155,18 +171,12 @@ async function copyTextToClipboard(text) {
 }
 
 function applyControls() {
-  document.documentElement.dataset.theme = state.theme;
+  document.documentElement.dataset.theme = "cyber-vault";
   document.documentElement.dataset.crt = state.crt;
 
-  const themeBtn = document.getElementById("theme-toggle");
   const crtBtn = document.getElementById("crt-toggle");
   const sfxBtn = document.getElementById("sfx-toggle");
   const copy = UI[state.lang].controls;
-  const activeTheme = THEMES.find((t) => t.id === state.theme) || THEMES[0];
-
-  if (themeBtn) {
-    themeBtn.textContent = activeTheme.label;
-  }
 
   if (crtBtn) {
     crtBtn.textContent = state.crt === "on" ? copy.crtOn : copy.crtOff;
@@ -178,8 +188,8 @@ function applyControls() {
     sfxBtn.setAttribute("aria-pressed", String(state.sfx));
   }
 
-  if (telemetryScope) {
-    telemetryScope.refresh();
+  if (telemetryManager) {
+    telemetryManager.refreshAll();
   }
 }
 
@@ -208,23 +218,27 @@ function applyStaticTranslations() {
   const searchInput = document.getElementById("project-search");
   if (searchInput) searchInput.placeholder = dict.proj.searchPlaceholder;
 
+  const stackSearchInput = document.getElementById("stack-search");
+  if (stackSearchInput) stackSearchInput.placeholder = dict.stack.searchPlaceholder;
+
   const langBtn = document.getElementById("lang-toggle");
   if (langBtn) {
     langBtn.textContent = state.lang === "pt" ? "PT | en" : "pt | EN";
     langBtn.setAttribute("aria-label", `${dict.controls.langLabel}: ${state.lang.toUpperCase()}`);
   }
 
+  const reelWrap = document.getElementById("stat-carousel-wrap");
+  if (reelWrap) reelWrap.setAttribute("aria-label", dict.stat.reelAriaLabel);
+
   const prevBtn = document.getElementById("carousel-prev");
   const nextBtn = document.getElementById("carousel-next");
-  if (prevBtn) prevBtn.setAttribute("aria-label", dict.stat.carouselPrev);
-  if (nextBtn) nextBtn.setAttribute("aria-label", dict.stat.carouselNext);
+  if (prevBtn) prevBtn.setAttribute("aria-label", dict.stat.reelPrev);
+  if (nextBtn) nextBtn.setAttribute("aria-label", dict.stat.reelNext);
 
   const projectClose = document.getElementById("dialog-close");
   const stackClose = document.getElementById("stack-dialog-close");
   if (projectClose) projectClose.setAttribute("aria-label", dict.modal.closeLabel);
   if (stackClose) stackClose.setAttribute("aria-label", dict.modal.closeLabel);
-
-  updateTelemetryCaption();
 }
 
 function renderAvatar() {
@@ -262,7 +276,7 @@ function activateTab(tabId, options = {}) {
     panel.classList.toggle("is-active", isTarget);
     panel.classList.remove("is-glitching");
 
-    if (isTarget && animate && !isMobileLayout()) {
+    if (isTarget && animate) {
       void panel.offsetWidth;
       panel.classList.add("is-glitching");
     }
@@ -272,27 +286,20 @@ function activateTab(tabId, options = {}) {
     window.history.replaceState(null, "", `#${tabId}`);
   }
 
-  if (isMobileLayout()) {
-    const targetPanel = document.getElementById(`panel-${tabId}`);
-    if (targetPanel && options.scrollMobile) {
-      targetPanel.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  } else {
-    window.scrollTo({ top: 0, behavior: "auto" });
-  }
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: animate && !prefersReduced && options.scrollMobile ? "smooth" : "auto" });
 
-  if (telemetryScope) {
-    if (tabId === "stack" || isMobileLayout()) {
-      telemetryScope.start();
+  if (reelController) {
+    if (tabId === "stat") {
+      reelController.update();
+      reelController.start();
     } else {
-      telemetryScope.stop();
+      reelController.stop();
     }
   }
 
-  if (tabId === "stat" || isMobileLayout()) {
-    startCarouselAutoplay();
-  } else {
-    stopCarouselAutoplay();
+  if (telemetryManager) {
+    window.requestAnimationFrame(() => telemetryManager.syncVisibility());
   }
 
   if (sound) {
@@ -354,117 +361,128 @@ function runBootSequence() {
 }
 
 /* ==========================================================================
-   Featured Gigs Carousel on STAT
+   Embedded Telemetry Strip Builder (STACK & GIGS)
    ========================================================================== */
 
-function updateCarouselTransform() {
-  const track = document.getElementById("stat-carousel-track");
-  if (!track) return;
+function createTelemetryStrip(modes = ["rv32i"], options = {}) {
+  const { showCaption = false } = options;
+  const signalLabels = UI[state.lang].stack.signalLabels;
+  const initialMode = modes[0] || "rv32i";
 
-  const visible = getCarouselVisibleCount();
-  const maxIndex = Math.max(0, FEATURED_PROJECTS.length - visible);
-  state.carouselIndex = Math.min(Math.max(0, state.carouselIndex), maxIndex);
+  const wrap = createEl("div", "card-telemetry");
+  const head = createEl("div", "card-telemetry__head");
+  const initialInfo = signalLabels[initialMode] || { label: initialMode.toUpperCase(), desc: "" };
+  const labelEl = createEl("span", "card-telemetry__label", initialInfo.label);
+  head.appendChild(labelEl);
 
-  const firstCard = track.querySelector(".carousel-card");
-  if (!firstCard) return;
+  const canvas = createEl("canvas", "card-telemetry__canvas");
+  canvas.width = 360;
+  canvas.height = 92;
+  canvas.setAttribute("aria-label", initialInfo.desc || initialInfo.label);
 
-  const gap = 16;
-  const offset = state.carouselIndex * (firstCard.getBoundingClientRect().width + gap);
-  track.style.transform = `translateX(-${offset}px)`;
+  const captionEl = showCaption ? createEl("p", "card-telemetry__caption", initialInfo.desc || initialInfo.label) : null;
 
-  document.querySelectorAll(".carousel-dot").forEach((dot, idx) => {
-    dot.classList.toggle("is-active", idx === state.carouselIndex);
-    dot.setAttribute("aria-pressed", String(idx === state.carouselIndex));
-  });
+  if (modes.length > 1) {
+    const modeBar = createEl("div", "card-telemetry__modes");
+    modeBar.setAttribute("role", "group");
+    modes.forEach((modeKey, idx) => {
+      const info = signalLabels[modeKey] || { label: modeKey.toUpperCase(), short: modeKey.toUpperCase(), desc: "" };
+      const btn = createEl("button", idx === 0 ? "card-telemetry__btn is-active" : "card-telemetry__btn", info.short);
+      btn.type = "button";
+      btn.setAttribute("aria-pressed", String(idx === 0));
+      btn.addEventListener("click", (event) => {
+        event.stopPropagation();
+        playSfx("click");
+        modeBar.querySelectorAll(".card-telemetry__btn").forEach((other) => {
+          const isActive = other === btn;
+          other.classList.toggle("is-active", isActive);
+          other.setAttribute("aria-pressed", String(isActive));
+        });
+        labelEl.textContent = info.label;
+        canvas.setAttribute("aria-label", info.desc || info.label);
+        if (captionEl) {
+          captionEl.textContent = info.desc || info.label;
+        }
+        if (telemetryManager) {
+          telemetryManager.setMode(canvas, modeKey);
+        }
+      });
+      modeBar.appendChild(btn);
+    });
+    head.appendChild(modeBar);
+  }
+
+  wrap.append(head, canvas);
+  if (captionEl) {
+    wrap.appendChild(captionEl);
+  }
+  return { wrap, canvas, initialMode };
 }
 
-function renderCarouselDots() {
-  const dotsWrap = document.getElementById("carousel-dots");
-  if (!dotsWrap) return;
+/* ==========================================================================
+   Unified Experience & Gigs Reel on STAT
+   ========================================================================== */
 
-  const visible = getCarouselVisibleCount();
-  const maxIndex = Math.max(0, FEATURED_PROJECTS.length - visible);
-  dotsWrap.textContent = "";
+function updateReelModeButtons() {
+  const expBtn = document.getElementById("reel-mode-experience");
+  const gigsBtn = document.getElementById("reel-mode-gigs");
+  const isExp = state.reelMode === "experience";
 
-  for (let i = 0; i <= maxIndex; i += 1) {
-    const dot = createEl("button", i === state.carouselIndex ? "carousel-dot is-active" : "carousel-dot");
-    dot.type = "button";
-    dot.setAttribute("aria-label", `Slide ${i + 1}`);
-    dot.setAttribute("aria-pressed", String(i === state.carouselIndex));
-    dot.addEventListener("click", () => {
-      playSfx("click");
-      state.carouselIndex = i;
-      updateCarouselTransform();
-    });
-    dotsWrap.appendChild(dot);
+  if (expBtn) {
+    expBtn.classList.toggle("is-active", isExp);
+    expBtn.setAttribute("aria-pressed", String(isExp));
+  }
+  if (gigsBtn) {
+    gigsBtn.classList.toggle("is-active", !isExp);
+    gigsBtn.setAttribute("aria-pressed", String(!isExp));
   }
 }
 
-function renderCarousel() {
+function renderReel() {
   const track = document.getElementById("stat-carousel-track");
   if (!track) return;
 
-  const copy = UI[state.lang].proj;
+  updateReelModeButtons();
   track.textContent = "";
 
-  FEATURED_PROJECTS.forEach((project) => {
-    const card = createEl("article", "hud-panel carousel-card");
-    card.setAttribute("role", "button");
-    card.setAttribute("tabindex", "0");
-    card.setAttribute("aria-label", `${project.title[state.lang]} — ${copy.cardHint}`);
-
-    const top = createEl("div", "project-card__top");
-    top.appendChild(createEl("span", "project-card__id", project.id));
-    top.appendChild(createEl("span", "project-status", project.track[state.lang]));
-    card.appendChild(top);
-
-    card.appendChild(createEl("h3", "project-card__title", project.title[state.lang]));
-    card.appendChild(createEl("p", "carousel-card__desc", project.summary[state.lang]));
-
-    const open = () => openProjectModal(project.id);
-    card.addEventListener("click", open);
-    card.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        open();
-      }
+  if (state.reelMode === "experience") {
+    const expHint = UI[state.lang].stat.expCardHint;
+    EXPERIENCE.forEach((exp) => {
+      const card = createHudCard({
+        variant: "reel",
+        expandMode: "modal",
+        className: "reel-card",
+        code: exp.period[state.lang],
+        status: exp.type[state.lang],
+        title: exp.role[state.lang],
+        subtitle: exp.institution[state.lang],
+        description: exp.summary[state.lang],
+        ariaLabel: `${exp.role[state.lang]} — ${expHint}`,
+        onOpen: () => openExperienceModal(exp.id)
+      });
+      track.appendChild(card);
     });
+    if (reelController) reelController.setItemCount(EXPERIENCE.length);
+    return;
+  }
 
+  const cardHint = UI[state.lang].proj.cardHint;
+  const sortedGigs = getSortedFeaturedProjects();
+  sortedGigs.forEach((project) => {
+    const card = createHudCard({
+      variant: "reel",
+      expandMode: "modal",
+      className: "reel-card",
+      code: project.id,
+      status: project.track[state.lang],
+      title: project.title[state.lang],
+      description: project.summary[state.lang],
+      ariaLabel: `${project.title[state.lang]} — ${cardHint}`,
+      onOpen: () => openProjectModal(project.id)
+    });
     track.appendChild(card);
   });
-
-  renderCarouselDots();
-  window.requestAnimationFrame(updateCarouselTransform);
-}
-
-function stepCarousel(delta) {
-  const visible = getCarouselVisibleCount();
-  const maxIndex = Math.max(0, FEATURED_PROJECTS.length - visible);
-  if (maxIndex === 0) return;
-
-  state.carouselIndex += delta;
-  if (state.carouselIndex > maxIndex) state.carouselIndex = 0;
-  if (state.carouselIndex < 0) state.carouselIndex = maxIndex;
-  updateCarouselTransform();
-}
-
-function startCarouselAutoplay() {
-  stopCarouselAutoplay();
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduced || document.hidden) return;
-
-  carouselTimer = window.setInterval(() => {
-    if (!carouselPaused && !getOpenDialog()) {
-      stepCarousel(1);
-    }
-  }, 4200);
-}
-
-function stopCarouselAutoplay() {
-  if (carouselTimer !== null) {
-    window.clearInterval(carouselTimer);
-    carouselTimer = null;
-  }
+  if (reelController) reelController.setItemCount(sortedGigs.length);
 }
 
 /* ==========================================================================
@@ -507,7 +525,9 @@ function runConsoleCommand(cmdId) {
   const lines = UI[state.lang].console.responses[cmdId];
   if (!lines) return;
 
-  lines.forEach((line, index) => {
+  const contactEmail = getContactEmail();
+  lines.forEach((rawLine, index) => {
+    const line = String(rawLine).replace("{email}", contactEmail);
     const cls = index === 0 ? "console-line console-line--cmd" : "console-line";
     output.appendChild(createEl("p", cls, line));
   });
@@ -516,24 +536,31 @@ function runConsoleCommand(cmdId) {
 }
 
 /* ==========================================================================
-   Attributes & PERKS with Phosphor SVG Sprites
+   S.P.E.C.I.A.L. & PERKS — Unified Modal Cards
    ========================================================================== */
 
 function renderPillars() {
   const grid = document.getElementById("pillars-grid");
   if (!grid) return;
 
+  const statCopy = UI[state.lang].stat;
   grid.textContent = "";
+
   PILLARS.forEach((pillar) => {
-    const card = createEl("article", "hud-panel pillar-card");
+    const art = createEl("div", "perk-card__art");
+    art.appendChild(parseSvgNode(getAttributeSvg(pillar.iconKey)));
 
-    const head = createEl("div", "pillar-card__head");
-    head.appendChild(createEl("span", "pillar-card__code", pillar.code));
-    head.appendChild(parseSvgNode(getAttributeSvg(pillar.iconKey)));
-    card.appendChild(head);
-
-    card.appendChild(createEl("h3", "pillar-card__title", pillar.title[state.lang]));
-    card.appendChild(createEl("p", "pillar-card__desc", pillar.description[state.lang]));
+    const card = createHudCard({
+      variant: "pillar",
+      expandMode: "modal",
+      code: pillar.code,
+      artNode: art,
+      title: pillar.title[state.lang],
+      description: pillar.description[state.lang],
+      footerNode: createPipMeter(pillar.rating),
+      ariaLabel: `${pillar.title[state.lang]} — ${statCopy.expandMore}`,
+      onOpen: () => openPillarModal(pillar.code)
+    });
     grid.appendChild(card);
   });
 }
@@ -542,27 +569,46 @@ function renderPerks() {
   const grid = document.getElementById("perks-grid");
   if (!grid) return;
 
+  const statCopy = UI[state.lang].stat;
   grid.textContent = "";
-  PERKS.forEach((perk) => {
-    const card = createEl("article", "hud-panel perk-card");
 
+  PERKS.forEach((perk) => {
     const art = createEl("div", "perk-card__art");
     art.appendChild(parseSvgNode(getPerkSvg(perk.iconKey)));
-    card.appendChild(art);
 
-    const body = createEl("div", "perk-card__body");
-    body.appendChild(createEl("span", "perk-card__tag", perk.tag));
-    body.appendChild(createEl("h3", "perk-card__title", perk.title[state.lang]));
-    body.appendChild(createEl("p", "perk-card__desc", perk.description[state.lang]));
-    card.appendChild(body);
-
+    const card = createHudCard({
+      variant: "perk",
+      expandMode: "modal",
+      code: localize(perk.tag),
+      artNode: art,
+      title: perk.title[state.lang],
+      description: perk.description[state.lang],
+      ariaLabel: `${perk.title[state.lang]} — ${statCopy.expandMore}`,
+      onOpen: () => openPerkModal(perk.id)
+    });
     grid.appendChild(card);
   });
 }
 
 /* ==========================================================================
-   GIGS Panel — Clickable Project Cards & Paginated Repo List (5 per page)
+   GIGS Panel — Clickable Cards with Embedded Telemetry & 5-Per-Page Index
    ========================================================================== */
+
+function parseUpdatedAt(dateStr) {
+  const parts = String(dateStr || "").split("-");
+  if (parts.length !== 2) return 0;
+  const year = parseInt(parts[0], 10) || 0;
+  const month = parseInt(parts[1], 10) || 0;
+  return year * 12 + month;
+}
+
+function getSortedFeaturedProjects() {
+  return [...FEATURED_PROJECTS].sort((a, b) => {
+    const diff = parseUpdatedAt(b.updatedAt) - parseUpdatedAt(a.updatedAt);
+    if (diff !== 0) return diff;
+    return (a.featuredRank || 999) - (b.featuredRank || 999);
+  });
+}
 
 function matchesSearch(textParts) {
   const q = state.searchQuery.trim().toLowerCase();
@@ -596,6 +642,7 @@ function renderProjectFilters() {
     btn.addEventListener("click", () => {
       playSfx("click");
       state.activeFilter = filter.id;
+      state.featuredPage = 1;
       state.repoPage = 1;
       renderProjectFilters();
       renderProjects();
@@ -607,10 +654,15 @@ function renderProjectFilters() {
 
 function renderProjects() {
   const grid = document.getElementById("projects-grid");
+  const paginationNav = document.getElementById("projects-pagination");
   if (!grid) return;
 
+  if (telemetryManager) {
+    telemetryManager.unregisterIn(grid);
+  }
+
   const copy = UI[state.lang].proj;
-  const filtered = FEATURED_PROJECTS.filter((project) => {
+  const filtered = getSortedFeaturedProjects().filter((project) => {
     const catOk = state.activeFilter === "all" || project.category === state.activeFilter;
     const searchOk = matchesSearch([
       project.title[state.lang],
@@ -625,37 +677,20 @@ function renderProjects() {
 
   if (filtered.length === 0) {
     grid.appendChild(createEl("p", "empty-state", copy.emptyFeatured));
+    renderPaginationBar({ navEl: paginationNav, currentPage: 1, totalPages: 0 });
     return;
   }
 
-  filtered.forEach((project) => {
-    const card = createEl("article", "hud-panel project-card project-card--clickable");
-    card.setAttribute("role", "button");
-    card.setAttribute("tabindex", "0");
-    card.setAttribute("aria-label", `${project.title[state.lang]} — ${copy.cardHint}`);
+  const totalPages = Math.max(1, Math.ceil(filtered.length / FEATURED_PER_PAGE));
+  state.featuredPage = Math.min(Math.max(1, state.featuredPage), totalPages);
+  const start = (state.featuredPage - 1) * FEATURED_PER_PAGE;
+  const slice = filtered.slice(start, start + FEATURED_PER_PAGE);
 
-    const open = () => openProjectModal(project.id);
-    card.addEventListener("click", open);
-    card.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        open();
-      }
-    });
-
-    const top = createEl("div", "project-card__top");
-    top.appendChild(createEl("span", "project-card__id", project.id));
-    top.appendChild(createEl("span", "project-status", copy.statusLive));
-    card.appendChild(top);
-
-    card.appendChild(createEl("h3", "project-card__title", project.title[state.lang]));
-    card.appendChild(createEl("p", "project-card__desc", project.summary[state.lang]));
-
-    const tags = createEl("ul", "tag-list");
-    project.tags.forEach((tag) => {
-      tags.appendChild(createEl("li", "tag", tag));
-    });
-    card.appendChild(tags);
+  slice.forEach((project) => {
+    const { wrap, canvas, initialMode } = createTelemetryStrip([project.signalMode || "systems"]);
+    const gigIcon = createEl("div", "gig-card__icon");
+    gigIcon.setAttribute("aria-hidden", "true");
+    gigIcon.appendChild(parseSvgNode(getGigSvg(project.iconKey)));
 
     const footer = createEl("div", "project-card__footer");
     footer.appendChild(createEl("span", "project-card__track", project.track[state.lang]));
@@ -675,60 +710,66 @@ function renderProjects() {
       event.stopPropagation();
     });
     actions.appendChild(repoLink);
-
     footer.appendChild(actions);
-    card.appendChild(footer);
+
+    const card = createHudCard({
+      variant: "project",
+      expandMode: "modal",
+      code: project.id,
+      status: copy.statusLive,
+      iconNode: gigIcon,
+      title: project.title[state.lang],
+      description: project.summary[state.lang],
+      tags: project.tags.slice(0, 4),
+      telemetrySlot: wrap,
+      footerNode: footer,
+      ariaLabel: `${project.title[state.lang]} — ${copy.cardHint}`,
+      onOpen: () => openProjectModal(project.id)
+    });
+
     grid.appendChild(card);
+    if (telemetryManager) {
+      telemetryManager.register(canvas, initialMode);
+    }
+  });
+
+  if (telemetryManager) {
+    window.requestAnimationFrame(() => telemetryManager.syncVisibility());
+  }
+
+  renderPaginationBar({
+    navEl: paginationNav,
+    currentPage: state.featuredPage,
+    totalPages,
+    prevLabel: copy.pagePrev,
+    nextLabel: copy.pageNext,
+    statusTemplate: copy.pageStatus,
+    alwaysShow: true,
+    onPageChange: (nextPage) => {
+      playSfx("click");
+      state.featuredPage = nextPage;
+      renderProjects();
+    }
   });
 }
 
 function renderRepoPagination(totalPages) {
   const nav = document.getElementById("repo-pagination");
-  if (!nav) return;
-
   const copy = UI[state.lang].proj;
-  nav.textContent = "";
-  if (totalPages <= 1) return;
-
-  const prevBtn = createEl("button", "filter-btn", copy.pagePrev);
-  prevBtn.type = "button";
-  prevBtn.disabled = state.repoPage <= 1;
-  prevBtn.addEventListener("click", () => {
-    if (state.repoPage <= 1) return;
-    playSfx("click");
-    state.repoPage -= 1;
-    renderRepoIndex();
-  });
-  nav.appendChild(prevBtn);
-
-  for (let p = 1; p <= totalPages; p += 1) {
-    const pageBtn = createEl("button", p === state.repoPage ? "filter-btn is-active" : "filter-btn", String(p));
-    pageBtn.type = "button";
-    pageBtn.setAttribute("aria-current", p === state.repoPage ? "page" : "false");
-    pageBtn.addEventListener("click", () => {
-      if (state.repoPage === p) return;
+  renderPaginationBar({
+    navEl: nav,
+    currentPage: state.repoPage,
+    totalPages,
+    prevLabel: copy.pagePrev,
+    nextLabel: copy.pageNext,
+    statusTemplate: copy.pageStatus,
+    alwaysShow: false,
+    onPageChange: (nextPage) => {
       playSfx("click");
-      state.repoPage = p;
+      state.repoPage = nextPage;
       renderRepoIndex();
-    });
-    nav.appendChild(pageBtn);
-  }
-
-  const nextBtn = createEl("button", "filter-btn", copy.pageNext);
-  nextBtn.type = "button";
-  nextBtn.disabled = state.repoPage >= totalPages;
-  nextBtn.addEventListener("click", () => {
-    if (state.repoPage >= totalPages) return;
-    playSfx("click");
-    state.repoPage += 1;
-    renderRepoIndex();
+    }
   });
-  nav.appendChild(nextBtn);
-
-  const statusText = copy.pageStatus
-    .replace("{current}", String(state.repoPage))
-    .replace("{total}", String(totalPages));
-  nav.appendChild(createEl("span", "pagination-status", statusText));
 }
 
 function renderRepoIndex() {
@@ -781,8 +822,18 @@ function renderRepoIndex() {
 }
 
 /* ==========================================================================
-   STACK Panel — Interactive Usage Cards & Signal Monitor Modes
+   STACK Panel — Modular Filterable Inventory & Live Telemetry Stage
    ========================================================================== */
+
+function getFlattenedStackItems() {
+  const result = [];
+  STACK_GROUPS.forEach((group) => {
+    group.items.forEach((item) => {
+      result.push({ group, item });
+    });
+  });
+  return result;
+}
 
 function findStackItemById(itemId) {
   for (const group of STACK_GROUPS) {
@@ -792,64 +843,234 @@ function findStackItemById(itemId) {
   return null;
 }
 
-function renderStack() {
-  const grid = document.getElementById("stack-grid");
-  if (!grid) return;
+function renderStackFilters() {
+  const bar = document.getElementById("stack-filters");
+  if (!bar) return;
 
-  const inspectHint = UI[state.lang].stack.inspectHint;
-  grid.textContent = "";
+  const copy = UI[state.lang].stack;
+  const allItems = getFlattenedStackItems();
+  bar.textContent = "";
+
+  const allBtn = createEl(
+    "button",
+    state.stackFilter === "all" ? "filter-btn is-active" : "filter-btn",
+    `${copy.allLabel} [${allItems.length}]`
+  );
+  allBtn.type = "button";
+  allBtn.setAttribute("aria-pressed", String(state.stackFilter === "all"));
+  allBtn.addEventListener("click", () => {
+    if (state.stackFilter === "all") return;
+    playSfx("click");
+    state.stackFilter = "all";
+    state.stackPage = 1;
+    renderStackFilters();
+    renderStackTelemetryStage();
+    renderStackGrid();
+  });
+  bar.appendChild(allBtn);
 
   STACK_GROUPS.forEach((group) => {
-    const card = createEl("article", "hud-panel stack-group");
-
-    const head = createEl("div", "stack-group__head");
-    head.appendChild(createEl("h3", "stack-group__title", group.title[state.lang]));
-    head.appendChild(createEl("span", "stack-group__code", group.code));
-    card.appendChild(head);
-
-    const list = createEl("ul", "stack-items");
-    group.items.forEach((item) => {
-      const li = createEl("li", "");
-      const btn = createEl("button", "stack-row-btn");
-      btn.type = "button";
-      btn.setAttribute("aria-label", `${item.name} — ${inspectHint}`);
-      btn.appendChild(createEl("span", "stack-row__name", item.name));
-
-      const meta = createEl("span", "stack-row__meta");
-      meta.appendChild(createEl("span", "stack-row__level", item.level[state.lang]));
-      meta.appendChild(createEl("span", "stack-row__arrow", ">"));
-      btn.appendChild(meta);
-
-      btn.addEventListener("click", () => openStackModal(item.id));
-      li.appendChild(btn);
-      list.appendChild(li);
+    const isActive = state.stackFilter === group.code;
+    const label = group.shortTitle ? group.shortTitle[state.lang] : group.title[state.lang];
+    const btn = createEl(
+      "button",
+      isActive ? "filter-btn is-active" : "filter-btn",
+      `${label} [${group.items.length}]`
+    );
+    btn.type = "button";
+    btn.setAttribute("aria-pressed", String(isActive));
+    btn.addEventListener("click", () => {
+      if (state.stackFilter === group.code) return;
+      playSfx("click");
+      state.stackFilter = group.code;
+      state.stackPage = 1;
+      renderStackFilters();
+      renderStackTelemetryStage();
+      renderStackGrid();
     });
-
-    card.appendChild(list);
-    grid.appendChild(card);
+    bar.appendChild(btn);
   });
 }
 
-function updateTelemetryCaption() {
-  const captionEl = document.getElementById("telemetry-caption");
-  const modeInfo = UI[state.lang].stack.monitorModes[state.signalMode];
-  if (captionEl && modeInfo) {
-    captionEl.textContent = modeInfo.caption;
+function renderStackTelemetryStage() {
+  const stage = document.getElementById("stack-telemetry-stage");
+  if (!stage) return;
+
+  if (telemetryManager) {
+    telemetryManager.unregisterIn(stage);
+  }
+  stage.textContent = "";
+
+  const activeGroup = state.stackFilter === "all"
+    ? null
+    : STACK_GROUPS.find((g) => g.code === state.stackFilter);
+  const modes = activeGroup
+    ? (activeGroup.signalModes || ["rv32i"])
+    : ["rv32i", "pid", "ml", "data", "cloud", "systems"];
+
+  const { wrap, canvas, initialMode } = createTelemetryStrip(modes, { showCaption: true });
+  stage.appendChild(wrap);
+
+  if (telemetryManager) {
+    telemetryManager.register(canvas, initialMode);
+    window.requestAnimationFrame(() => telemetryManager.syncVisibility());
+  }
+}
+
+function renderStackGrid() {
+  const grid = document.getElementById("stack-grid");
+  const domainLabelEl = document.getElementById("stack-domain-label");
+  const countEl = document.getElementById("stack-count");
+  const nav = document.getElementById("stack-pagination");
+  if (!grid) return;
+
+  const stackCopy = UI[state.lang].stack;
+  const projCopy = UI[state.lang].proj;
+  const allItems = getFlattenedStackItems();
+  const q = state.stackSearch.trim().toLowerCase();
+
+  const filtered = allItems.filter(({ group, item }) => {
+    const domainOk = state.stackFilter === "all" || group.code === state.stackFilter;
+    if (!domainOk) return false;
+    if (!q) return true;
+    const text = [
+      localize(item.name),
+      item.level[state.lang],
+      group.code,
+      group.title[state.lang],
+      item.details.purpose[state.lang],
+      item.details.whereUsed[state.lang]
+    ].join(" ").toLowerCase();
+    return text.includes(q);
+  });
+
+  if (domainLabelEl) {
+    if (state.stackFilter === "all") {
+      domainLabelEl.textContent = stackCopy.stageAllLabel;
+    } else {
+      const grp = STACK_GROUPS.find((g) => g.code === state.stackFilter);
+      domainLabelEl.textContent = grp ? `${grp.code} // ${grp.title[state.lang]}` : state.stackFilter;
+    }
   }
 
-  document.querySelectorAll("[data-signal-mode]").forEach((btn) => {
-    const mode = btn.getAttribute("data-signal-mode");
-    const active = mode === state.signalMode;
-    btn.classList.toggle("is-active", active);
-    btn.setAttribute("aria-pressed", String(active));
-    const modeCopy = UI[state.lang].stack.monitorModes[mode];
-    if (modeCopy) btn.textContent = modeCopy.label;
+  if (countEl) {
+    countEl.textContent = `${filtered.length} / ${allItems.length}`;
+  }
+
+  grid.textContent = "";
+
+  if (filtered.length === 0) {
+    grid.appendChild(createEl("p", "empty-state", stackCopy.emptyStack));
+    renderPaginationBar({ navEl: nav, currentPage: 1, totalPages: 0 });
+    return;
+  }
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / STACKS_PER_PAGE));
+  state.stackPage = Math.min(Math.max(1, state.stackPage), totalPages);
+  const start = (state.stackPage - 1) * STACKS_PER_PAGE;
+  const slice = filtered.slice(start, start + STACKS_PER_PAGE);
+
+  slice.forEach(({ group, item }) => {
+    const itemName = localize(item.name);
+    const subtitle = group.shortTitle ? group.shortTitle[state.lang] : group.title[state.lang];
+    const row = createEl("button", "repo-item stack-list-item");
+    row.type = "button";
+    row.setAttribute("aria-label", `${itemName} — ${stackCopy.inspectHint}`);
+    row.addEventListener("click", () => openStackModal(item.id));
+
+    const head = createEl("div", "repo-item__head");
+    head.appendChild(createEl("span", "repo-item__name", itemName));
+
+    const meta = createEl("span", "stack-list-item__meta");
+    meta.appendChild(createEl("span", "repo-item__lang", subtitle));
+    meta.appendChild(createEl("span", "project-status", item.level[state.lang]));
+    head.appendChild(meta);
+
+    row.append(head, createEl("p", "repo-item__desc", item.details.purpose[state.lang]));
+    grid.appendChild(row);
   });
+
+  renderPaginationBar({
+    navEl: nav,
+    currentPage: state.stackPage,
+    totalPages,
+    prevLabel: projCopy.pagePrev,
+    nextLabel: projCopy.pageNext,
+    statusTemplate: projCopy.pageStatus,
+    alwaysShow: true,
+    onPageChange: (nextPage) => {
+      playSfx("click");
+      state.stackPage = nextPage;
+      renderStackGrid();
+    }
+  });
+}
+
+function renderStack() {
+  renderStackFilters();
+  renderStackTelemetryStage();
+  renderStackGrid();
 }
 
 /* ==========================================================================
-   MAP Panel — Career Summary, Institutions, Education & Courses
+   MAP Panel — Career Summary, Institutions, Education & Paginated Courses
    ========================================================================== */
+
+function parseCourseDate(dateStr) {
+  const parts = String(dateStr || "").split("/");
+  if (parts.length !== 2) return 0;
+  const month = parseInt(parts[0], 10) || 0;
+  const year = parseInt(parts[1], 10) || 0;
+  return year * 12 + month;
+}
+
+function getSortedCourses() {
+  return [...COURSES].sort((a, b) => parseCourseDate(b.date) - parseCourseDate(a.date));
+}
+
+function renderCourses() {
+  const coursesList = document.getElementById("courses-list");
+  const countEl = document.getElementById("courses-count");
+  const nav = document.getElementById("courses-pagination");
+  if (!coursesList) return;
+
+  const copy = UI[state.lang].proj;
+  const sorted = getSortedCourses();
+  const totalPages = Math.max(1, Math.ceil(sorted.length / COURSES_PER_PAGE));
+  state.coursePage = Math.min(Math.max(1, state.coursePage), totalPages);
+
+  if (countEl) {
+    countEl.textContent = `${sorted.length} / ${COURSES.length}`;
+  }
+
+  coursesList.textContent = "";
+  const start = (state.coursePage - 1) * COURSES_PER_PAGE;
+  const slice = sorted.slice(start, start + COURSES_PER_PAGE);
+
+  slice.forEach((course) => {
+    const item = createEl("article", "repo-item course-item");
+    const head = createEl("div", "repo-item__head");
+    head.appendChild(createEl("span", "repo-item__name", course.title[state.lang]));
+    head.appendChild(createEl("span", "repo-item__lang", course.date));
+    item.append(head, createEl("p", "repo-item__desc", course.org));
+    coursesList.appendChild(item);
+  });
+
+  renderPaginationBar({
+    navEl: nav,
+    currentPage: state.coursePage,
+    totalPages,
+    prevLabel: copy.pagePrev,
+    nextLabel: copy.pageNext,
+    statusTemplate: copy.pageStatus,
+    alwaysShow: true,
+    onPageChange: (nextPage) => {
+      playSfx("click");
+      state.coursePage = nextPage;
+      renderCourses();
+    }
+  });
+}
 
 function renderCareerMap() {
   const summaryBox = document.getElementById("career-summary-box");
@@ -903,18 +1124,7 @@ function renderCareerMap() {
     });
   }
 
-  const coursesList = document.getElementById("courses-list");
-  if (coursesList) {
-    coursesList.textContent = "";
-    COURSES.forEach((course) => {
-      const item = createEl("article", "course-item");
-      const meta = createEl("div", "course-item__meta");
-      meta.appendChild(createEl("span", "course-item__title", course.title[state.lang]));
-      meta.appendChild(createEl("span", "course-item__org", course.org));
-      item.append(meta, createEl("span", "course-item__date", course.date));
-      coursesList.appendChild(item);
-    });
-  }
+  renderCourses();
 }
 
 /* ==========================================================================
@@ -1002,12 +1212,13 @@ function renderContactChannels() {
     })
   );
 
+  const contactEmail = getContactEmail();
   wrap.appendChild(
     createChannelCard({
       label: copy.emailLabel,
-      displayValue: PROFILE.email,
-      copyValue: PROFILE.email,
-      externalUrl: `mailto:${PROFILE.email}`
+      displayValue: contactEmail,
+      copyValue: contactEmail,
+      externalUrl: `mailto:${contactEmail}`
     })
   );
 }
@@ -1021,19 +1232,19 @@ function renderPrintResume() {
   if (!sheet) return;
 
   const r = RESUME_PRINT[state.lang];
+  const contactEmail = getContactEmail();
   sheet.textContent = "";
 
   const article = createEl("article", "resume-sheet");
 
-  // Header
   const header = createEl("header", "resume-header");
   header.appendChild(createEl("h1", "resume-name", PROFILE.name));
   header.appendChild(createEl("p", "resume-subtitle", r.subtitle));
 
   const contact = createEl("div", "resume-contact");
   contact.appendChild(createEl("span", "", PROFILE.location[state.lang]));
-  const emailLink = createEl("a", "", PROFILE.email);
-  emailLink.href = `mailto:${PROFILE.email}`;
+  const emailLink = createEl("a", "", contactEmail);
+  emailLink.href = `mailto:${contactEmail}`;
   contact.appendChild(emailLink);
   const liLink = createEl("a", "", PROFILE.linkedinUrl.replace(/^https?:\/\//, ""));
   liLink.href = PROFILE.linkedinUrl;
@@ -1044,13 +1255,11 @@ function renderPrintResume() {
   header.appendChild(contact);
   article.appendChild(header);
 
-  // Summary
   const sumSec = createEl("section", "resume-section");
   sumSec.appendChild(createEl("h2", "resume-section-title", r.summaryHeading));
   sumSec.appendChild(createEl("p", "resume-summary", CAREER_SUMMARY[state.lang]));
   article.appendChild(sumSec);
 
-  // Experience
   const expSec = createEl("section", "resume-section");
   expSec.appendChild(createEl("h2", "resume-section-title", r.experienceHeading));
   EXPERIENCE.forEach((exp) => {
@@ -1072,7 +1281,6 @@ function renderPrintResume() {
   });
   article.appendChild(expSec);
 
-  // Selected Technical Projects
   const projSec = createEl("section", "resume-section");
   projSec.appendChild(createEl("h2", "resume-section-title", r.projectsHeading));
   FEATURED_PROJECTS.forEach((proj) => {
@@ -1091,7 +1299,6 @@ function renderPrintResume() {
   });
   article.appendChild(projSec);
 
-  // Technical Skills
   const skillsSec = createEl("section", "resume-section");
   skillsSec.appendChild(createEl("h2", "resume-section-title", r.skillsHeading));
   const skillWrap = createEl("div", "resume-skills-list");
@@ -1104,7 +1311,6 @@ function renderPrintResume() {
   skillsSec.appendChild(skillWrap);
   article.appendChild(skillsSec);
 
-  // Education
   const eduSec = createEl("section", "resume-section");
   eduSec.appendChild(createEl("h2", "resume-section-title", r.educationHeading));
   EDUCATION.forEach((edu) => {
@@ -1119,11 +1325,10 @@ function renderPrintResume() {
   });
   article.appendChild(eduSec);
 
-  // Complementary Courses
   const courseSec = createEl("section", "resume-section");
   courseSec.appendChild(createEl("h2", "resume-section-title", r.coursesHeading));
   const courseWrap = createEl("div", "resume-courses-list");
-  COURSES.forEach((course) => {
+  getSortedCourses().forEach((course) => {
     const row = createEl("div", "resume-course-row");
     row.appendChild(createEl("span", "", `${course.title[state.lang]} — ${course.org}`));
     row.appendChild(createEl("span", "resume-entry-date", course.date));
@@ -1153,8 +1358,35 @@ function pushModalHistory(kind, id) {
   modalHistoryPushed = true;
 }
 
+function clearDialogTelemetry() {
+  const slot = document.getElementById("dialog-telemetry-slot");
+  if (!slot) return;
+  if (telemetryManager) {
+    telemetryManager.unregisterIn(slot);
+  }
+  slot.textContent = "";
+  slot.classList.add("is-hidden");
+}
+
+function clearDialogArt() {
+  const artSlot = document.getElementById("dialog-art-slot");
+  if (!artSlot) return;
+  artSlot.textContent = "";
+  artSlot.classList.add("is-hidden");
+}
+
+function clearDialogMeter() {
+  const meterSlot = document.getElementById("dialog-meter-slot");
+  if (!meterSlot) return;
+  meterSlot.textContent = "";
+  meterSlot.classList.add("is-hidden");
+}
+
 function handleDialogCloseEvent() {
-  state.activeProjectId = null;
+  clearDialogTelemetry();
+  clearDialogArt();
+  clearDialogMeter();
+  state.activeModal = null;
   state.activeStackItemId = null;
 
   if (closingFromPopstate) {
@@ -1188,7 +1420,16 @@ function populateProjectModal(project) {
   const highlightsTitleEl = document.getElementById("dialog-highlights-title");
   const highlightsEl = document.getElementById("dialog-project-highlights");
   const tagsEl = document.getElementById("dialog-project-tags");
+  const artSlot = document.getElementById("dialog-art-slot");
   const repoSlot = document.getElementById("dialog-repo-slot");
+  const footerEl = document.getElementById("dialog-footer");
+
+  clearDialogMeter();
+  if (artSlot) {
+    artSlot.textContent = "";
+    artSlot.appendChild(parseSvgNode(getGigSvg(project.iconKey)));
+    artSlot.classList.remove("is-hidden");
+  }
 
   if (idEl) idEl.textContent = `${project.id} // ${project.track[state.lang]}`;
   if (titleEl) titleEl.textContent = project.title[state.lang];
@@ -1203,6 +1444,7 @@ function populateProjectModal(project) {
   }
 
   if (tagsEl) {
+    tagsEl.classList.remove("is-hidden");
     tagsEl.textContent = "";
     project.tags.forEach((tag) => {
       tagsEl.appendChild(createEl("li", "tag", tag));
@@ -1217,6 +1459,168 @@ function populateProjectModal(project) {
     link.rel = "noopener noreferrer";
     repoSlot.appendChild(link);
   }
+  if (footerEl) footerEl.classList.remove("is-hidden");
+}
+
+function mountProjectModalTelemetry(project) {
+  clearDialogTelemetry();
+  const slot = document.getElementById("dialog-telemetry-slot");
+  if (!slot || !project) return null;
+  const { wrap, canvas, initialMode } = createTelemetryStrip([project.signalMode || "systems"], { showCaption: true });
+  slot.appendChild(wrap);
+  slot.classList.remove("is-hidden");
+  return { canvas, initialMode };
+}
+
+function populateExperienceModal(exp) {
+  const copy = UI[state.lang];
+  const idEl = document.getElementById("dialog-project-id");
+  const titleEl = document.getElementById("dialog-project-title");
+  const summaryEl = document.getElementById("dialog-project-summary");
+  const highlightsTitleEl = document.getElementById("dialog-highlights-title");
+  const highlightsEl = document.getElementById("dialog-project-highlights");
+  const tagsEl = document.getElementById("dialog-project-tags");
+  const repoSlot = document.getElementById("dialog-repo-slot");
+  const footerEl = document.getElementById("dialog-footer");
+
+  clearDialogTelemetry();
+  clearDialogArt();
+  clearDialogMeter();
+
+  if (idEl) idEl.textContent = `${exp.period[state.lang]} // ${exp.type[state.lang]}`;
+  if (titleEl) titleEl.textContent = exp.role[state.lang];
+  if (summaryEl) summaryEl.textContent = `${exp.institution[state.lang]} — ${exp.summary[state.lang]}`;
+  if (highlightsTitleEl) highlightsTitleEl.textContent = copy.modal.highlightsTitle;
+
+  if (highlightsEl) {
+    highlightsEl.textContent = "";
+    exp.highlights[state.lang].forEach((point) => {
+      highlightsEl.appendChild(createEl("li", "", point));
+    });
+  }
+
+  if (tagsEl) {
+    tagsEl.classList.remove("is-hidden");
+    tagsEl.textContent = "";
+    tagsEl.appendChild(createEl("li", "tag", exp.institution[state.lang]));
+    tagsEl.appendChild(createEl("li", "tag", exp.period[state.lang]));
+  }
+
+  if (repoSlot) {
+    repoSlot.textContent = "";
+    const jumpBtn = createEl("button", "btn btn--primary", copy.modal.openMap);
+    jumpBtn.type = "button";
+    jumpBtn.addEventListener("click", () => {
+      const dialog = document.getElementById("project-dialog");
+      if (dialog && dialog.open) {
+        closingFromPopstate = true;
+        modalHistoryPushed = false;
+        dialog.close();
+      }
+      activateTab("map", { updateHash: true, animate: true, sound: true, scrollMobile: true });
+    });
+    repoSlot.appendChild(jumpBtn);
+  }
+  if (footerEl) footerEl.classList.remove("is-hidden");
+}
+
+function populatePillarModal(pillar) {
+  const copy = UI[state.lang];
+  const idEl = document.getElementById("dialog-project-id");
+  const artSlot = document.getElementById("dialog-art-slot");
+  const titleEl = document.getElementById("dialog-project-title");
+  const summaryEl = document.getElementById("dialog-project-summary");
+  const highlightsTitleEl = document.getElementById("dialog-highlights-title");
+  const highlightsEl = document.getElementById("dialog-project-highlights");
+  const tagsEl = document.getElementById("dialog-project-tags");
+  const repoSlot = document.getElementById("dialog-repo-slot");
+  const footerEl = document.getElementById("dialog-footer");
+
+  clearDialogTelemetry();
+  const meterSlot = document.getElementById("dialog-meter-slot");
+  if (meterSlot) {
+    meterSlot.textContent = "";
+    meterSlot.appendChild(createPipMeter(pillar.rating));
+    meterSlot.classList.remove("is-hidden");
+  }
+  if (artSlot) {
+    artSlot.textContent = "";
+    artSlot.appendChild(parseSvgNode(getAttributeSvg(pillar.iconKey)));
+    artSlot.classList.remove("is-hidden");
+  }
+
+  if (idEl) idEl.textContent = pillar.code;
+  if (titleEl) titleEl.textContent = pillar.title[state.lang];
+  if (summaryEl) summaryEl.textContent = pillar.expanded.details[state.lang];
+  if (highlightsTitleEl) highlightsTitleEl.textContent = copy.modal.highlightsTitle;
+
+  if (highlightsEl) {
+    highlightsEl.textContent = "";
+    pillar.expanded.highlights[state.lang].forEach((point) => {
+      highlightsEl.appendChild(createEl("li", "", point));
+    });
+  }
+
+  if (tagsEl) {
+    tagsEl.textContent = "";
+    tagsEl.classList.add("is-hidden");
+  }
+
+  const repos = pillar.expanded.repos || [];
+  if (repoSlot) {
+    repoSlot.textContent = "";
+    repos.forEach((repo) => {
+      const link = createEl("a", "repo-ext-link");
+      link.href = repo.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.appendChild(createEl("span", "", repo.name));
+      link.appendChild(parseSvgNode(getIconSvg("external")));
+      repoSlot.appendChild(link);
+    });
+  }
+  if (footerEl) footerEl.classList.toggle("is-hidden", repos.length === 0);
+}
+
+function populatePerkModal(perk) {
+  const copy = UI[state.lang];
+  const idEl = document.getElementById("dialog-project-id");
+  const artSlot = document.getElementById("dialog-art-slot");
+  const titleEl = document.getElementById("dialog-project-title");
+  const summaryEl = document.getElementById("dialog-project-summary");
+  const highlightsTitleEl = document.getElementById("dialog-highlights-title");
+  const highlightsEl = document.getElementById("dialog-project-highlights");
+  const tagsEl = document.getElementById("dialog-project-tags");
+  const repoSlot = document.getElementById("dialog-repo-slot");
+  const footerEl = document.getElementById("dialog-footer");
+
+  clearDialogTelemetry();
+  clearDialogMeter();
+  if (artSlot) {
+    artSlot.textContent = "";
+    artSlot.appendChild(parseSvgNode(getPerkSvg(perk.iconKey)));
+    artSlot.classList.remove("is-hidden");
+  }
+
+  if (idEl) idEl.textContent = localize(perk.tag);
+  if (titleEl) titleEl.textContent = perk.title[state.lang];
+  if (summaryEl) summaryEl.textContent = perk.expanded.details[state.lang];
+  if (highlightsTitleEl) highlightsTitleEl.textContent = copy.modal.highlightsTitle;
+
+  if (highlightsEl) {
+    highlightsEl.textContent = "";
+    perk.expanded.highlights[state.lang].forEach((point) => {
+      highlightsEl.appendChild(createEl("li", "", point));
+    });
+  }
+
+  if (tagsEl) {
+    tagsEl.textContent = "";
+    tagsEl.classList.add("is-hidden");
+  }
+
+  if (repoSlot) repoSlot.textContent = "";
+  if (footerEl) footerEl.classList.add("is-hidden");
 }
 
 function openProjectModal(projectId) {
@@ -1230,10 +1634,86 @@ function openProjectModal(projectId) {
     other.close();
   }
 
-  state.activeProjectId = projectId;
+  state.activeModal = { kind: "project", id: projectId };
   populateProjectModal(project);
+  const strip = mountProjectModalTelemetry(project);
   playSfx("modal");
   pushModalHistory("project", projectId);
+
+  if (typeof dialog.showModal === "function") {
+    if (!dialog.open) dialog.showModal();
+  } else {
+    dialog.setAttribute("open", "");
+  }
+
+  if (strip && telemetryManager) {
+    telemetryManager.register(strip.canvas, strip.initialMode);
+    telemetryManager.syncVisibility();
+    window.requestAnimationFrame(() => telemetryManager.syncVisibility());
+  }
+}
+
+function openExperienceModal(expId) {
+  const dialog = document.getElementById("project-dialog");
+  const exp = EXPERIENCE.find((item) => item.id === expId);
+  if (!dialog || !exp) return;
+
+  const other = document.getElementById("stack-dialog");
+  if (other && other.open) {
+    closingFromPopstate = true;
+    other.close();
+  }
+
+  state.activeModal = { kind: "experience", id: expId };
+  populateExperienceModal(exp);
+  playSfx("modal");
+  pushModalHistory("experience", expId);
+
+  if (typeof dialog.showModal === "function") {
+    if (!dialog.open) dialog.showModal();
+  } else {
+    dialog.setAttribute("open", "");
+  }
+}
+
+function openPillarModal(code) {
+  const dialog = document.getElementById("project-dialog");
+  const pillar = PILLARS.find((item) => item.code === code);
+  if (!dialog || !pillar) return;
+
+  const other = document.getElementById("stack-dialog");
+  if (other && other.open) {
+    closingFromPopstate = true;
+    other.close();
+  }
+
+  state.activeModal = { kind: "pillar", id: code };
+  populatePillarModal(pillar);
+  playSfx("modal");
+  pushModalHistory("pillar", code);
+
+  if (typeof dialog.showModal === "function") {
+    if (!dialog.open) dialog.showModal();
+  } else {
+    dialog.setAttribute("open", "");
+  }
+}
+
+function openPerkModal(perkId) {
+  const dialog = document.getElementById("project-dialog");
+  const perk = PERKS.find((item) => item.id === perkId);
+  if (!dialog || !perk) return;
+
+  const other = document.getElementById("stack-dialog");
+  if (other && other.open) {
+    closingFromPopstate = true;
+    other.close();
+  }
+
+  state.activeModal = { kind: "perk", id: perkId };
+  populatePerkModal(perk);
+  playSfx("modal");
+  pushModalHistory("perk", perkId);
 
   if (typeof dialog.showModal === "function") {
     if (!dialog.open) dialog.showModal();
@@ -1256,7 +1736,7 @@ function populateStackModal(group, item) {
 
   if (codeEl) codeEl.textContent = `${group.code} // ${group.title[state.lang]}`;
   if (levelEl) levelEl.textContent = item.level[state.lang];
-  if (titleEl) titleEl.textContent = item.name;
+  if (titleEl) titleEl.textContent = localize(item.name);
   if (whereTitleEl) whereTitleEl.textContent = copy.modalWhereTitle;
   if (whereEl) whereEl.textContent = item.details.whereUsed[state.lang];
   if (purposeTitleEl) purposeTitleEl.textContent = copy.modalPurposeTitle;
@@ -1304,7 +1784,7 @@ function renderAll() {
   applyControls();
   applyStaticTranslations();
   renderAvatar();
-  renderCarousel();
+  renderReel();
   renderConsoleBoot();
   renderPillars();
   renderPerks();
@@ -1314,12 +1794,33 @@ function renderAll() {
   renderStack();
   renderCareerMap();
   renderContactChannels();
-  renderPrintResume();
+
+  if (telemetryManager) {
+    window.requestAnimationFrame(() => telemetryManager.syncVisibility());
+  }
 
   const projDialog = document.getElementById("project-dialog");
-  if (projDialog && projDialog.open && state.activeProjectId) {
-    const project = FEATURED_PROJECTS.find((item) => item.id === state.activeProjectId);
-    if (project) populateProjectModal(project);
+  if (projDialog && projDialog.open && state.activeModal) {
+    if (state.activeModal.kind === "experience") {
+      const exp = EXPERIENCE.find((item) => item.id === state.activeModal.id);
+      if (exp) populateExperienceModal(exp);
+    } else if (state.activeModal.kind === "pillar") {
+      const pillar = PILLARS.find((item) => item.code === state.activeModal.id);
+      if (pillar) populatePillarModal(pillar);
+    } else if (state.activeModal.kind === "perk") {
+      const perk = PERKS.find((item) => item.id === state.activeModal.id);
+      if (perk) populatePerkModal(perk);
+    } else {
+      const project = FEATURED_PROJECTS.find((item) => item.id === state.activeModal.id);
+      if (project) {
+        populateProjectModal(project);
+        const strip = mountProjectModalTelemetry(project);
+        if (strip && telemetryManager) {
+          telemetryManager.register(strip.canvas, strip.initialMode);
+          telemetryManager.syncVisibility();
+        }
+      }
+    }
   }
 
   const stackDialog = document.getElementById("stack-dialog");
@@ -1334,6 +1835,7 @@ function bindEvents() {
   setIcon(document.getElementById("carousel-next"), "chevron-right");
   setIcon(document.getElementById("dialog-close"), "close");
   setIcon(document.getElementById("stack-dialog-close"), "close");
+  setIcon(document.getElementById("stat-print-resume-icon"), "download");
 
   const avatarImg = document.getElementById("profile-avatar");
   const emblemSlot = document.getElementById("avatar-emblem");
@@ -1354,17 +1856,6 @@ function bindEvents() {
     });
   }
 
-  const themeBtn = document.getElementById("theme-toggle");
-  if (themeBtn) {
-    themeBtn.addEventListener("click", () => {
-      const idx = THEMES.findIndex((t) => t.id === state.theme);
-      state.theme = THEMES[(idx + 1) % THEMES.length].id;
-      localStorage.setItem(STORAGE_KEYS.theme, state.theme);
-      applyControls();
-      playSfx("click");
-    });
-  }
-
   const crtBtn = document.getElementById("crt-toggle");
   if (crtBtn) {
     crtBtn.addEventListener("click", () => {
@@ -1382,6 +1873,27 @@ function bindEvents() {
       setSfxEnabled(state.sfx);
       applyControls();
       if (state.sfx) playSfx("tab");
+    });
+  }
+
+  const expModeBtn = document.getElementById("reel-mode-experience");
+  const gigsModeBtn = document.getElementById("reel-mode-gigs");
+  if (expModeBtn) {
+    expModeBtn.addEventListener("click", () => {
+      if (state.reelMode === "experience") return;
+      playSfx("click");
+      state.reelMode = "experience";
+      renderReel();
+      if (reelController) reelController.resetIndex();
+    });
+  }
+  if (gigsModeBtn) {
+    gigsModeBtn.addEventListener("click", () => {
+      if (state.reelMode === "gigs") return;
+      playSfx("click");
+      state.reelMode = "gigs";
+      renderReel();
+      if (reelController) reelController.resetIndex();
     });
   }
 
@@ -1414,50 +1926,6 @@ function bindEvents() {
     });
   }
 
-  // Carousel controls and hover pause
-  const carouselWrap = document.getElementById("stat-carousel-wrap");
-  const prevBtn = document.getElementById("carousel-prev");
-  const nextBtn = document.getElementById("carousel-next");
-  if (prevBtn) {
-    prevBtn.addEventListener("click", () => {
-      playSfx("click");
-      stepCarousel(-1);
-    });
-  }
-  if (nextBtn) {
-    nextBtn.addEventListener("click", () => {
-      playSfx("click");
-      stepCarousel(1);
-    });
-  }
-  if (carouselWrap) {
-    carouselWrap.addEventListener("mouseenter", () => {
-      carouselPaused = true;
-    });
-    carouselWrap.addEventListener("mouseleave", () => {
-      carouselPaused = false;
-    });
-    carouselWrap.addEventListener("focusin", () => {
-      carouselPaused = true;
-    });
-    carouselWrap.addEventListener("focusout", () => {
-      carouselPaused = false;
-    });
-  }
-
-  // Signal Monitor mode selectors
-  document.querySelectorAll("[data-signal-mode]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const mode = btn.getAttribute("data-signal-mode");
-      if (!mode) return;
-      playSfx("click");
-      state.signalMode = mode;
-      if (telemetryScope) telemetryScope.setMode(mode);
-      updateTelemetryCaption();
-    });
-  });
-
-  // Keyboard shortcuts 1-5
   document.addEventListener("keydown", (event) => {
     if (event.ctrlKey || event.metaKey || event.altKey) return;
     const tag = document.activeElement ? document.activeElement.tagName : "";
@@ -1491,28 +1959,44 @@ function bindEvents() {
   });
 
   window.addEventListener("resize", () => {
-    renderCarouselDots();
-    updateCarouselTransform();
+    if (reelController) reelController.update();
+    if (telemetryManager) telemetryManager.syncVisibility();
   });
 
   const searchInput = document.getElementById("project-search");
   if (searchInput) {
     searchInput.addEventListener("input", () => {
       state.searchQuery = searchInput.value;
+      state.featuredPage = 1;
       state.repoPage = 1;
       renderProjects();
       renderRepoIndex();
+      if (telemetryManager) {
+        window.requestAnimationFrame(() => telemetryManager.syncVisibility());
+      }
+    });
+  }
+
+  const stackSearchInput = document.getElementById("stack-search");
+  if (stackSearchInput) {
+    stackSearchInput.addEventListener("input", () => {
+      state.stackSearch = stackSearchInput.value;
+      state.stackPage = 1;
+      renderStackGrid();
     });
   }
 
   const printBtn = document.getElementById("print-resume");
   if (printBtn) {
-    printBtn.addEventListener("click", () => {
-      playSfx("click");
-      renderPrintResume();
-      window.print();
-    });
+    printBtn.addEventListener("click", triggerPrintResume);
   }
+
+  const statPrintBtn = document.getElementById("stat-print-resume");
+  if (statPrintBtn) {
+    statPrintBtn.addEventListener("click", triggerPrintResume);
+  }
+
+  window.addEventListener("beforeprint", renderPrintResume);
 
   const projDialog = document.getElementById("project-dialog");
   const projClose = document.getElementById("dialog-close");
@@ -1538,8 +2022,16 @@ function bindEvents() {
 document.addEventListener("DOMContentLoaded", () => {
   setSfxEnabled(true);
   unlockAudioOnFirstGesture();
-  telemetryScope = createTelemetryScope(document.getElementById("telemetry-canvas"), {
-    initialMode: state.signalMode
+  telemetryManager = createTelemetryManager();
+  reelController = createReelController({
+    viewportEl: document.getElementById("stat-carousel-viewport"),
+    trackEl: document.getElementById("stat-carousel-track"),
+    dotsEl: document.getElementById("carousel-dots"),
+    prevBtn: document.getElementById("carousel-prev"),
+    nextBtn: document.getElementById("carousel-next"),
+    onStepSound: () => playSfx("click"),
+    isModalOpen: () => Boolean(getOpenDialog()),
+    intervalMs: 4400
   });
   bindEvents();
   renderAll();

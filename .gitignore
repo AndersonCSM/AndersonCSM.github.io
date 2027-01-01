@@ -1,6 +1,8 @@
-# Arquivos locais privados e referencias nao publicas
+# Arquivos locais privados, instrucoes de agentes e referencias nao publicas
+AGENTS.md
 review.md
 *.pdf
+private/
 assets/img/ref_pip.png
 
 # Arquivos temporarios e de sistema

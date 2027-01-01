@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Pip-Boy Web Audio Synthesizer — AndersonCSM.github.io v3.0
+   Pip-Boy Web Audio Synthesizer — AndersonCSM.github.io v0.7
    Habilitado por padrao com desbloqueio automatico na primeira interacao.
    ========================================================================== */
 
