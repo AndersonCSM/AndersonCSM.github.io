@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Portfolio Data & Bilingual Dictionary — AndersonCSM.github.io
-   Edite PROFILE para atualizar links como LinkedIn e PROJECTS na Fase 3.
+   Portfolio Data & Bilingual Dictionary — AndersonCSM.github.io v2.0
+   Fonte única de dados alinhada aos 21 repositórios públicos de AndersonCSM.
    ========================================================================== */
 
 export const PROFILE = {
@@ -9,555 +9,724 @@ export const PROFILE = {
   githubUser: "AndersonCSM",
   githubUrl: "https://github.com/AndersonCSM",
   portfolioRepoUrl: "https://github.com/AndersonCSM/AndersonCSM.github.io",
-  workstationRepoUrl: "https://github.com/AndersonCSM/workstation",
+  linkedinUrl: "https://linkedin.com/in/andersoncarlos-",
   email: "andersoncarlos799@gmail.com",
-  // Preencha com a URL completa do LinkedIn quando desejar exibir o canal na página.
-  linkedinUrl: "",
-  cycle: "2026.2 — 2027.1",
-  location: {
-    pt: "Brasil",
-    en: "Brazil"
-  }
+  avatarUrl: "https://github.com/AndersonCSM.png",
+  degree: {
+    pt: "Engenharia de Computação na UFERSA — Previsão Dez 2027 // Bacharel em Ciência e Tecnologia",
+    en: "Computer Engineering Undergraduate at UFERSA — Dec 2027 // B.S. in Science and Technology"
+  },
+  internship: {
+    pt: "Engenharia de Software • Backend e Cloud • Análise de Dados e IA Aplicada • Sistemas Embarcados e Hardware",
+    en: "Software Engineering • Backend & Cloud • Data Analytics & Applied AI • Embedded Systems & Hardware"
+  },
+  cycle: "2026.2 — 2027.1"
 };
+
+export const THEMES = [
+  { id: "cyber-vault", label: "Cyber-Vault" },
+  { id: "pip-green", label: "Pip-Green" },
+  { id: "night-city", label: "Night-City" }
+];
+
+export const TABS = ["stat", "proj", "stack", "map", "comms"];
 
 export const UI = {
   pt: {
-    metaTitle: "Anderson Carlos // Engenharia de Computação",
-    metaDescription: "Portfólio técnico de Anderson Carlos com projetos em RISC-V, ESP32, visão computacional, TinyML, modelagem computacional, Go, Rust e infraestrutura Linux.",
+    metaTitle: "Anderson Carlos // Cyberdeck de Engenharia de Computação",
+    metaDescription: "Portfólio interativo de Anderson Carlos, graduando em Engenharia de Computação na UFERSA e Bacharel em Ciência e Tecnologia, com projetos em IA aplicada, backend e cloud, dados, sistemas embarcados e hardware digital RISC-V.",
     skipToContent: "Ir para o conteúdo principal",
-    nav: {
-      about: "Sobre",
-      projects: "Projetos",
-      stack: "Stack",
-      roadmap: "Roadmap",
-      contact: "Contato",
-      menuOpen: "Menu",
-      menuClose: "Fechar"
+    boot: {
+      header: "PIP-OS // CYBERDECK HANDSHAKE v2.0",
+      status: "INICIALIZANDO",
+      hint: "Clique ou pressione Esc para pular",
+      skip: "Pular Boot",
+      lines: [
+        { type: "ok", text: "[OK] Verificando núcleo AndersonCSM.github.io v2.0" },
+        { type: "accent", text: "[SYS] Carregando 21 repositórios públicos e 4 trilhas de engenharia" },
+        { type: "ok", text: "[OK] Sincronizando telemetria RV32I, ESP32, IA e Cloud" },
+        { type: "ok", text: "[READY] Interface pronta para operação." }
+      ]
+    },
+    tabs: {
+      stat: "STAT",
+      proj: "PROJ",
+      stack: "STACK",
+      map: "MAP",
+      comms: "COMMS"
     },
     controls: {
       langLabel: "Idioma",
-      themeCyber: "Cyber-Vault",
-      themePip: "Pip-Green",
       crtOn: "CRT ON",
-      crtOff: "CRT OFF"
+      crtOff: "CRT OFF",
+      sfxOn: "SFX ON",
+      sfxOff: "SFX OFF"
     },
-    hero: {
-      status: "ONLINE // ENGENHARIA DE COMPUTAÇÃO",
-      role: "Hardware Digital, Sistemas Embarcados, Visão Computacional e Software de Sistemas",
-      summary: "Base técnica voltada ao desenvolvimento de processadores RISC-V, pipelines de visão computacional e TinyML no ESP32, simulação científica por autômatos celulares e infraestrutura Linux auto-hospedada.",
-      ctaProjects: "Explorar Projetos",
+    stat: {
+      status: "ONLINE // ESTÁGIO REMOTO ABERTO",
+      summary: "Desenvolvo sistemas de ponta a ponta conectando software e backend em nuvem, ciência de dados e IA aplicada, além de sistemas embarcados e hardware digital, com foco em arquitetura modular, pipelines reproduzíveis e validação experimental.",
+      internshipLabel: "Trilhas de Estágio Remoto",
+      ctaProjects: "Abrir Projetos",
       ctaGithub: "Perfil no GitHub",
-      ctaContact: "Abrir Canal",
-      metaFocusLabel: "Foco Principal",
-      metaFocusValue: "Hardware e Embarcados",
-      metaCycleLabel: "Ciclo Atual",
-      metaCycleValue: "2026.2 — 2027.1",
-      metaStatusLabel: "Base Web",
-      metaStatusValue: "v1.0 GitHub Pages"
+      ctaLinkedin: "LinkedIn",
+      metaReposLabel: "Repositórios Públicos",
+      metaReposValue: "21 Ativos no GitHub",
+      metaGradLabel: "Formação",
+      metaGradValue: "UFERSA // B.S. C&T",
+      metaModeLabel: "Arquitetura Web",
+      metaModeValue: "Zero-Build Estático",
+      telemetryTitle: "OSCILOSCÓPIO // CLOCK RV32I + SINAL ESP32",
+      telemetryRate: "SINCRONIZADO",
+      pillarsTitle: "Atributos Técnicos",
+      perksTitle: "PERKS // Mindset e Além do Código"
     },
     console: {
-      title: "TERMINAL CYBER-VAULT // TELEMETRIA",
+      title: "TERMINAL COMPACTO // COMANDOS RÁPIDOS",
       badge: "LINK ESTÁVEL",
-      specNode: "Nó",
-      specArch: "Frentes",
-      specArchValue: "RISC-V / ESP32 / Go / Rust",
-      specMode: "Modo",
-      specModeValue: "Estático sem Build",
-      specRepo: "Origem",
       bootLines: [
-        { type: "ok", text: "[OK] Inicializando interface AndersonCSM.github.io v1.0" },
-        { type: "info", text: "[INFO] Frentes ativas: RISC-V RV32I, ESP32 CV, Autômatos, Homelab" },
-        { type: "cmd", text: "Selecione um comando abaixo para inspecionar o perfil." }
+        { type: "ok", text: "[OK] Sessão AndersonCSM pronta no visor Cyber-Vault." },
+        { type: "info", text: "[INFO] 6 projetos em destaque e 15 repositórios indexados." },
+        { type: "cmd", text: "Selecione um comando abaixo para consulta imediata." }
       ],
       commands: [
-        { id: "status", label: "status" },
-        { id: "projects", label: "projetos" },
-        { id: "stack", label: "stack" },
+        { id: "whoami", label: "whoami" },
+        { id: "featured", label: "destaques" },
+        { id: "tracks", label: "trilhas" },
         { id: "contact", label: "contato" },
         { id: "clear", label: "limpar" }
       ],
       responses: {
-        status: [
-          "$ sys.status --cycle 2026-2027",
-          "[OK] Fase 1 ativa: RISC-V monociclo, base ESP32 CV, Google Data Analytics e portfólio v1.",
-          "[INFO] Fase 2 prevista: incêndios florestais, RISC-V multiciclo, 6 apps ESP32, Go e 3D.",
-          "[INFO] Fase 3 prevista: Rust, TinyML, Go avançado e publicação dos projetos concluídos."
+        whoami: [
+          "$ whoami --verbose",
+          "NOME: Anderson Carlos — Engenharia de Computação na UFERSA e Bacharel em C&T.",
+          "FOCO: Backend e Cloud, IA Aplicada e Dados, Sistemas Embarcados e Hardware RISC-V.",
+          "STATUS: Aberto para estágios remotos em 4 trilhas técnicas."
         ],
-        projects: [
-          "$ ls -la /missions",
-          "[LIVE] Workstation Linux e Automação — github.com/AndersonCSM/workstation",
-          "[LIVE] Base de Portfólio Cyber-Vault — AndersonCSM.github.io",
-          "[FASE 1] Processador RISC-V RV32I e Interface ESP32 Visão Computacional",
-          "[FASE 2-3] Incêndios Florestais, TinyML, Homelab, Go e Rust"
+        featured: [
+          "$ ls -la /proj/featured",
+          "[01] neural-networks — PyTorch, Keras, SHAP, Turbofan RUL, CNN e LSTM",
+          "[02] distributed-systems — AWS, APIs REST, microsserviços e PostgreSQL",
+          "[03] data-science — Pandas, SQL, Power BI e modelagem preditiva",
+          "[04] control-systems — ESP32, C/C++, PID e pêndulo invertido",
+          "[05] riscv-processor — Verilog, RV32I, FPGA e testbenches",
+          "[06] file-compression — Compressor sem perdas em C com Huffman e MinHeap"
         ],
-        stack: [
-          "$ cat /etc/capabilities",
-          "HARDWARE: RISC-V RV32I, HDL, Testbenches, Waveforms, Pipeline",
-          "BORDA: ESP32, Visão Computacional, TinyML, C e C++",
-          "SISTEMAS: Go, Rust, Python, Linux, Shell, Git e Automação"
+        tracks: [
+          "$ cat /etc/tracks",
+          "AI/DATA: PyTorch, TensorFlow, scikit-learn, Pandas, SQL, Power BI",
+          "CLOUD/SW: AWS, TypeScript, Python, Java, C, C++, Docker, Linux",
+          "HW/EDGE: Verilog, SystemVerilog, RISC-V, MIPS, ESP32, Robótica"
         ],
         contact: [
           "$ ping AndersonCSM",
           "GITHUB: https://github.com/AndersonCSM",
-          "EMAIL: andersoncarlos799@gmail.com",
-          "STATUS: Aberto para projetos técnicos, pesquisa e engenharia de sistemas."
+          "LINKEDIN: https://linkedin.com/in/andersoncarlos-",
+          "EMAIL: andersoncarlos799@gmail.com"
         ]
       }
     },
-    about: {
-      kicker: "Módulo 01 // Perfil Técnico",
-      title: "Arquitetura de Ponta a Ponta",
-      lead: "Da lógica digital em silício simulado ao software de sistemas e inferência em microcontroladores, cada trilha deste portfólio documenta entregas reais, reprodutíveis e verificáveis."
-    },
-    projects: {
+    proj: {
       kicker: "Módulo 02 // Registro de Missões",
-      title: "Projetos e Trilhas Técnicas",
-      lead: "Esta versão inicial estabelece a estrutura de publicação no GitHub Pages. Os projetos das Fases 1 a 3 serão promovidos com repositórios e demonstrações conforme forem concluídos.",
+      title: "Projetos em Destaque e Catálogo Público",
+      lead: "Comece pelos seis projetos principais organizados por trilha de contratação ou filtre e pesquise em todo o catálogo público de repositórios no GitHub.",
+      searchPlaceholder: "Buscar por stack, tema ou repositório...",
+      searchLabel: "Buscar projetos e repositórios",
       inspect: "Inspecionar",
       source: "Repositório",
+      statusLive: "Público",
+      catalogTitle: "Índice Completo dos Demais Repositórios Públicos",
+      emptyFeatured: "Nenhum projeto em destaque corresponde ao filtro atual.",
+      emptyCatalog: "Nenhum repositório adicional corresponde à busca atual.",
       filters: [
         { id: "all", label: "Todos" },
-        { id: "hardware", label: "Hardware" },
-        { id: "embedded", label: "Embarcados" },
-        { id: "systems", label: "Sistemas e Dados" },
-        { id: "infra", label: "Infra e 3D" }
-      ],
-      statusLabels: {
-        live: "Publicado",
-        active: "Em andamento",
-        queued: "Planejado"
-      }
+        { id: "ai-data", label: "IA e Dados" },
+        { id: "software-cloud", label: "Software e Cloud" },
+        { id: "embedded-control", label: "Embarcados e Controle" },
+        { id: "hardware", label: "Hardware Digital" }
+      ]
     },
     stack: {
       kicker: "Módulo 03 // Diagnóstico de Capacidades",
       title: "Stack Técnica e Ferramentas",
-      lead: "Tecnologias organizadas por domínio de atuação e estágio atual de consolidação no ciclo de estudos e projetos."
+      lead: "Competências técnicas consolidadas entre projetos acadêmicos, pipelines experimentais e trilhas ativas de engenharia."
     },
-    roadmap: {
+    map: {
       kicker: "Módulo 04 // Log de Campanha 2026–2027",
-      title: "Evolução Prevista do Portfólio",
-      lead: "Planejamento estruturado em três fases para construir bases sólidas, executar projetos de alta complexidade e consolidar as entregas nesta página."
+      title: "Roadmap Técnico em Três Fases",
+      lead: "Planejamento de evolução contínua para aprofundar processadores RISC-V, visão computacional e TinyML no ESP32, autômatos celulares, Go, Rust e fabricação 3D."
     },
-    contact: {
+    comms: {
       kicker: "Módulo 05 // Canal de Transmissão",
-      title: "Contato e Repositórios",
-      lead: "Para acompanhar o código-fonte dos projetos, discutir arquitetura de sistemas embarcados ou propor colaborações técnicas, utilize os canais diretos abaixo.",
+      title: "Contato, Links Diretos e Resumo Imprimível",
+      lead: "Disponível para estágios remotos em Engenharia de Software, Backend e Cloud, Dados e IA Aplicada ou Sistemas Embarcados e Hardware. Use os canais diretos abaixo ou gere uma versão limpa para impressão em PDF.",
       githubLabel: "GitHub",
-      emailLabel: "E-mail Direto",
       linkedinLabel: "LinkedIn",
+      emailLabel: "E-mail Direto",
       openLink: "Abrir",
       copyEmail: "Copiar e-mail",
-      copiedEmail: "E-mail copiado"
+      copiedEmail: "Copiado",
+      printResume: "Gerar Resumo Imprimível / PDF",
+      printHint: "O modo de impressão remove efeitos CRT e gera uma folha limpa em fundo branco."
     },
     modal: {
       close: "Fechar",
-      highlightsTitle: "Escopo Técnico",
-      openRepo: "Abrir Repositório",
-      noRepoYet: "Repositório será vinculado na publicação da entrega"
+      highlightsTitle: "Destaques Técnicos",
+      openRepo: "Abrir Repositório no GitHub"
     },
     footer: {
-      stamp: "ANDERSON.CSM // PORTFÓLIO ESTÁTICO EM GITHUB PAGES",
-      backToTop: "Voltar ao topo"
+      stamp: "ANDERSON.CSM // PIP-OS v2.0 EM GITHUB PAGES",
+      shortcuts: "ATALHOS: 1-5 ABAS // SETAS NAVEGAM // ESC FECHA"
     }
   },
   en: {
-    metaTitle: "Anderson Carlos // Computer Engineering",
-    metaDescription: "Technical portfolio of Anderson Carlos covering RISC-V processors, ESP32 computer vision, TinyML, cellular automata modeling, Go, Rust, and Linux infrastructure.",
+    metaTitle: "Anderson Carlos // Computer Engineering Cyberdeck",
+    metaDescription: "Interactive portfolio of Anderson Carlos, Computer Engineering undergraduate at UFERSA and B.S. in Science and Technology, featuring Applied AI, Backend & Cloud, Data Analytics, Embedded Systems, and RISC-V Digital Hardware.",
     skipToContent: "Skip to main content",
-    nav: {
-      about: "About",
-      projects: "Projects",
-      stack: "Stack",
-      roadmap: "Roadmap",
-      contact: "Contact",
-      menuOpen: "Menu",
-      menuClose: "Close"
+    boot: {
+      header: "PIP-OS // CYBERDECK HANDSHAKE v2.0",
+      status: "BOOTING",
+      hint: "Click or press Esc to skip",
+      skip: "Skip Boot",
+      lines: [
+        { type: "ok", text: "[OK] Verifying AndersonCSM.github.io v2.0 core" },
+        { type: "accent", text: "[SYS] Loading 21 public repositories and 4 engineering tracks" },
+        { type: "ok", text: "[OK] Syncing RV32I, ESP32, AI, and Cloud telemetry" },
+        { type: "ok", text: "[READY] Interface online." }
+      ]
+    },
+    tabs: {
+      stat: "STAT",
+      proj: "PROJ",
+      stack: "STACK",
+      map: "MAP",
+      comms: "COMMS"
     },
     controls: {
       langLabel: "Language",
-      themeCyber: "Cyber-Vault",
-      themePip: "Pip-Green",
       crtOn: "CRT ON",
-      crtOff: "CRT OFF"
+      crtOff: "CRT OFF",
+      sfxOn: "SFX ON",
+      sfxOff: "SFX OFF"
     },
-    hero: {
-      status: "ONLINE // COMPUTER ENGINEERING",
-      role: "Digital Hardware, Embedded Systems, Computer Vision, and Systems Software",
-      summary: "Engineering hub focused on RISC-V processor architecture, ESP32 computer vision and TinyML pipelines, cellular automata scientific modeling, and self-hosted Linux infrastructure.",
-      ctaProjects: "Explore Projects",
+    stat: {
+      status: "ONLINE // OPEN TO REMOTE INTERNSHIPS",
+      summary: "I engineer end-to-end systems bridging software and cloud backend, data science and applied AI, and embedded and digital hardware — focused on modular architecture, reproducible pipelines, and real-world validation.",
+      internshipLabel: "Remote Internship Tracks",
+      ctaProjects: "Open Projects",
       ctaGithub: "GitHub Profile",
-      ctaContact: "Open Channel",
-      metaFocusLabel: "Core Focus",
-      metaFocusValue: "Hardware & Embedded",
-      metaCycleLabel: "Current Cycle",
-      metaCycleValue: "2026.2 — 2027.1",
-      metaStatusLabel: "Web Base",
-      metaStatusValue: "v1.0 GitHub Pages"
+      ctaLinkedin: "LinkedIn",
+      metaReposLabel: "Public Repositories",
+      metaReposValue: "21 Live on GitHub",
+      metaGradLabel: "Education",
+      metaGradValue: "UFERSA // B.S. S&T",
+      metaModeLabel: "Web Architecture",
+      metaModeValue: "Zero-Build Static",
+      telemetryTitle: "OSCILLOSCOPE // RV32I CLOCK + ESP32 SIGNAL",
+      telemetryRate: "LOCKED",
+      pillarsTitle: "Engineering Attributes",
+      perksTitle: "PERKS // Mindset and Beyond Code"
     },
     console: {
-      title: "CYBER-VAULT TERMINAL // TELEMETRY",
+      title: "COMPACT TERMINAL // QUICK COMMANDS",
       badge: "LINK STABLE",
-      specNode: "Node",
-      specArch: "Tracks",
-      specArchValue: "RISC-V / ESP32 / Go / Rust",
-      specMode: "Mode",
-      specModeValue: "Zero-Build Static",
-      specRepo: "Source",
       bootLines: [
-        { type: "ok", text: "[OK] Booting AndersonCSM.github.io v1.0 interface" },
-        { type: "info", text: "[INFO] Active tracks: RISC-V RV32I, ESP32 CV, Automata, Homelab" },
-        { type: "cmd", text: "Select a command below to inspect the engineering profile." }
+        { type: "ok", text: "[OK] AndersonCSM session online inside Cyber-Vault HUD." },
+        { type: "info", text: "[INFO] 6 featured projects and 15 additional public repos indexed." },
+        { type: "cmd", text: "Select a command below for instant telemetry." }
       ],
       commands: [
-        { id: "status", label: "status" },
-        { id: "projects", label: "projects" },
-        { id: "stack", label: "stack" },
+        { id: "whoami", label: "whoami" },
+        { id: "featured", label: "featured" },
+        { id: "tracks", label: "tracks" },
         { id: "contact", label: "contact" },
         { id: "clear", label: "clear" }
       ],
       responses: {
-        status: [
-          "$ sys.status --cycle 2026-2027",
-          "[OK] Phase 1 active: single-cycle RISC-V, ESP32 CV base, Google Data Analytics, portfolio v1.",
-          "[INFO] Phase 2 queued: wildfire automata, multi-cycle RISC-V, 6 ESP32 apps, Go, 3D modeling.",
-          "[INFO] Phase 3 queued: Rust, TinyML, advanced Go, and full portfolio publication."
+        whoami: [
+          "$ whoami --verbose",
+          "NAME: Anderson Carlos — Computer Engineering at UFERSA & B.S. in Science and Technology.",
+          "FOCUS: Backend & Cloud, Applied AI & Data, Embedded Systems, and RISC-V Digital Hardware.",
+          "STATUS: Open to remote internships across 4 engineering tracks."
         ],
-        projects: [
-          "$ ls -la /missions",
-          "[LIVE] Linux Workstation & Automation — github.com/AndersonCSM/workstation",
-          "[LIVE] Cyber-Vault Portfolio Base — AndersonCSM.github.io",
-          "[PHASE 1] RISC-V RV32I Processor & ESP32 Computer Vision Interface",
-          "[PHASE 2-3] Wildfire Simulation, TinyML, Homelab, Go & Rust"
+        featured: [
+          "$ ls -la /proj/featured",
+          "[01] neural-networks — PyTorch, Keras, SHAP, Turbofan RUL, CNN, and LSTM",
+          "[02] distributed-systems — AWS, REST APIs, microservices, and PostgreSQL",
+          "[03] data-science — Pandas, SQL, Power BI, and predictive modeling",
+          "[04] control-systems — ESP32, C/C++, PID, and inverted pendulum control",
+          "[05] riscv-processor — Verilog, RV32I, FPGA, and simulation testbenches",
+          "[06] file-compression — Lossless C compressor using Huffman trees and MinHeap"
         ],
-        stack: [
-          "$ cat /etc/capabilities",
-          "HARDWARE: RISC-V RV32I, HDL, Testbenches, Waveforms, Pipeline",
-          "EDGE: ESP32, Computer Vision, TinyML, C and C++",
-          "SYSTEMS: Go, Rust, Python, Linux, Shell, Git and Automation"
+        tracks: [
+          "$ cat /etc/tracks",
+          "AI/DATA: PyTorch, TensorFlow, scikit-learn, Pandas, SQL, Power BI",
+          "CLOUD/SW: AWS, TypeScript, Python, Java, C, C++, Docker, Linux",
+          "HW/EDGE: Verilog, SystemVerilog, RISC-V, MIPS, ESP32, Robotics"
         ],
         contact: [
           "$ ping AndersonCSM",
           "GITHUB: https://github.com/AndersonCSM",
-          "EMAIL: andersoncarlos799@gmail.com",
-          "STATUS: Open to technical projects, research, and systems engineering."
+          "LINKEDIN: https://linkedin.com/in/andersoncarlos-",
+          "EMAIL: andersoncarlos799@gmail.com"
         ]
       }
     },
-    about: {
-      kicker: "Module 01 // Technical Profile",
-      title: "End-to-End Systems Engineering",
-      lead: "From digital logic and processor waveforms to edge inference on microcontrollers and systems software, every track here focuses on reproducible, verifiable engineering artifacts."
-    },
-    projects: {
+    proj: {
       kicker: "Module 02 // Mission Registry",
-      title: "Projects and Engineering Tracks",
-      lead: "This initial release establishes the GitHub Pages foundation. Projects across Phases 1 through 3 will be promoted with repositories and demos as each milestone ships.",
+      title: "Featured Projects and Public Catalog",
+      lead: "Start with the six featured projects organized by hiring track, or filter and search across the complete index of public GitHub repositories.",
+      searchPlaceholder: "Search by stack, topic, or repository...",
+      searchLabel: "Search projects and repositories",
       inspect: "Inspect",
       source: "Repository",
+      statusLive: "Public",
+      catalogTitle: "Complete Index of Additional Public Repositories",
+      emptyFeatured: "No featured projects match the active filter.",
+      emptyCatalog: "No additional repositories match the current query.",
       filters: [
         { id: "all", label: "All" },
-        { id: "hardware", label: "Hardware" },
-        { id: "embedded", label: "Embedded" },
-        { id: "systems", label: "Systems & Data" },
-        { id: "infra", label: "Infra & 3D" }
-      ],
-      statusLabels: {
-        live: "Live",
-        active: "In Progress",
-        queued: "Planned"
-      }
+        { id: "ai-data", label: "AI & Data" },
+        { id: "software-cloud", label: "Software & Cloud" },
+        { id: "embedded-control", label: "Embedded & Control" },
+        { id: "hardware", label: "Digital Hardware" }
+      ]
     },
     stack: {
       kicker: "Module 03 // Capability Diagnostics",
       title: "Technical Stack and Tooling",
-      lead: "Technologies grouped by engineering domain and current consolidation stage across active projects."
+      lead: "Core competencies across software architecture, applied machine learning, data pipelines, embedded control, and digital hardware verification."
     },
-    roadmap: {
+    map: {
       kicker: "Module 04 // Campaign Log 2026–2027",
-      title: "Planned Portfolio Evolution",
-      lead: "A three-phase schedule designed to establish technical foundations, ship complex systems projects, and publish full write-ups on this page."
+      title: "Three-Phase Technical Roadmap",
+      lead: "Active schedule expanding RISC-V multi-cycle design, ESP32 computer vision and TinyML, wildfire cellular automata, Go, Rust, and 3D fabrication."
     },
-    contact: {
+    comms: {
       kicker: "Module 05 // Transmission Channel",
-      title: "Contact and Repositories",
-      lead: "To follow project repositories, discuss embedded and hardware architecture, or connect on technical collaborations, use the direct channels below.",
+      title: "Contact, Direct Links, and Printable Summary",
+      lead: "Open to remote internships in Software Engineering, Backend & Cloud, Data Analytics & Applied AI, or Embedded Systems & Hardware. Reach out directly or print a clean PDF summary.",
       githubLabel: "GitHub",
-      emailLabel: "Direct Email",
       linkedinLabel: "LinkedIn",
+      emailLabel: "Direct Email",
       openLink: "Open",
       copyEmail: "Copy email",
-      copiedEmail: "Email copied"
+      copiedEmail: "Copied",
+      printResume: "Print / Save Clean PDF Summary",
+      printHint: "Print mode strips CRT effects and formats a clean white-background sheet."
     },
     modal: {
       close: "Close",
-      highlightsTitle: "Technical Scope",
-      openRepo: "Open Repository",
-      noRepoYet: "Repository link will be attached upon milestone publication"
+      highlightsTitle: "Technical Highlights",
+      openRepo: "Open Repository on GitHub"
     },
     footer: {
-      stamp: "ANDERSON.CSM // STATIC PORTFOLIO ON GITHUB PAGES",
-      backToTop: "Back to top"
+      stamp: "ANDERSON.CSM // PIP-OS v2.0 ON GITHUB PAGES",
+      shortcuts: "KEYS: 1-5 TABS // ARROWS NAVIGATE // ESC CLOSES"
     }
   }
 };
 
 export const PILLARS = [
   {
-    code: "UNIT-01 // SILICON",
-    title: {
-      pt: "Arquitetura de Hardware e RISC-V",
-      en: "Hardware Architecture and RISC-V"
-    },
+    code: "ATTR-01 // AI & DATA",
+    title: { pt: "IA Aplicada e Dados", en: "Applied AI and Data" },
     description: {
-      pt: "Projeto de processadores RISC-V RV32I monociclo e multiciclo, validação por testbenches, análise de waveforms e estudo de pipeline e superpipeline.",
-      en: "Single-cycle and multi-cycle RISC-V RV32I processor design, testbench verification, waveform analysis, and pipeline and superpipeline architecture."
+      pt: "Redes neurais em PyTorch e Keras, explicabilidade com SHAP, pipelines de dados em Pandas, SQL e painéis em Power BI.",
+      en: "Deep learning in PyTorch and Keras, SHAP explainability, Pandas and SQL pipelines, and Power BI dashboards."
     }
   },
   {
-    code: "UNIT-02 // EDGE AI",
-    title: {
-      pt: "Sistemas Embarcados e Visão na Borda",
-      en: "Embedded Systems and Edge Vision"
-    },
+    code: "ATTR-02 // CLOUD",
+    title: { pt: "Backend e Nuvem", en: "Backend and Cloud" },
     description: {
-      pt: "Pipelines reutilizáveis no ESP32 combinando captura, processamento de imagem, estimadores físicos e inferência leve em TinyML.",
-      en: "Reusable ESP32 pipelines combining image capture, computer vision, physical estimators, and lightweight TinyML inference."
+      pt: "Arquiteturas distribuídas na AWS, APIs REST, microsserviços, persistência relacional em PostgreSQL e clientes web.",
+      en: "Distributed AWS architectures, REST APIs, microservices, PostgreSQL persistence, and full-stack clients."
     }
   },
   {
-    code: "UNIT-03 // MODELING",
-    title: {
-      pt: "Modelagem Computacional e Dados",
-      en: "Computational Modeling and Data"
-    },
+    code: "ATTR-03 // EDGE",
+    title: { pt: "Embarcados e Controle", en: "Embedded and Control" },
     description: {
-      pt: "Simulação de incêndios florestais com autômatos celulares, regressão de função, integração de ondas de calor e análise estruturada de dados.",
-      en: "Wildfire simulation via cellular automata, function regression, heat wave integration, and structured data analysis."
+      pt: "Firmware em C e C++ no ESP32, controle PID em tempo real, robótica autônoma e telemetria integrada via web.",
+      en: "C and C++ firmware on ESP32, real-time PID control, autonomous robotics, and web-connected telemetry."
     }
   },
   {
-    code: "UNIT-04 // SYSTEMS",
-    title: {
-      pt: "Sistemas, Infraestrutura e Fabricação",
-      en: "Systems, Infrastructure, and Fabrication"
-    },
+    code: "ATTR-04 // SILICON",
+    title: { pt: "Hardware Digital", en: "Digital Hardware" },
     description: {
-      pt: "Programação de sistemas em Go e Rust, automação de workstation Linux, homelab próprio e modelagem 3D para impressão e corte a laser.",
-      en: "Systems programming in Go and Rust, Linux workstation automation, self-hosted homelab operations, and 3D modeling for printing and laser cutting."
+      pt: "Processadores RISC-V RV32I e MIPS 32 bits em Verilog e SystemVerilog, módulos FPGA e verificação por testbenches.",
+      en: "32-bit RISC-V RV32I and MIPS processors in Verilog and SystemVerilog, FPGA modules, and testbench verification."
     }
   }
 ];
 
-export const PROJECTS = [
+export const PERKS = [
+  {
+    tag: "PERK-01 // ENGENHARIA",
+    title: { pt: "Arquitetura Modular e Reprodutível", en: "Modular and Reproducible Architecture" },
+    description: {
+      pt: "Documentação versionada, experimentos replicáveis e validação completa da simulação até a implantação real.",
+      en: "Versioned documentation, repeatable experiments, and end-to-end validation from simulation to deployment."
+    }
+  },
+  {
+    tag: "PERK-02 // SCI-FI",
+    title: { pt: "Leitor de Ficção Científica", en: "Sci-Fi Reader" },
+    description: {
+      pt: "Inspirado por clássicos como O Guia do Mochileiro das Galáxias — curiosidade sistêmica e bom humor diante de problemas complexos.",
+      en: "Inspired by classics like The Hitchhiker's Guide to the Galaxy — systems curiosity with calm under complexity."
+    }
+  },
+  {
+    tag: "PERK-03 // ESTRATÉGIA",
+    title: { pt: "Gestão de Recursos e Estratégia", en: "Strategy and Resource Management" },
+    description: {
+      pt: "Fã de Age of Empires II, Cities: Skylines e Against the Storm — otimização de gargalos, trade-offs e planejamento sob restrições.",
+      en: "Player of Age of Empires II, Cities: Skylines, and Against the Storm — bottleneck optimization and planning under constraints."
+    }
+  }
+];
+
+export const FEATURED_PROJECTS = [
   {
     id: "MSN-01",
-    category: "infra",
-    status: "live",
-    phase: { pt: "Ativo // Contínuo", en: "Active // Ongoing" },
-    repoUrl: "https://github.com/AndersonCSM/workstation",
-    title: {
-      pt: "Workstation Linux e Automação de Ambiente",
-      en: "Linux Workstation and Environment Automation"
-    },
+    category: "ai-data",
+    track: { pt: "IA Aplicada / ML", en: "Applied AI / ML" },
+    repoUrl: "https://github.com/AndersonCSM/neural-networks",
+    title: { pt: "Neural Networks", en: "Neural Networks" },
     summary: {
-      pt: "Repositório de referência com configurações, scripts de manutenção de hardware, guias de sistema e planejamento técnico da workstation.",
-      en: "Reference repository containing system configurations, hardware maintenance scripts, technical documentation, and workstation tooling."
+      pt: "Pipelines de deep learning cobrindo manutenção preditiva de turbinas com explicabilidade SHAP, classificação de patologias em plantas com CNN e séries temporais com LSTM.",
+      en: "Deep learning pipelines spanning turbofan RUL predictive maintenance with SHAP explainability, CNN plant pathology classification, and LSTM financial forecasting."
     },
     highlights: {
       pt: [
-        "Documentação reproduzível de tuning de hardware e estabilidade no Linux",
-        "Scripts com responsabilidade única e separação clara entre ambiente e sistema",
-        "Base de organização para dotfiles, serviços locais e trilhas de estudo"
+        "Estimativa de vida útil remanescente em turbinas no dataset NASA N-CMAPSS com explicabilidade SHAP",
+        "Classificação visual de doenças foliares utilizando Redes Neurais Convolucionais",
+        "Previsão de séries temporais financeiras com arquiteturas recorrentes LSTM"
       ],
       en: [
-        "Reproducible documentation for Linux hardware tuning and system stability",
-        "Single-responsibility scripts with clean isolation between repo and host",
-        "Operational foundation for dotfiles, local services, and engineering tracks"
+        "Turbofan remaining useful life prediction on NASA N-CMAPSS with SHAP explainability",
+        "Plant pathology image classification built with Convolutional Neural Networks",
+        "Financial time-series forecasting using recurrent LSTM architectures"
       ]
     },
-    tags: ["Linux", "Bash", "Systemd", "Dotfiles", "Git"]
+    tags: ["Python", "PyTorch", "Keras", "SHAP", "CNN", "LSTM"]
   },
   {
     id: "MSN-02",
-    category: "hardware",
-    status: "active",
-    phase: { pt: "Fase 1 — Fase 2", en: "Phase 1 — Phase 2" },
-    repoUrl: "",
-    title: {
-      pt: "Processador RISC-V RV32I Monociclo e Multiciclo",
-      en: "RISC-V RV32I Single-Cycle and Multi-Cycle CPU"
-    },
+    category: "software-cloud",
+    track: { pt: "Backend e Cloud", en: "Backend & Cloud" },
+    repoUrl: "https://github.com/AndersonCSM/distributed-systems",
+    title: { pt: "Distributed Systems", en: "Distributed Systems" },
     summary: {
-      pt: "Implementação completa de processador RISC-V RV32I partindo da versão monociclo validada em waveforms até arquitetura multiciclo e pipeline.",
-      en: "End-to-end RISC-V RV32I processor build progressing from a waveform-verified single-cycle design to multi-cycle and pipelined execution."
+      pt: "Arquiteturas progressivas em nuvem na AWS integrando APIs REST, microsserviços, autenticação, persistência relacional e clientes full-stack.",
+      en: "Progressive cloud architectures on AWS integrating REST APIs, microservices, authentication, relational persistence, and full-stack clients."
     },
     highlights: {
       pt: [
-        "Implementação do conjunto de instruções RV32I com datapath e unidade de controle",
-        "Validação funcional por meio de testbenches automatizados e inspeção de waveforms",
-        "Evolução arquitetural para pipeline, superpipeline e versão multiciclo"
+        "Serviços distribuídos com mensageria e integrações serverless na AWS",
+        "APIs REST estruturadas com autenticação e persistência em PostgreSQL",
+        "Projetos práticos cobrindo desde monitoramento em tempo real até serviços web escaláveis"
       ],
       en: [
-        "RV32I instruction set implementation with datapath and control unit",
-        "Functional verification via automated testbenches and waveform inspection",
-        "Architectural progression toward pipelining, superpipelining, and multi-cycle design"
+        "Distributed services leveraging messaging queues and serverless AWS integrations",
+        "Structured REST APIs with authentication and PostgreSQL relational storage",
+        "Applied projects ranging from real-time monitoring to scalable web services"
       ]
     },
-    tags: ["RISC-V", "RV32I", "Digital Logic", "Testbenches", "Pipeline"]
+    tags: ["TypeScript", "AWS", "REST APIs", "PostgreSQL", "Microservices"]
   },
   {
     id: "MSN-03",
-    category: "embedded",
-    status: "active",
-    phase: { pt: "Fase 1 — Fase 3", en: "Phase 1 — Phase 3" },
-    repoUrl: "",
-    title: {
-      pt: "Visão Computacional e TinyML no ESP32",
-      en: "Computer Vision and TinyML on ESP32"
-    },
+    category: "ai-data",
+    track: { pt: "Análise de Dados / BI", en: "Data Analytics / BI" },
+    repoUrl: "https://github.com/AndersonCSM/data-science",
+    title: { pt: "Data Science", en: "Data Science" },
     summary: {
-      pt: "Pipeline embarcado reutilizável para captura e inferência no ESP32, com aplicações de reconhecimento visual e estimadores físicos na borda.",
-      en: "Reusable embedded capture and inference pipeline on ESP32 powering visual recognition tasks and edge physical estimators."
+      pt: "Fluxos completos de análise exploratória, limpeza e validação de dados, dashboards interativos e modelagem estatística preditiva.",
+      en: "End-to-end exploratory data analysis, data cleaning and validation pipelines, interactive dashboards, and statistical predictive modeling."
     },
     highlights: {
       pt: [
-        "Interface base de captura e validação em bancada no ESP32",
-        "Classificação de animais e plantas nativas junto a estimadores de comprimento, volume e idade de árvores",
-        "Evolução na Fase 3 para projeto pessoal dedicado em TinyML"
+        "Pipelines de saneamento, transformação e auditoria de qualidade de dados em Python e Pandas",
+        "Consultas estruturadas em SQL integradas a painéis visuais em Power BI",
+        "Modelagem estatística e validação cruzada orientada a tomada de decisão"
       ],
       en: [
-        "Foundational image capture and bench validation interface on ESP32",
-        "Animal and native plant recognition paired with length, volume, and tree-age estimators",
-        "Phase 3 expansion into a dedicated personal TinyML edge project"
+        "Data cleaning, feature transformation, and validation pipelines in Python and Pandas",
+        "Structured SQL querying paired with interactive Power BI dashboards",
+        "Statistical predictive modeling and cross-validation for decision support"
       ]
     },
-    tags: ["ESP32", "Computer Vision", "TinyML", "Embedded C/C++", "Edge AI"]
+    tags: ["Python", "Pandas", "SQL", "Power BI", "Statistics"]
   },
   {
     id: "MSN-04",
-    category: "systems",
-    status: "queued",
-    phase: { pt: "Fase 2", en: "Phase 2" },
-    repoUrl: "",
-    title: {
-      pt: "Autômato Celular de Incêndios Florestais",
-      en: "Wildfire Cellular Automata Simulator"
-    },
+    category: "embedded-control",
+    track: { pt: "Embarcados e Controle", en: "Embedded & Control" },
+    repoUrl: "https://github.com/AndersonCSM/control-systems",
+    title: { pt: "Control Systems", en: "Control Systems" },
     summary: {
-      pt: "Regressão de função e modelagem de propagação de incêndios florestais incorporando ondas de calor e variáveis climáticas multiescala.",
-      en: "Function regression and wildfire spread modeling integrating heat waves and multi-scale meteorological parameters."
+      pt: "Modelagem matemática, análise de lugar das raízes, síntese de controladores PID e estabilização experimental de pêndulo invertido com firmware embarcado e telemetria web.",
+      en: "Mathematical modeling, root locus analysis, PID controller synthesis, and experimental inverted pendulum stabilization with embedded firmware and web telemetry."
     },
     highlights: {
       pt: [
-        "Resolução espacial de 300 m com iterações acopladas à amostragem de satélite",
-        "Integração de modelos de chuva em 25 km, umidade em 100 km e passo temporal diário",
-        "Incorporação explícita do efeito de ondas de calor na dinâmica de propagação"
+        "Modelagem de sistemas dinâmicos e projeto de controladores clássicos e digitais",
+        "Implementação embarcada de malha PID em C e C++ rodando em ESP32",
+        "Interface de telemetria web para acompanhamento experimental em tempo real"
       ],
       en: [
-        "300 m spatial grid resolution with iterations aligned to satellite sampling",
-        "Integration of 25 km rainfall models, 100 km humidity grids, and daily timesteps",
-        "Explicit heat wave coupling in fire propagation dynamics"
+        "Dynamic system modeling alongside classical and digital controller synthesis",
+        "Embedded PID control loop written in C and C++ targeting ESP32 hardware",
+        "Web telemetry interface for live experimental response inspection"
       ]
     },
-    tags: ["Cellular Automata", "Regression", "Python", "Scientific Computing"]
+    tags: ["C/C++", "ESP32", "PID", "Control Theory", "Telemetry"]
   },
   {
     id: "MSN-05",
-    category: "infra",
-    status: "active",
-    phase: { pt: "Em andamento", en: "In Progress" },
-    repoUrl: "",
-    title: {
-      pt: "Homelab Pessoal e Serviços Auto-hospedados",
-      en: "Personal Homelab and Self-Hosted Services"
-    },
+    category: "hardware",
+    track: { pt: "Hardware Digital", en: "Digital Hardware" },
+    repoUrl: "https://github.com/AndersonCSM/riscv-processor",
+    title: { pt: "RISC-V Processor", en: "RISC-V Processor" },
     summary: {
-      pt: "Infraestrutura doméstica dedicada para testes de rede, observabilidade, serviços internos e aprendizado prático de operação de servidores.",
-      en: "Dedicated home server infrastructure for networking labs, observability, internal services, and hands-on systems administration."
+      pt: "Arquitetura modular de processador RV32I de 32 bits em Verilog com ULA, unidade de controle, banco de registradores, datapath integrado e verificação por simulação.",
+      en: "Modular 32-bit RV32I processor architecture in Verilog featuring ALU, control unit, register file, datapath integration, and simulation verification."
     },
     highlights: {
       pt: [
-        "Instalação e endurecimento do sistema operacional com acesso remoto seguro",
-        "Orquestração de serviços locais e documentação de runbooks de operação",
-        "Integração com backups automatizados e monitoramento de saúde"
+        "Design RTL modular do conjunto de instruções RV32I voltado a síntese em FPGA",
+        "Integração completa de ULA, banco de registradores, memória e unidade de controle",
+        "Verificação funcional baseada em testbenches automatizados e análise de waveforms"
       ],
       en: [
-        "Operating system setup, hardening, and secure remote connectivity",
-        "Local service orchestration backed by reproducible operational runbooks",
-        "Automated backup routines and host health monitoring"
+        "Modular RV32I RTL design structured for simulation and FPGA synthesis",
+        "Full integration of ALU, register file, memory interface, and control unit",
+        "Functional verification driven by automated testbenches and waveform inspection"
       ]
     },
-    tags: ["Homelab", "Linux", "Networking", "Self-Hosting"]
+    tags: ["Verilog", "RISC-V", "RV32I", "FPGA", "Testbenches"]
   },
   {
     id: "MSN-06",
-    category: "systems",
-    status: "queued",
-    phase: { pt: "Fase 2 — Fase 3", en: "Phase 2 — Phase 3" },
-    repoUrl: "",
-    title: {
-      pt: "Sistemas em Go, Rust e Fabricação Digital 3D",
-      en: "Go, Rust Systems Lab and 3D Fabrication"
-    },
+    category: "software-cloud",
+    track: { pt: "Sistemas e Algoritmos", en: "Systems & Algorithms" },
+    repoUrl: "https://github.com/AndersonCSM/file-compression",
+    title: { pt: "File Compression", en: "File Compression" },
     summary: {
-      pt: "Trilha prática de linguagens de sistemas voltadas a concorrência e segurança de memória, acompanhada de modelagem 3D para peças e gabinetes.",
-      en: "Hands-on systems programming track in Go and Rust paired with parametric 3D modeling for enclosures and laser-cut parts."
+      pt: "Compressor e descompressor sem perdas em linha de comando escrito do zero em C com MinHeap, árvores de codificação de Huffman e serialização binária bit a bit.",
+      en: "Lossless command-line file compressor and decompressor built from scratch in C using MinHeap, Huffman coding trees, and bit-level binary serialization."
     },
     highlights: {
       pt: [
-        "Construção de serviços e ferramentas CLI concorrentes em Go",
-        "Exploração de ownership, segurança de memória e desempenho em Rust",
-        "Modelagem paramétrica para impressão 3D e corte a laser em MDF para projetos embarcados"
+        "Implementação manual de fila de prioridade MinHeap e árvore de Huffman sem bibliotecas externas",
+        "Empacotamento e leitura bit a bit garantindo reconstrução fiel do arquivo original",
+        "Interface CLI em C com gestão explícita de memória e validação de integridade"
       ],
       en: [
-        "Concurrent CLI tools and backend services written in Go",
-        "Memory safety, ownership, and performance fundamentals in Rust",
-        "Parametric 3D design for 3D printing and MDF laser cutting supporting hardware enclosures"
+        "Handcrafted MinHeap priority queue and Huffman coding tree with zero external dependencies",
+        "Bit-level binary serialization and decoding preserving exact file integrity",
+        "Command-line C implementation with explicit memory management"
       ]
     },
-    tags: ["Go", "Rust", "3D Modeling", "Laser Cutting", "Systems"]
+    tags: ["C", "Huffman", "MinHeap", "Bitwise I/O", "CLI"]
+  }
+];
+
+export const REPO_INDEX = [
+  {
+    name: "intelligent-systems",
+    category: "ai-data",
+    lang: "Python / Jupyter",
+    url: "https://github.com/AndersonCSM/intelligent-systems",
+    desc: {
+      pt: "Algoritmos de busca, lógica fuzzy, sistemas de raciocínio e aprendizado de máquina clássico.",
+      en: "Search algorithms, fuzzy logic, reasoning systems, and classical machine learning."
+    }
+  },
+  {
+    name: "numerical-methods",
+    category: "ai-data",
+    lang: "Python",
+    url: "https://github.com/AndersonCSM/numerical-methods",
+    desc: {
+      pt: "Busca de raízes, interpolação, sistemas lineares e integração numérica para computação científica.",
+      en: "Root-finding, interpolation, linear solvers, and numerical integration for scientific computing."
+    }
+  },
+  {
+    name: "schedule-manager",
+    category: "software-cloud",
+    lang: "Python / Jupyter",
+    url: "https://github.com/AndersonCSM/schedule-manager",
+    desc: {
+      pt: "Ferramenta para planejamento, organização e otimização de grades curriculares acadêmicas.",
+      en: "Tool for planning, organizing, and optimizing academic course schedules across constraints."
+    }
+  },
+  {
+    name: "useful-linux",
+    category: "software-cloud",
+    lang: "Shell",
+    url: "https://github.com/AndersonCSM/useful-linux",
+    desc: {
+      pt: "Utilitários, scripts Shell e ferramentas de automação de fluxo de trabalho em sistemas Linux.",
+      en: "Shell utilities, scripts, and workflow automation tools for Linux environments."
+    }
+  },
+  {
+    name: "python-development",
+    category: "software-cloud",
+    lang: "Python",
+    url: "https://github.com/AndersonCSM/python-development",
+    desc: {
+      pt: "Paradigmas em Python, automação e projetos estruturados de engenharia de software.",
+      en: "Python paradigms, automation scripts, and structured software engineering projects."
+    }
+  },
+  {
+    name: "java-development",
+    category: "software-cloud",
+    lang: "Java",
+    url: "https://github.com/AndersonCSM/java-development",
+    desc: {
+      pt: "Design orientado a objetos, padrão DAO de persistência e sistemas backend em Java.",
+      en: "Object-oriented design, DAO persistence patterns, and backend systems in Java."
+    }
+  },
+  {
+    name: "c-development",
+    category: "software-cloud",
+    lang: "C",
+    url: "https://github.com/AndersonCSM/c-development",
+    desc: {
+      pt: "Gestão de memória em baixo nível, ponteiros, algoritmos clássicos e estruturas de dados em C.",
+      en: "Low-level memory management, pointers, classic algorithms, and data structures in C."
+    }
+  },
+  {
+    name: "web-development",
+    category: "software-cloud",
+    lang: "HTML / CSS / JS",
+    url: "https://github.com/AndersonCSM/web-development",
+    desc: {
+      pt: "Interfaces web modernas, integração cliente-servidor e práticas de aplicações full-stack.",
+      en: "Modern web interfaces, client-server integration, and full-stack application practices."
+    }
+  },
+  {
+    name: "swift-ui",
+    category: "software-cloud",
+    lang: "SwiftUI",
+    url: "https://github.com/AndersonCSM/swift-ui",
+    desc: {
+      pt: "Estudos de interfaces declarativas, componentes e experimentos de aplicativos com SwiftUI.",
+      en: "Declarative UI components and native application experiments built with SwiftUI."
+    }
+  },
+  {
+    name: "dio-trainings",
+    category: "software-cloud",
+    lang: "Linux / Cloud",
+    url: "https://github.com/AndersonCSM/dio-trainings",
+    desc: {
+      pt: "Laboratórios práticos e desafios cobrindo Linux, Docker, Git, Cloud e trilhas de backend.",
+      en: "Practical labs and coding challenges covering Linux, Docker, Git, Cloud, and backend tracks."
+    }
+  },
+  {
+    name: "embedded-systems",
+    category: "embedded-control",
+    lang: "Python / C",
+    url: "https://github.com/AndersonCSM/embedded-systems",
+    desc: {
+      pt: "Firmware para microcontroladores, interfaceamento de sensores e protocolos de telemetria.",
+      en: "Microcontroller firmware, sensor interfacing, hardware integration, and telemetry protocols."
+    }
+  },
+  {
+    name: "introduction-robotics",
+    category: "embedded-control",
+    lang: "C++",
+    url: "https://github.com/AndersonCSM/introduction-robotics",
+    desc: {
+      pt: "Cinemática, simulação física e experimentos de navegação autônoma em robótica.",
+      en: "Kinematics, physics simulation environments, and autonomous navigation experiments."
+    }
+  },
+  {
+    name: "mips-processor",
+    category: "hardware",
+    lang: "Verilog",
+    url: "https://github.com/AndersonCSM/mips-processor",
+    desc: {
+      pt: "Datapath de processador MIPS de 32 bits, unidade de controle e verificação de hardware.",
+      en: "32-bit MIPS processor datapath, control unit design, and hardware verification."
+    }
+  },
+  {
+    name: "hdl-projects",
+    category: "hardware",
+    lang: "Verilog",
+    url: "https://github.com/AndersonCSM/hdl-projects",
+    desc: {
+      pt: "Módulos digitais reutilizáveis, máquinas de estados finitos e projetos de síntese FPGA em HDL.",
+      en: "Reusable digital modules, finite state machines, and FPGA synthesis projects in HDL."
+    }
+  },
+  {
+    name: "digital-circuits",
+    category: "hardware",
+    lang: "SystemVerilog",
+    url: "https://github.com/AndersonCSM/digital-circuits",
+    desc: {
+      pt: "Projeto de lógica combinacional e sequencial e práticas de verificação em circuitos digitais.",
+      en: "Combinational and sequential logic design and hardware verification practices."
+    }
   }
 ];
 
 export const STACK_GROUPS = [
   {
-    code: "SYS-HW",
-    title: { pt: "Hardware e Embarcados", en: "Hardware and Embedded" },
-    items: [
-      { name: "RISC-V RV32I / Arquitetura Digital", level: { pt: "Ativo", en: "Active" } },
-      { name: "ESP32 / Visão Computacional na Borda", level: { pt: "Ativo", en: "Active" } },
-      { name: "TinyML / Inferência Embarcada", level: { pt: "Em expansão", en: "Expanding" } },
-      { name: "Modelagem 3D / Impressão 3D e MDF", level: { pt: "Em expansão", en: "Expanding" } }
-    ]
-  },
-  {
     code: "SYS-LANG",
-    title: { pt: "Linguagens de Programação", en: "Programming Languages" },
+    title: { pt: "Linguagens e HDL", en: "Languages and HDL" },
     items: [
-      { name: "C / C++", level: { pt: "Core", en: "Core" } },
-      { name: "Python", level: { pt: "Core", en: "Core" } },
-      { name: "HTML / CSS / JavaScript", level: { pt: "Core", en: "Core" } },
-      { name: "Go e Rust", level: { pt: "Em expansão", en: "Expanding" } }
+      { name: "Python / C / C++", level: { pt: "Core", en: "Core" } },
+      { name: "Java / TypeScript / SQL", level: { pt: "Core", en: "Core" } },
+      { name: "Verilog / SystemVerilog", level: { pt: "Ativo", en: "Active" } },
+      { name: "Go e Rust", level: { pt: "Roadmap 2027", en: "2027 Roadmap" } }
     ]
   },
   {
-    code: "SYS-DATA",
-    title: { pt: "Dados e Simulação", en: "Data and Simulation" },
+    code: "SYS-AI",
+    title: { pt: "Dados, Analytics e IA", en: "Data, Analytics, and AI" },
     items: [
-      { name: "Análise de Dados e Estatística Aplicada", level: { pt: "Ativo", en: "Active" } },
-      { name: "Autômatos Celulares e Regressão", level: { pt: "Ativo", en: "Active" } },
-      { name: "SQL e Visualização de Dados", level: { pt: "Ativo", en: "Active" } },
-      { name: "Testbenches e Análise de Waveforms", level: { pt: "Ativo", en: "Active" } }
+      { name: "PyTorch / TensorFlow / Keras", level: { pt: "Core", en: "Core" } },
+      { name: "scikit-learn / SHAP", level: { pt: "Ativo", en: "Active" } },
+      { name: "Pandas / NumPy / Estatística", level: { pt: "Core", en: "Core" } },
+      { name: "PostgreSQL / Power BI", level: { pt: "Ativo", en: "Active" } }
     ]
   },
   {
-    code: "SYS-OPS",
-    title: { pt: "Linux e Infraestrutura", en: "Linux and Infrastructure" },
+    code: "SYS-CLOUD",
+    title: { pt: "Cloud, DevOps e Linux", en: "Cloud, DevOps, and Linux" },
     items: [
-      { name: "Linux Workstation / Shell / Systemd", level: { pt: "Core", en: "Core" } },
-      { name: "Git / GitHub / GitHub Pages", level: { pt: "Core", en: "Core" } },
-      { name: "Homelab / Redes e Serviços Locais", level: { pt: "Ativo", en: "Active" } },
-      { name: "Documentação Técnica Bilíngue", level: { pt: "Ativo", en: "Active" } }
+      { name: "AWS / REST APIs / Microsserviços", level: { pt: "Ativo", en: "Active" } },
+      { name: "Linux / Shell / Systemd", level: { pt: "Core", en: "Core" } },
+      { name: "Docker / Git / GitHub Pages", level: { pt: "Core", en: "Core" } },
+      { name: "Homelab e Serviços Auto-hospedados", level: { pt: "Em andamento", en: "In Progress" } }
+    ]
+  },
+  {
+    code: "SYS-HW",
+    title: { pt: "Embarcados, Controle e Hardware", en: "Embedded, Control, and Hardware" },
+    items: [
+      { name: "ESP32 / Controle PID / Telemetria", level: { pt: "Core", en: "Core" } },
+      { name: "RISC-V RV32I / MIPS / FPGA", level: { pt: "Ativo", en: "Active" } },
+      { name: "Visão Computacional e TinyML na Borda", level: { pt: "Em andamento", en: "In Progress" } },
+      { name: "Modelagem 3D / Impressão 3D e MDF", level: { pt: "Roadmap 2027", en: "2027 Roadmap" } }
     ]
   }
 ];
@@ -565,17 +734,17 @@ export const STACK_GROUPS = [
 export const ROADMAP = [
   {
     window: { pt: "Fase 1 // Dez 2026 — Jan 2027", en: "Phase 1 // Dec 2026 — Jan 2027" },
-    title: { pt: "Bases Técnicas e Publicação Inicial", en: "Technical Foundations and v1 Launch" },
+    title: { pt: "Bases Técnicas e Portfólio Cyberdeck", en: "Technical Foundations and Cyberdeck v2" },
     items: {
       pt: [
-        "Versão inicial do portfólio estático em AndersonCSM.github.io",
-        "Conclusão do processador RISC-V RV32I monociclo com waveforms",
+        "Portfólio interativo AndersonCSM.github.io com catálogo real de 21 repositórios",
+        "Conclusão do processador RISC-V RV32I monociclo com testbenches e waveforms",
         "Interface funcional base de visão computacional no ESP32",
-        "Conclusão da formação Analista de Dados do Google"
+        "Conclusão da formação Analista de Dados do Google no Coursera"
       ],
       en: [
-        "Initial static portfolio release at AndersonCSM.github.io",
-        "Single-cycle RISC-V RV32I processor with verified waveforms",
+        "Interactive AndersonCSM.github.io portfolio synced to 21 public repositories",
+        "Single-cycle RISC-V RV32I processor with verified testbenches and waveforms",
         "Foundational ESP32 computer vision interface",
         "Completion of Google Data Analytics specialization"
       ]
@@ -583,37 +752,37 @@ export const ROADMAP = [
   },
   {
     window: { pt: "Fase 2 // Jan — Fev 2027", en: "Phase 2 // Jan — Feb 2027" },
-    title: { pt: "Núcleo de Projetos de Alta Complexidade", en: "High-Complexity Core Projects" },
+    title: { pt: "Projetos de Alta Complexidade", en: "High-Complexity Core Projects" },
     items: {
       pt: [
-        "Regressão e ondas de calor no autômato celular de incêndios",
-        "Arquitetura pipeline, superpipeline e RISC-V multiciclo",
-        "Seis aplicações de visão computacional no ESP32",
-        "Go intermediário e capacitação em modelagem 3D"
+        "Regressão e ondas de calor no autômato celular de incêndios florestais",
+        "Estudo de pipeline, superpipeline e projeto do RISC-V multiciclo",
+        "Seis protótipos aplicados de visão computacional no ESP32",
+        "Go intermediário e capacitação em modelagem 3D para fabricação digital"
       ],
       en: [
-        "Regression and heat wave coupling in wildfire cellular automata",
-        "Pipeline, superpipeline, and multi-cycle RISC-V architecture",
-        "Six applied computer vision prototypes on ESP32",
-        "Intermediate Go and 3D modeling for fabrication"
+        "Regression and heat wave integration in wildfire cellular automata",
+        "Pipeline, superpipeline, and multi-cycle RISC-V processor design",
+        "Six applied computer vision prototypes running on ESP32",
+        "Intermediate Go and 3D modeling for printing and laser cutting"
       ]
     }
   },
   {
     window: { pt: "Fase 3 // Fev 2027", en: "Phase 3 // Feb 2027" },
-    title: { pt: "Consolidação e Atualização do Portfólio", en: "Consolidation and Portfolio Update" },
+    title: { pt: "Consolidação, TinyML e Publicação", en: "Consolidation, TinyML, and Release" },
     items: {
       pt: [
         "Estudo prático de Rust e aprofundamento em Go avançado",
-        "Protótipo pessoal de TinyML sobre a base do ESP32",
-        "Publicação dos repositórios, demos e resultados nesta página",
-        "Fechamento técnico do homelab e documentação final"
+        "Projeto pessoal de TinyML reaproveitando a base embarcada do ESP32",
+        "Publicação das novas entregas, benchmarks e demos na aba PROJ",
+        "Consolidação do homelab e documentação técnica no Segundo Cérebro"
       ],
       en: [
-        "Hands-on Rust fundamentals and advanced Go modules",
-        "Personal TinyML prototype built on the ESP32 pipeline",
-        "Publication of repositories, demos, and benchmarks on this site",
-        "Homelab wrap-up and final engineering documentation"
+        "Hands-on Rust fundamentals and advanced Go systems modules",
+        "Personal TinyML project built atop the ESP32 vision pipeline",
+        "Publication of new repositories, benchmarks, and demos in PROJ",
+        "Homelab wrap-up and technical documentation in the Second Brain"
       ]
     }
   }

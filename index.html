@@ -3,19 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Anderson Carlos // Engenharia de Computação</title>
-  <meta name="description" content="Portfólio técnico de Anderson Carlos com projetos em RISC-V, ESP32, visão computacional, TinyML, modelagem computacional, Go, Rust e infraestrutura Linux.">
+  <title>Anderson Carlos // Cyberdeck de Engenharia de Computação</title>
+  <meta name="description" content="Portfólio interativo de Anderson Carlos, graduando em Engenharia de Computação na UFERSA e Bacharel em Ciência e Tecnologia, com projetos em IA aplicada, backend e cloud, dados, sistemas embarcados e hardware digital RISC-V.">
   <meta name="author" content="Anderson Carlos">
-  <meta name="theme-color" content="#080c0e">
+  <meta name="theme-color" content="#070b0d">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Anderson Carlos // Engenharia de Computação">
-  <meta property="og:description" content="Portfólio técnico em hardware digital, sistemas embarcados, visão computacional, modelagem científica e infraestrutura Linux.">
+  <meta property="og:title" content="Anderson Carlos // Cyberdeck de Engenharia de Computação">
+  <meta property="og:description" content="Engenharia de Software, Backend e Cloud, IA Aplicada, Dados, Sistemas Embarcados e Hardware Digital RISC-V.">
   <meta property="og:url" content="https://andersoncsm.github.io/">
   <link rel="canonical" href="https://andersoncsm.github.io/">
   <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("acsm_theme");
+        if (t === "cyber-vault" || t === "pip-green" || t === "night-city") {
+          document.documentElement.dataset.theme = t;
+        }
+        var c = localStorage.getItem("acsm_crt");
+        if (c === "on" || c === "off") {
+          document.documentElement.dataset.crt = c;
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="./assets/css/tokens.css">
   <link rel="stylesheet" href="./assets/css/styles.css">
 </head>
@@ -23,193 +37,231 @@
   <a class="skip-link" href="#main-content" data-i18n="skipToContent">Ir para o conteúdo principal</a>
   <div class="crt-overlay" aria-hidden="true"></div>
 
+  <div id="boot-screen" class="boot-screen is-hidden" role="dialog" aria-modal="true" aria-label="Sequência de inicialização">
+    <div class="boot-panel">
+      <div class="boot-panel__head">
+        <span data-i18n="boot.header">PIP-OS // CYBERDECK HANDSHAKE v2.0</span>
+        <span data-i18n="boot.status">INICIALIZANDO</span>
+      </div>
+      <div id="boot-log" class="boot-log" aria-live="polite"></div>
+      <div class="boot-progress" aria-hidden="true">
+        <div id="boot-progress-bar" class="boot-progress__bar"></div>
+      </div>
+      <div class="boot-panel__foot">
+        <span data-i18n="boot.hint">Clique ou pressione Esc para pular</span>
+        <button id="boot-skip" class="hud-chip-btn" type="button" data-i18n="boot.skip">Pular Boot</button>
+      </div>
+    </div>
+  </div>
+
   <header class="hud-header">
-    <div class="container hud-header__inner">
-      <a class="brand" href="#top" aria-label="Anderson Carlos — Início">
+    <div class="container hud-header__top">
+      <a class="brand" href="#stat" data-tab-jump="stat" aria-label="Anderson Carlos — STAT">
         <span class="brand__mark" aria-hidden="true">AC</span>
         <span>ANDERSON.CSM</span>
-        <span class="brand__tag">// v1.0</span>
+        <span class="brand__tag">// PIP-OS v2.0</span>
       </a>
 
-      <button
-        id="menu-toggle"
-        class="menu-toggle"
-        type="button"
-        aria-expanded="false"
-        aria-controls="primary-nav"
-      >Menu</button>
+      <div class="hud-controls">
+        <button id="lang-toggle" class="hud-chip-btn" type="button">PT | en</button>
+        <button id="theme-toggle" class="hud-chip-btn" type="button">Cyber-Vault</button>
+        <button id="crt-toggle" class="hud-chip-btn" type="button" aria-pressed="true">CRT ON</button>
+        <button id="sfx-toggle" class="hud-chip-btn" type="button" aria-pressed="false">SFX OFF</button>
+      </div>
+    </div>
 
-      <nav id="primary-nav" class="hud-nav" aria-label="Navegação principal">
-        <ul class="hud-nav__list">
-          <li><a class="hud-nav__link" href="#about" data-i18n="nav.about">Sobre</a></li>
-          <li><a class="hud-nav__link" href="#projects" data-i18n="nav.projects">Projetos</a></li>
-          <li><a class="hud-nav__link" href="#stack" data-i18n="nav.stack">Stack</a></li>
-          <li><a class="hud-nav__link" href="#roadmap" data-i18n="nav.roadmap">Roadmap</a></li>
-          <li><a class="hud-nav__link" href="#contact" data-i18n="nav.contact">Contato</a></li>
-        </ul>
-
-        <div class="hud-controls">
-          <button id="lang-toggle" class="hud-chip-btn" type="button">PT | en</button>
-          <button id="theme-toggle" class="hud-chip-btn" type="button" aria-pressed="false">Cyber-Vault</button>
-          <button id="crt-toggle" class="hud-chip-btn" type="button" aria-pressed="true">CRT ON</button>
-        </div>
-      </nav>
+    <div class="pip-tabbar-wrap">
+      <div class="container">
+        <nav id="pip-tablist" class="pip-tabbar" role="tablist" aria-label="Módulos do Cyberdeck">
+          <button id="tab-stat" class="pip-tab" type="button" role="tab" aria-selected="true" aria-controls="panel-stat" data-tab="stat">
+            <span class="pip-tab__idx">01</span>
+            <span data-i18n="tabs.stat">STAT</span>
+          </button>
+          <button id="tab-proj" class="pip-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-proj" data-tab="proj">
+            <span class="pip-tab__idx">02</span>
+            <span data-i18n="tabs.proj">PROJ</span>
+          </button>
+          <button id="tab-stack" class="pip-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-stack" data-tab="stack">
+            <span class="pip-tab__idx">03</span>
+            <span data-i18n="tabs.stack">STACK</span>
+          </button>
+          <button id="tab-map" class="pip-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-map" data-tab="map">
+            <span class="pip-tab__idx">04</span>
+            <span data-i18n="tabs.map">MAP</span>
+          </button>
+          <button id="tab-comms" class="pip-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-comms" data-tab="comms">
+            <span class="pip-tab__idx">05</span>
+            <span data-i18n="tabs.comms">COMMS</span>
+          </button>
+        </nav>
+      </div>
     </div>
   </header>
 
-  <main id="main-content">
-    <section class="hero" aria-labelledby="hero-heading">
-      <div class="container hero__grid">
-        <div class="hero__content">
-          <div class="status-pill">
-            <span class="status-pill__dot" aria-hidden="true"></span>
-            <span data-i18n="hero.status">ONLINE // ENGENHARIA DE COMPUTAÇÃO</span>
-          </div>
+  <main id="main-content" class="deck-main">
+    <div class="container">
+      <!-- PANEL 01: STAT -->
+      <section id="panel-stat" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-stat" data-panel="stat">
+        <div class="stat-layout">
+          <article class="hud-panel identity-card">
+            <div class="identity-top">
+              <div id="avatar-frame" class="avatar-frame">
+                <img
+                  id="profile-avatar"
+                  class="avatar-frame__img"
+                  src="https://github.com/AndersonCSM.png"
+                  alt="Avatar de Anderson Carlos"
+                  width="96"
+                  height="96"
+                  loading="eager"
+                >
+                <div class="avatar-frame__fallback" aria-hidden="true">AC</div>
+              </div>
 
-          <h1 id="hero-heading" class="hero__title">
-            Anderson
-            <span class="hero__title-accent">Carlos</span>
-          </h1>
-
-          <p class="hero__role" data-i18n="hero.role">
-            Hardware Digital, Sistemas Embarcados, Visão Computacional e Software de Sistemas
-          </p>
-
-          <p class="hero__summary" data-i18n="hero.summary">
-            Base técnica voltada ao desenvolvimento de processadores RISC-V, pipelines de visão computacional e TinyML no ESP32, simulação científica por autômatos celulares e infraestrutura Linux auto-hospedada.
-          </p>
-
-          <div class="hero__actions">
-            <a class="btn btn--primary" href="#projects" data-i18n="hero.ctaProjects">Explorar Projetos</a>
-            <a class="btn btn--secondary" href="https://github.com/AndersonCSM" target="_blank" rel="noopener noreferrer" data-i18n="hero.ctaGithub">Perfil no GitHub</a>
-            <a class="btn btn--ghost" href="#contact" data-i18n="hero.ctaContact">Abrir Canal</a>
-          </div>
-
-          <div class="hero__meta-strip">
-            <div class="meta-stat">
-              <span class="meta-stat__label" data-i18n="hero.metaFocusLabel">Foco Principal</span>
-              <span class="meta-stat__value" data-i18n="hero.metaFocusValue">Hardware e Embarcados</span>
+              <div class="identity-headline">
+                <div class="status-pill">
+                  <span class="status-pill__dot" aria-hidden="true"></span>
+                  <span data-i18n="stat.status">ONLINE // ESTÁGIO REMOTO ABERTO</span>
+                </div>
+                <h1 class="hero__title">
+                  Anderson <span class="hero__title-accent">Carlos</span>
+                </h1>
+                <p id="profile-degree" class="hero__degree"></p>
+              </div>
             </div>
-            <div class="meta-stat">
-              <span class="meta-stat__label" data-i18n="hero.metaCycleLabel">Ciclo Atual</span>
-              <span class="meta-stat__value" data-i18n="hero.metaCycleValue">2026.2 — 2027.1</span>
+
+            <p class="hero__summary" data-i18n="stat.summary"></p>
+
+            <div class="internship-banner">
+              <span class="internship-banner__label" data-i18n="stat.internshipLabel">Trilhas de Estágio Remoto</span>
+              <span id="profile-internship"></span>
             </div>
-            <div class="meta-stat">
-              <span class="meta-stat__label" data-i18n="hero.metaStatusLabel">Base Web</span>
-              <span class="meta-stat__value" data-i18n="hero.metaStatusValue">v1.0 GitHub Pages</span>
+
+            <div class="hero__actions">
+              <button class="btn btn--primary" type="button" data-tab-jump="proj" data-i18n="stat.ctaProjects">Abrir Projetos</button>
+              <a class="btn btn--secondary" href="https://github.com/AndersonCSM" target="_blank" rel="noopener noreferrer" data-i18n="stat.ctaGithub">Perfil no GitHub</a>
+              <a class="btn btn--ghost" href="https://linkedin.com/in/andersoncarlos-" target="_blank" rel="noopener noreferrer" data-i18n="stat.ctaLinkedin">LinkedIn</a>
             </div>
+
+            <div class="hero__meta-strip">
+              <div class="meta-stat">
+                <span class="meta-stat__label" data-i18n="stat.metaReposLabel">Repositórios Públicos</span>
+                <span class="meta-stat__value" data-i18n="stat.metaReposValue">21 Ativos no GitHub</span>
+              </div>
+              <div class="meta-stat">
+                <span class="meta-stat__label" data-i18n="stat.metaGradLabel">Formação</span>
+                <span class="meta-stat__value" data-i18n="stat.metaGradValue">UFERSA // B.S. C&amp;T</span>
+              </div>
+              <div class="meta-stat">
+                <span class="meta-stat__label" data-i18n="stat.metaModeLabel">Arquitetura Web</span>
+                <span class="meta-stat__value" data-i18n="stat.metaModeValue">Zero-Build Estático</span>
+              </div>
+            </div>
+          </article>
+
+          <div class="stat-side">
+            <aside class="telemetry-panel" aria-label="Osciloscópio de telemetria">
+              <div class="telemetry-panel__head">
+                <span data-i18n="stat.telemetryTitle">OSCILOSCÓPIO // CLOCK RV32I + SINAL ESP32</span>
+                <span data-i18n="stat.telemetryRate">SINCRONIZADO</span>
+              </div>
+              <canvas id="telemetry-canvas" class="telemetry-canvas" width="480" height="126"></canvas>
+            </aside>
+
+            <aside class="console-panel" aria-label="Terminal compacto de comandos rápidos">
+              <div class="console-panel__header">
+                <span data-i18n="console.title">TERMINAL COMPACTO // COMANDOS RÁPIDOS</span>
+                <span class="console-panel__badge" data-i18n="console.badge">LINK ESTÁVEL</span>
+              </div>
+              <div id="console-output" class="console-output" role="log" aria-live="polite"></div>
+              <div id="console-commands" class="console-commands"></div>
+            </aside>
           </div>
         </div>
 
-        <aside class="console-panel" aria-label="Terminal interativo de telemetria">
-          <div class="console-panel__header">
-            <span data-i18n="console.title">TERMINAL CYBER-VAULT // TELEMETRIA</span>
-            <span class="console-panel__badge" data-i18n="console.badge">LINK ESTÁVEL</span>
-          </div>
-
-          <div class="console-panel__specs">
-            <div class="spec-cell">
-              <span class="spec-cell__k" data-i18n="console.specNode">Nó</span>
-              <span class="spec-cell__v">AndersonCSM.github.io</span>
-            </div>
-            <div class="spec-cell">
-              <span class="spec-cell__k" data-i18n="console.specArch">Frentes</span>
-              <span class="spec-cell__v" data-i18n="console.specArchValue">RISC-V / ESP32 / Go / Rust</span>
-            </div>
-            <div class="spec-cell">
-              <span class="spec-cell__k" data-i18n="console.specMode">Modo</span>
-              <span class="spec-cell__v" data-i18n="console.specModeValue">Estático sem Build</span>
-            </div>
-            <div class="spec-cell">
-              <span class="spec-cell__k" data-i18n="console.specRepo">Origem</span>
-              <span class="spec-cell__v">github.com/AndersonCSM</span>
-            </div>
-          </div>
-
-          <div id="console-output" class="console-output" role="log" aria-live="polite"></div>
-          <div id="console-commands" class="console-commands"></div>
-        </aside>
-      </div>
-    </section>
-
-    <section id="about" class="section section--alt" aria-labelledby="about-heading">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-kicker" data-i18n="about.kicker">Módulo 01 // Perfil Técnico</span>
-          <h2 id="about-heading" class="section-title" data-i18n="about.title">Arquitetura de Ponta a Ponta</h2>
-          <p class="section-lead" data-i18n="about.lead">
-            Da lógica digital em silício simulado ao software de sistemas e inferência em microcontroladores, cada trilha deste portfólio documenta entregas reais, reprodutíveis e verificáveis.
-          </p>
+        <div class="sub-block">
+          <h2 class="sub-block__title" data-i18n="stat.pillarsTitle">Atributos Técnicos</h2>
+          <div id="pillars-grid" class="pillars-grid"></div>
         </div>
 
-        <div id="pillars-grid" class="pillars-grid"></div>
-      </div>
-    </section>
+        <div class="sub-block">
+          <h2 class="sub-block__title" data-i18n="stat.perksTitle">PERKS // Mindset e Além do Código</h2>
+          <div id="perks-grid" class="perks-grid"></div>
+        </div>
+      </section>
 
-    <section id="projects" class="section" aria-labelledby="projects-heading">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-kicker" data-i18n="projects.kicker">Módulo 02 // Registro de Missões</span>
-          <h2 id="projects-heading" class="section-title" data-i18n="projects.title">Projetos e Trilhas Técnicas</h2>
-          <p class="section-lead" data-i18n="projects.lead">
-            Esta versão inicial estabelece a estrutura de publicação no GitHub Pages. Os projetos das Fases 1 a 3 serão promovidos com repositórios e demonstrações conforme forem concluídos.
-          </p>
+      <!-- PANEL 02: PROJ -->
+      <section id="panel-proj" class="tab-panel" role="tabpanel" aria-labelledby="tab-proj" data-panel="proj">
+        <div class="panel-header">
+          <span class="section-kicker" data-i18n="proj.kicker">Módulo 02 // Registro de Missões</span>
+          <h2 class="section-title" data-i18n="proj.title">Projetos em Destaque e Catálogo Público</h2>
+          <p class="section-lead" data-i18n="proj.lead"></p>
         </div>
 
-        <div id="project-filters" class="filter-bar" role="group" aria-label="Filtrar projetos por categoria"></div>
+        <div class="proj-toolbar">
+          <div id="project-filters" class="filter-bar" role="group" aria-label="Filtrar projetos por trilha"></div>
+          <div class="search-box">
+            <label class="sr-only" for="project-search" data-i18n="proj.searchLabel">Buscar projetos e repositórios</label>
+            <input id="project-search" class="search-box__input" type="search" autocomplete="off" placeholder="Buscar por stack, tema ou repositório...">
+          </div>
+        </div>
+
         <div id="projects-grid" class="projects-grid"></div>
-      </div>
-    </section>
 
-    <section id="stack" class="section section--alt" aria-labelledby="stack-heading">
-      <div class="container">
-        <div class="section-header">
+        <div class="sub-block repo-catalog-wrap">
+          <div class="repo-catalog-head">
+            <h3 class="sub-block__title" data-i18n="proj.catalogTitle">Índice Completo dos Demais Repositórios Públicos</h3>
+            <span id="repo-count" class="repo-count"></span>
+          </div>
+          <div id="repo-index-grid" class="repo-index-grid"></div>
+        </div>
+      </section>
+
+      <!-- PANEL 03: STACK -->
+      <section id="panel-stack" class="tab-panel" role="tabpanel" aria-labelledby="tab-stack" data-panel="stack">
+        <div class="panel-header">
           <span class="section-kicker" data-i18n="stack.kicker">Módulo 03 // Diagnóstico de Capacidades</span>
-          <h2 id="stack-heading" class="section-title" data-i18n="stack.title">Stack Técnica e Ferramentas</h2>
-          <p class="section-lead" data-i18n="stack.lead">
-            Tecnologias organizadas por domínio de atuação e estágio atual de consolidação no ciclo de estudos e projetos.
-          </p>
+          <h2 class="section-title" data-i18n="stack.title">Stack Técnica e Ferramentas</h2>
+          <p class="section-lead" data-i18n="stack.lead"></p>
         </div>
 
         <div id="stack-grid" class="stack-grid"></div>
-      </div>
-    </section>
+      </section>
 
-    <section id="roadmap" class="section" aria-labelledby="roadmap-heading">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-kicker" data-i18n="roadmap.kicker">Módulo 04 // Log de Campanha 2026–2027</span>
-          <h2 id="roadmap-heading" class="section-title" data-i18n="roadmap.title">Evolução Prevista do Portfólio</h2>
-          <p class="section-lead" data-i18n="roadmap.lead">
-            Planejamento estruturado em três fases para construir bases sólidas, executar projetos de alta complexidade e consolidar as entregas nesta página.
-          </p>
+      <!-- PANEL 04: MAP -->
+      <section id="panel-map" class="tab-panel" role="tabpanel" aria-labelledby="tab-map" data-panel="map">
+        <div class="panel-header">
+          <span class="section-kicker" data-i18n="map.kicker">Módulo 04 // Log de Campanha 2026–2027</span>
+          <h2 class="section-title" data-i18n="map.title">Roadmap Técnico em Três Fases</h2>
+          <p class="section-lead" data-i18n="map.lead"></p>
         </div>
 
         <div id="roadmap-grid" class="roadmap-grid"></div>
-      </div>
-    </section>
+      </section>
 
-    <section id="contact" class="section section--alt" aria-labelledby="contact-heading">
-      <div class="container">
+      <!-- PANEL 05: COMMS -->
+      <section id="panel-comms" class="tab-panel" role="tabpanel" aria-labelledby="tab-comms" data-panel="comms">
         <div class="hud-panel contact-box">
           <div class="contact-box__copy">
-            <span class="section-kicker" data-i18n="contact.kicker">Módulo 05 // Canal de Transmissão</span>
-            <h2 id="contact-heading" class="section-title" data-i18n="contact.title">Contato e Repositórios</h2>
-            <p class="section-lead" data-i18n="contact.lead">
-              Para acompanhar o código-fonte dos projetos, discutir arquitetura de sistemas embarcados ou propor colaborações técnicas, utilize os canais diretos abaixo.
-            </p>
+            <span class="section-kicker" data-i18n="comms.kicker">Módulo 05 // Canal de Transmissão</span>
+            <h2 class="section-title" data-i18n="comms.title">Contato, Links Diretos e Resumo Imprimível</h2>
+            <p class="section-lead" data-i18n="comms.lead"></p>
+            <div>
+              <button id="print-resume" class="btn btn--primary" type="button" data-i18n="comms.printResume">Gerar Resumo Imprimível / PDF</button>
+            </div>
+            <p class="repo-count" data-i18n="comms.printHint"></p>
           </div>
 
           <div id="contact-channels" class="contact-box__channels"></div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 
   <footer class="hud-footer">
     <div class="container hud-footer__inner">
-      <span data-i18n="footer.stamp">ANDERSON.CSM // PORTFÓLIO ESTÁTICO EM GITHUB PAGES</span>
-      <a href="#top" data-i18n="footer.backToTop">Voltar ao topo</a>
+      <span data-i18n="footer.stamp">ANDERSON.CSM // PIP-OS v2.0 EM GITHUB PAGES</span>
+      <span class="hud-shortcuts" data-i18n="footer.shortcuts">ATALHOS: 1-5 ABAS // SETAS NAVEGAM // ESC FECHA</span>
     </div>
   </footer>
 
@@ -221,7 +273,7 @@
     <div class="hud-dialog__body">
       <h3 id="dialog-project-title" class="section-title"></h3>
       <p id="dialog-project-summary" class="section-lead"></p>
-      <span id="dialog-highlights-title" class="section-kicker">Escopo Técnico</span>
+      <span id="dialog-highlights-title" class="section-kicker">Destaques Técnicos</span>
       <ul id="dialog-project-highlights" class="hud-dialog__highlights"></ul>
       <ul id="dialog-project-tags" class="tag-list"></ul>
     </div>
